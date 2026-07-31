@@ -49,13 +49,9 @@
 #include "./webgpu_enum_class_bitmasks.h"  // IWYU pragma: export
 
 
-
-struct WGPUExternalTextureBindingLayout {};
-struct WGPUInstanceLimits {};
 struct WGPUMemoryHeapInfo {};
 struct WGPUOrigin2D {};
 struct WGPUPipelineLayoutStorageAttachment {};
-struct WGPURenderPassDescriptorExpandResolveRect {};
 struct WGPURenderPassDescriptorResolveRect {};
 struct WGPURequestAdapterWebGPUBackendOptions {};
 struct WGPUShaderModuleCompilationOptions {};
@@ -88,18 +84,14 @@ struct WGPUSharedTextureMemoryVkImageLayoutEndState {};
 struct WGPUSharedTextureMemoryZirconHandleDescriptor {};
 struct WGPUStaticSamplerBindingLayout {};
 struct WGPUSubgroupMatrixConfig {};
-struct WGPUSupportedInstanceFeatures {};
 struct WGPUSurfaceDescriptorFromWindowsCoreWindow {};
 struct WGPUSurfaceDescriptorFromWindowsUWPSwapChainPanel {};
 struct WGPUSurfaceDescriptorFromWindowsWinUISwapChainPanel {};
 struct WGPUTexelBufferViewDescriptor {};
-struct WGPUTextureBindingViewDimensionDescriptor {};
-struct WGPUTextureComponentSwizzle {};
 struct WGPUYCbCrVkDescriptor {};
 struct WGPUAdapterPropertiesMemoryHeaps {};
 struct WGPUAdapterPropertiesSubgroupMatrixConfigs {};
 struct WGPUAHardwareBufferProperties {};
-struct WGPUBindGroupLayoutDynamicBindingArray {};
 struct WGPUDawnDrmFormatCapabilities {};
 struct WGPUExternalTextureDescriptor {};
 struct WGPUImageCopyExternalTexture {};
@@ -111,7 +103,6 @@ struct WGPUSharedTextureMemoryAHardwareBufferProperties {};
 struct WGPUSharedTextureMemoryBeginAccessDescriptor {};
 struct WGPUSharedTextureMemoryDmaBufDescriptor {};
 struct WGPUSharedTextureMemoryEndAccessState {};
-struct WGPUTextureComponentSwizzleDescriptor {};
 struct WGPUDawnFormatCapabilities {};
 struct WGPURenderPassPixelLocalStorage {};
 struct WGPUSharedTextureMemoryDescriptor {};
@@ -120,15 +111,9 @@ struct WGPUSharedTextureMemoryProperties {};
 struct WGPUExternalTextureImpl {};
 typedef struct WGPUExternalTextureImpl* WGPUExternalTexture WGPU_OBJECT_ATTRIBUTE;
 
-struct WGPUSharedBufferMemory {};
-struct WGPUSharedFence {};
-struct WGPUSharedTextureMemory {};
-struct WGPUTexelBufferView {};
 struct WGPUAdapterPropertiesD3D {};
 struct WGPUAdapterPropertiesVk {};
-struct WGPUBindGroupDynamicBindingArray {};
 struct WGPUBufferHostMappedPointer {};
-struct WGPUCompatibilityModeLimits {};
 struct WGPUCopyTextureForBrowserOptions {};
 struct WGPUDawnAdapterPropertiesPowerPreference {};
 struct WGPUDawnBufferDescriptorErrorInfoFromWireClient {};
@@ -142,30 +127,43 @@ struct WGPUDawnFakeBufferOOMForTesting {};
 struct WGPUDawnFakeDeviceInitializeErrorForTesting {};
 struct WGPUDawnHostMappedPointerLimits {};
 struct WGPUDawnInjectedInvalidSType {};
-struct WGPUDawnRenderPassColorAttachmentRenderToSingleSampled {};
 struct WGPUDawnShaderModuleSPIRVOptionsDescriptor {};
 struct WGPUDawnTexelCopyBufferRowAlignmentLimits {};
 struct WGPUDawnTextureInternalUsageDescriptor {};
 struct WGPUDawnTogglesDescriptor {};
 struct WGPUDawnWGSLBlocklist {};
 struct WGPUDawnWireWGSLControl {};
-struct WGPUDynamicBindingArrayLayout {};
-struct WGPUDynamicBindingArrayLimits {};
 struct WGPUEmscriptenSurfaceSourceCanvasHTMLSelector {};
 struct WGPUExtent2D {};
 struct WGPUINTERNAL_HAVE_EMDAWNWEBGPU_HEADER {};
 
-struct WGPUExternalTextureBindingEntry {};
 struct WGPUColorTargetStateExpandResolveTextureDawn {};
 struct WGPUSharedBufferMemoryEndAccessState {};
-// struct WGPULoggingType {};
-// struct WGPUCallback {};
-// struct WGPUDawnLoadCacheDataFunction {};
-// struct WGPUDawnStoreCacheDataFunction {};
 typedef void (*WGPUCallback)(void * userdata);
 typedef size_t (*WGPUDawnLoadCacheDataFunction)(void const * key, size_t keySize, void * value, size_t valueSize, void * userdata);
 typedef void (*WGPUDawnStoreCacheDataFunction)(void const * key, size_t keySize, void const * value, size_t valueSize, void * userdata);
 
+struct WGPUResourceTable {};
+struct WGPUAdapterPropertiesExplicitComputeSubgroupSizeConfigs {};
+struct WGPUAdapterPropertiesWGPU {};
+struct WGPUBindingResource {};
+struct WGPUDawnRenderPassSampleCount {};
+struct WGPUPipelineLayoutResourceTable {};
+struct WGPUResourceTableDescriptor {};
+struct WGPUSharedBufferMemoryD3D12SharedMemoryFileMappingHandleDescriptor {};
+struct WGPUTexelBufferBindingEntry {};
+struct WGPUTexelBufferBindingLayout {};
+struct WGPURenderPassRenderAreaRect {};
+struct WGPUSharedTextureMemoryMetalEndAccessState {};
+
+struct WGPUSharedBufferMemoryImpl {};
+typedef struct WGPUSharedBufferMemoryImpl* WGPUSharedBufferMemory WGPU_OBJECT_ATTRIBUTE;
+struct WGPUSharedFenceImpl {};
+typedef struct WGPUSharedFenceImpl* WGPUSharedFence WGPU_OBJECT_ATTRIBUTE;
+struct WGPUSharedTextureMemoryImpl {};
+typedef struct WGPUSharedTextureMemoryImpl* WGPUSharedTextureMemory WGPU_OBJECT_ATTRIBUTE;
+struct WGPUTexelBufferViewImpl {};
+typedef struct WGPUTexelBufferViewImpl* WGPUTexelBufferView WGPU_OBJECT_ATTRIBUTE;
 
 typedef enum WGPULoggingType {
     WGPULoggingType_Verbose = 0x00000001,
@@ -193,6 +191,7 @@ static constexpr uint32_t kArrayLayerCountUndefined = WGPU_ARRAY_LAYER_COUNT_UND
 static constexpr uint32_t kCopyStrideUndefined = WGPU_COPY_STRIDE_UNDEFINED;
 static constexpr float kDepthClearValueUndefined = std::numeric_limits<float>::quiet_NaN();
 static constexpr uint32_t kDepthSliceUndefined = WGPU_DEPTH_SLICE_UNDEFINED;
+static constexpr uint32_t kInvalidBinding = 0x0ABCDE; // WGPU_INVALID_BINDING;
 static constexpr uint32_t kLimitU32Undefined = WGPU_LIMIT_U32_UNDEFINED;
 static constexpr uint64_t kLimitU64Undefined = WGPU_LIMIT_U64_UNDEFINED;
 static constexpr uint32_t kMipLevelCountUndefined = WGPU_MIP_LEVEL_COUNT_UNDEFINED;
@@ -207,8 +206,8 @@ enum class AdapterType : uint32_t {
     CPU = WGPUAdapterType_CPU,
     Unknown = WGPUAdapterType_Unknown,
 };
-// static_assert(sizeof(AdapterType) == sizeof(WGPUAdapterType), "sizeof mismatch for AdapterType");
-// static_assert(alignof(AdapterType) == alignof(WGPUAdapterType), "alignof mismatch for AdapterType");
+static_assert(sizeof(AdapterType) == sizeof(WGPUAdapterType), "sizeof mismatch for AdapterType");
+static_assert(alignof(AdapterType) == alignof(WGPUAdapterType), "alignof mismatch for AdapterType");
 
 enum class AddressMode : uint32_t {
     Undefined = WGPUAddressMode_Undefined,
@@ -317,7 +316,7 @@ static_assert(alignof(CompareFunction) == alignof(WGPUCompareFunction), "alignof
 
 enum class CompilationInfoRequestStatus : uint32_t {
     Success = WGPUCompilationInfoRequestStatus_Success,
-    CallbackCancelled = 0x0ABCDE, // WGPUCompilationInfoRequestStatus_CallbackCancelled,
+    CallbackCancelled = WGPUCompilationInfoRequestStatus_CallbackCancelled,
 };
 static_assert(sizeof(CompilationInfoRequestStatus) == sizeof(WGPUCompilationInfoRequestStatus), "sizeof mismatch for CompilationInfoRequestStatus");
 static_assert(alignof(CompilationInfoRequestStatus) == alignof(WGPUCompilationInfoRequestStatus), "alignof mismatch for CompilationInfoRequestStatus");
@@ -331,16 +330,16 @@ static_assert(sizeof(CompilationMessageType) == sizeof(WGPUCompilationMessageTyp
 static_assert(alignof(CompilationMessageType) == alignof(WGPUCompilationMessageType), "alignof mismatch for CompilationMessageType");
 
 enum class ComponentSwizzle : uint32_t {
-    Undefined = 0x0ABCDE, // WGPUComponentSwizzle_Undefined,
-    Zero = 0x0ABCDE, // WGPUComponentSwizzle_Zero,
-    One = 0x0ABCDE, // WGPUComponentSwizzle_One,
-    R = 0x0ABCDE, // WGPUComponentSwizzle_R,
-    G = 0x0ABCDE, // WGPUComponentSwizzle_G,
-    B = 0x0ABCDE, // WGPUComponentSwizzle_B,
-    A = 0x0ABCDE, // WGPUComponentSwizzle_A,
+    Undefined = WGPUComponentSwizzle_Undefined,
+    Zero = WGPUComponentSwizzle_Zero,
+    One = WGPUComponentSwizzle_One,
+    R = WGPUComponentSwizzle_R,
+    G = WGPUComponentSwizzle_G,
+    B = WGPUComponentSwizzle_B,
+    A = WGPUComponentSwizzle_A,
 };
-// static_assert(sizeof(ComponentSwizzle) == sizeof(WGPUComponentSwizzle), "sizeof mismatch for ComponentSwizzle");
-// static_assert(alignof(ComponentSwizzle) == alignof(WGPUComponentSwizzle), "alignof mismatch for ComponentSwizzle");
+static_assert(sizeof(ComponentSwizzle) == sizeof(WGPUComponentSwizzle), "sizeof mismatch for ComponentSwizzle");
+static_assert(alignof(ComponentSwizzle) == alignof(WGPUComponentSwizzle), "alignof mismatch for ComponentSwizzle");
 
 enum class CompositeAlphaMode : uint32_t {
     Auto = WGPUCompositeAlphaMode_Auto,
@@ -354,7 +353,7 @@ static_assert(alignof(CompositeAlphaMode) == alignof(WGPUCompositeAlphaMode), "a
 
 enum class CreatePipelineAsyncStatus : uint32_t {
     Success = WGPUCreatePipelineAsyncStatus_Success,
-    CallbackCancelled = 0x0ABCDE, // WGPUCreatePipelineAsyncStatus_CallbackCancelled,
+    CallbackCancelled = WGPUCreatePipelineAsyncStatus_CallbackCancelled,
     ValidationError = WGPUCreatePipelineAsyncStatus_ValidationError,
     InternalError = WGPUCreatePipelineAsyncStatus_InternalError,
 };
@@ -373,18 +372,11 @@ static_assert(alignof(CullMode) == alignof(WGPUCullMode), "alignof mismatch for 
 enum class DeviceLostReason : uint32_t {
     Unknown = WGPUDeviceLostReason_Unknown,
     Destroyed = WGPUDeviceLostReason_Destroyed,
-    CallbackCancelled = 0x0ABCDE, // WGPUDeviceLostReason_CallbackCancelled,
+    CallbackCancelled = WGPUDeviceLostReason_CallbackCancelled,
     FailedCreation = WGPUDeviceLostReason_FailedCreation,
 };
 static_assert(sizeof(DeviceLostReason) == sizeof(WGPUDeviceLostReason), "sizeof mismatch for DeviceLostReason");
 static_assert(alignof(DeviceLostReason) == alignof(WGPUDeviceLostReason), "alignof mismatch for DeviceLostReason");
-
-enum class DynamicBindingKind : uint32_t {
-    Undefined = 0x0ABCDE, // WGPUDynamicBindingKind_Undefined,
-    SampledTexture = 0x0ABCDE, // WGPUDynamicBindingKind_SampledTexture,
-};
-// static_assert(sizeof(DynamicBindingKind) == sizeof(WGPUDynamicBindingKind), "sizeof mismatch for DynamicBindingKind");
-// static_assert(alignof(DynamicBindingKind) == alignof(WGPUDynamicBindingKind), "alignof mismatch for DynamicBindingKind");
 
 enum class ErrorFilter : uint32_t {
     Validation = WGPUErrorFilter_Validation,
@@ -422,7 +414,7 @@ static_assert(sizeof(FeatureLevel) == sizeof(WGPUFeatureLevel), "sizeof mismatch
 static_assert(alignof(FeatureLevel) == alignof(WGPUFeatureLevel), "alignof mismatch for FeatureLevel");
 
 enum class FeatureName : uint32_t {
-    CoreFeaturesAndLimits = 0x0ABCDE, // WGPUFeatureName_CoreFeaturesAndLimits,
+    CoreFeaturesAndLimits = WGPUFeatureName_CoreFeaturesAndLimits,
     DepthClipControl = WGPUFeatureName_DepthClipControl,
     Depth32FloatStencil8 = WGPUFeatureName_Depth32FloatStencil8,
     TextureCompressionBC = WGPUFeatureName_TextureCompressionBC,
@@ -440,9 +432,10 @@ enum class FeatureName : uint32_t {
     ClipDistances = WGPUFeatureName_ClipDistances,
     DualSourceBlending = WGPUFeatureName_DualSourceBlending,
     Subgroups = WGPUFeatureName_Subgroups,
-    TextureFormatsTier1 = 0x0ABCDE, // WGPUFeatureName_TextureFormatsTier1,
-    TextureFormatsTier2 = 0x0ABCDE, // WGPUFeatureName_TextureFormatsTier2,
-    PrimitiveIndex = 0x0ABCDE, // WGPUFeatureName_PrimitiveIndex,
+    TextureFormatsTier1 = WGPUFeatureName_TextureFormatsTier1,
+    TextureFormatsTier2 = WGPUFeatureName_TextureFormatsTier2,
+    PrimitiveIndex = WGPUFeatureName_PrimitiveIndex,
+    TextureComponentSwizzle = WGPUFeatureName_TextureComponentSwizzle,
     DawnInternalUsages = 0x0ABCDE, // WGPUFeatureName_DawnInternalUsages,
     DawnMultiPlanarFormats = 0x0ABCDE, // WGPUFeatureName_DawnMultiPlanarFormats,
     DawnNative = 0x0ABCDE, // WGPUFeatureName_DawnNative,
@@ -455,7 +448,6 @@ enum class FeatureName : uint32_t {
     PixelLocalStorageCoherent = 0x0ABCDE, // WGPUFeatureName_PixelLocalStorageCoherent,
     PixelLocalStorageNonCoherent = 0x0ABCDE, // WGPUFeatureName_PixelLocalStorageNonCoherent,
     Unorm16TextureFormats = 0x0ABCDE, // WGPUFeatureName_Unorm16TextureFormats,
-    Snorm16TextureFormats = 0x0ABCDE, // WGPUFeatureName_Snorm16TextureFormats,
     MultiPlanarFormatExtendedUsages = 0x0ABCDE, // WGPUFeatureName_MultiPlanarFormatExtendedUsages,
     MultiPlanarFormatP010 = 0x0ABCDE, // WGPUFeatureName_MultiPlanarFormatP010,
     HostMappedPointer = 0x0ABCDE, // WGPUFeatureName_HostMappedPointer,
@@ -466,10 +458,8 @@ enum class FeatureName : uint32_t {
     AdapterPropertiesMemoryHeaps = 0x0ABCDE, // WGPUFeatureName_AdapterPropertiesMemoryHeaps,
     AdapterPropertiesD3D = 0x0ABCDE, // WGPUFeatureName_AdapterPropertiesD3D,
     AdapterPropertiesVk = 0x0ABCDE, // WGPUFeatureName_AdapterPropertiesVk,
-    R8UnormStorage = 0x0ABCDE, // WGPUFeatureName_R8UnormStorage,
     DawnFormatCapabilities = 0x0ABCDE, // WGPUFeatureName_DawnFormatCapabilities,
     DawnDrmFormatCapabilities = 0x0ABCDE, // WGPUFeatureName_DawnDrmFormatCapabilities,
-    Norm16TextureFormats = 0x0ABCDE, // WGPUFeatureName_Norm16TextureFormats,
     MultiPlanarFormatNv16 = 0x0ABCDE, // WGPUFeatureName_MultiPlanarFormatNv16,
     MultiPlanarFormatNv24 = 0x0ABCDE, // WGPUFeatureName_MultiPlanarFormatNv24,
     MultiPlanarFormatP210 = 0x0ABCDE, // WGPUFeatureName_MultiPlanarFormatP210,
@@ -500,8 +490,16 @@ enum class FeatureName : uint32_t {
     ChromiumExperimentalSubgroupMatrix = 0x0ABCDE, // WGPUFeatureName_ChromiumExperimentalSubgroupMatrix,
     SharedFenceEGLSync = 0x0ABCDE, // WGPUFeatureName_SharedFenceEGLSync,
     DawnDeviceAllocatorControl = 0x0ABCDE, // WGPUFeatureName_DawnDeviceAllocatorControl,
-    TextureComponentSwizzle = 0x0ABCDE, // WGPUFeatureName_TextureComponentSwizzle,
-    ChromiumExperimentalBindless = 0x0ABCDE, // WGPUFeatureName_ChromiumExperimentalBindless,
+    AdapterPropertiesWGPU = 0x0ABCDE, // WGPUFeatureName_AdapterPropertiesWGPU,
+    SharedBufferMemoryD3D12SharedMemoryFileMappingHandle = 0x0ABCDE, // WGPUFeatureName_SharedBufferMemoryD3D12SharedMemoryFileMappingHandle,
+    SharedTextureMemoryD3D12Resource = 0x0ABCDE, // WGPUFeatureName_SharedTextureMemoryD3D12Resource,
+    ChromiumExperimentalSamplingResourceTable = 0x0ABCDE, // WGPUFeatureName_ChromiumExperimentalSamplingResourceTable,
+    ChromiumExperimentalSubgroupSizeControl = 0x0ABCDE, // WGPUFeatureName_ChromiumExperimentalSubgroupSizeControl,
+    AtomicVec2uMinMax = 0x0ABCDE, // WGPUFeatureName_AtomicVec2uMinMax,
+    Unorm16FormatsForExternalTexture = 0x0ABCDE, // WGPUFeatureName_Unorm16FormatsForExternalTexture,
+    OpaqueYCbCrAndroidForExternalTexture = 0x0ABCDE, // WGPUFeatureName_OpaqueYCbCrAndroidForExternalTexture,
+    Unorm16Filterable = 0x0ABCDE, // WGPUFeatureName_Unorm16Filterable,
+    RenderPassRenderArea = 0x0ABCDE, // WGPUFeatureName_RenderPassRenderArea,
 };
 static_assert(sizeof(FeatureName) == sizeof(WGPUFeatureName), "sizeof mismatch for FeatureName");
 static_assert(alignof(FeatureName) == alignof(WGPUFeatureName), "alignof mismatch for FeatureName");
@@ -531,12 +529,12 @@ static_assert(sizeof(IndexFormat) == sizeof(WGPUIndexFormat), "sizeof mismatch f
 static_assert(alignof(IndexFormat) == alignof(WGPUIndexFormat), "alignof mismatch for IndexFormat");
 
 enum class InstanceFeatureName : uint32_t {
-    TimedWaitAny = 0x0ABCDE, // WGPUInstanceFeatureName_TimedWaitAny,
-    ShaderSourceSPIRV = 0x0ABCDE, // WGPUInstanceFeatureName_ShaderSourceSPIRV,
-    MultipleDevicesPerAdapter = 0x0ABCDE, // WGPUInstanceFeatureName_MultipleDevicesPerAdapter,
+    TimedWaitAny = WGPUInstanceFeatureName_TimedWaitAny,
+    ShaderSourceSPIRV = WGPUInstanceFeatureName_ShaderSourceSPIRV,
+    MultipleDevicesPerAdapter = WGPUInstanceFeatureName_MultipleDevicesPerAdapter,
 };
-// static_assert(sizeof(InstanceFeatureName) == sizeof(WGPUInstanceFeatureName), "sizeof mismatch for InstanceFeatureName");
-// static_assert(alignof(InstanceFeatureName) == alignof(WGPUInstanceFeatureName), "alignof mismatch for InstanceFeatureName");
+static_assert(sizeof(InstanceFeatureName) == sizeof(WGPUInstanceFeatureName), "sizeof mismatch for InstanceFeatureName");
+static_assert(alignof(InstanceFeatureName) == alignof(WGPUInstanceFeatureName), "alignof mismatch for InstanceFeatureName");
 
 enum class LoadOp : uint32_t {
     Undefined = WGPULoadOp_Undefined,
@@ -553,12 +551,12 @@ enum class LoggingType : uint32_t {
     Warning = 0x0ABCDE, // WGPULoggingType_Warning,
     Error = 0x0ABCDE, // WGPULoggingType_Error,
 };
-static_assert(sizeof(LoggingType) == sizeof(WGPULoggingType), "sizeof mismatch for LoggingType");
-static_assert(alignof(LoggingType) == alignof(WGPULoggingType), "alignof mismatch for LoggingType");
+// static_assert(sizeof(LoggingType) == sizeof(WGPULoggingType), "sizeof mismatch for LoggingType");
+// static_assert(alignof(LoggingType) == alignof(WGPULoggingType), "alignof mismatch for LoggingType");
 
 enum class MapAsyncStatus : uint32_t {
     Success = WGPUMapAsyncStatus_Success,
-    CallbackCancelled = 0x0ABCDE, // WGPUMapAsyncStatus_CallbackCancelled,
+    CallbackCancelled = WGPUMapAsyncStatus_CallbackCancelled,
     Error = WGPUMapAsyncStatus_Error,
     Aborted = WGPUMapAsyncStatus_Aborted,
 };
@@ -575,7 +573,7 @@ static_assert(alignof(MipmapFilterMode) == alignof(WGPUMipmapFilterMode), "align
 
 enum class PopErrorScopeStatus : uint32_t {
     Success = WGPUPopErrorScopeStatus_Success,
-    CallbackCancelled = 0x0ABCDE, // WGPUPopErrorScopeStatus_CallbackCancelled,
+    CallbackCancelled = WGPUPopErrorScopeStatus_CallbackCancelled,
     Error = WGPUPopErrorScopeStatus_Error,
 };
 static_assert(sizeof(PopErrorScopeStatus) == sizeof(WGPUPopErrorScopeStatus), "sizeof mismatch for PopErrorScopeStatus");
@@ -626,7 +624,7 @@ static_assert(alignof(QueryType) == alignof(WGPUQueryType), "alignof mismatch fo
 
 enum class QueueWorkDoneStatus : uint32_t {
     Success = WGPUQueueWorkDoneStatus_Success,
-    CallbackCancelled = 0x0ABCDE, // WGPUQueueWorkDoneStatus_CallbackCancelled,
+    CallbackCancelled = WGPUQueueWorkDoneStatus_CallbackCancelled,
     Error = WGPUQueueWorkDoneStatus_Error,
 };
 static_assert(sizeof(QueueWorkDoneStatus) == sizeof(WGPUQueueWorkDoneStatus), "sizeof mismatch for QueueWorkDoneStatus");
@@ -634,17 +632,16 @@ static_assert(alignof(QueueWorkDoneStatus) == alignof(WGPUQueueWorkDoneStatus), 
 
 enum class RequestAdapterStatus : uint32_t {
     Success = WGPURequestAdapterStatus_Success,
-    CallbackCancelled = 0x0ABCDE, // WGPURequestAdapterStatus_CallbackCancelled,
+    CallbackCancelled = WGPURequestAdapterStatus_CallbackCancelled,
     Unavailable = WGPURequestAdapterStatus_Unavailable,
     Error = WGPURequestAdapterStatus_Error,
 };
-
 static_assert(sizeof(RequestAdapterStatus) == sizeof(WGPURequestAdapterStatus), "sizeof mismatch for RequestAdapterStatus");
 static_assert(alignof(RequestAdapterStatus) == alignof(WGPURequestAdapterStatus), "alignof mismatch for RequestAdapterStatus");
 
 enum class RequestDeviceStatus : uint32_t {
     Success = WGPURequestDeviceStatus_Success,
-    CallbackCancelled = 0x0ABCDE, // WGPURequestDeviceStatus_CallbackCancelled,
+    CallbackCancelled = WGPURequestDeviceStatus_CallbackCancelled,
     Error = WGPURequestDeviceStatus_Error,
 };
 static_assert(sizeof(RequestDeviceStatus) == sizeof(WGPURequestDeviceStatus), "sizeof mismatch for RequestDeviceStatus");
@@ -722,8 +719,9 @@ enum class SType : uint32_t {
     SurfaceSourceXCBWindow = WGPUSType_SurfaceSourceXCBWindow,
     SurfaceColorManagement = WGPUSType_SurfaceColorManagement,
     RequestAdapterWebXROptions = WGPUSType_RequestAdapterWebXROptions,
-    CompatibilityModeLimits = 0x0ABCDE, // WGPUSType_CompatibilityModeLimits,
-    TextureBindingViewDimensionDescriptor = 0x0ABCDE, // WGPUSType_TextureBindingViewDimensionDescriptor,
+    TextureComponentSwizzleDescriptor = WGPUSType_TextureComponentSwizzleDescriptor,
+    CompatibilityModeLimits = WGPUSType_CompatibilityModeLimits,
+    TextureBindingViewDimension = WGPUSType_TextureBindingViewDimension,
     EmscriptenSurfaceSourceCanvasHTMLSelector = 0x0ABCDE, // WGPUSType_EmscriptenSurfaceSourceCanvasHTMLSelector,
     SurfaceDescriptorFromWindowsCoreWindow = 0x0ABCDE, // WGPUSType_SurfaceDescriptorFromWindowsCoreWindow,
     ExternalTextureBindingEntry = 0x0ABCDE, // WGPUSType_ExternalTextureBindingEntry,
@@ -740,7 +738,7 @@ enum class SType : uint32_t {
     RequestAdapterOptionsLUID = 0x0ABCDE, // WGPUSType_RequestAdapterOptionsLUID,
     RequestAdapterOptionsGetGLProc = 0x0ABCDE, // WGPUSType_RequestAdapterOptionsGetGLProc,
     RequestAdapterOptionsD3D11Device = 0x0ABCDE, // WGPUSType_RequestAdapterOptionsD3D11Device,
-    DawnRenderPassColorAttachmentRenderToSingleSampled = 0x0ABCDE, // WGPUSType_DawnRenderPassColorAttachmentRenderToSingleSampled,
+    DawnRenderPassSampleCount = 0x0ABCDE, // WGPUSType_DawnRenderPassSampleCount,
     RenderPassPixelLocalStorage = 0x0ABCDE, // WGPUSType_RenderPassPixelLocalStorage,
     PipelineLayoutPixelLocalStorage = 0x0ABCDE, // WGPUSType_PipelineLayoutPixelLocalStorage,
     BufferHostMappedPointer = 0x0ABCDE, // WGPUSType_BufferHostMappedPointer,
@@ -752,7 +750,7 @@ enum class SType : uint32_t {
     DawnDrmFormatCapabilities = 0x0ABCDE, // WGPUSType_DawnDrmFormatCapabilities,
     ShaderModuleCompilationOptions = 0x0ABCDE, // WGPUSType_ShaderModuleCompilationOptions,
     ColorTargetStateExpandResolveTextureDawn = 0x0ABCDE, // WGPUSType_ColorTargetStateExpandResolveTextureDawn,
-    RenderPassDescriptorExpandResolveRect = 0x0ABCDE, // WGPUSType_RenderPassDescriptorExpandResolveRect,
+    RenderPassRenderAreaRect = 0x0ABCDE, // WGPUSType_RenderPassRenderAreaRect,
     SharedTextureMemoryVkDedicatedAllocationDescriptor = 0x0ABCDE, // WGPUSType_SharedTextureMemoryVkDedicatedAllocationDescriptor,
     SharedTextureMemoryAHardwareBufferDescriptor = 0x0ABCDE, // WGPUSType_SharedTextureMemoryAHardwareBufferDescriptor,
     SharedTextureMemoryDmaBufDescriptor = 0x0ABCDE, // WGPUSType_SharedTextureMemoryDmaBufDescriptor,
@@ -795,12 +793,17 @@ enum class SType : uint32_t {
     RenderPassDescriptorResolveRect = 0x0ABCDE, // WGPUSType_RenderPassDescriptorResolveRect,
     RequestAdapterWebGPUBackendOptions = 0x0ABCDE, // WGPUSType_RequestAdapterWebGPUBackendOptions,
     DawnFakeDeviceInitializeErrorForTesting = 0x0ABCDE, // WGPUSType_DawnFakeDeviceInitializeErrorForTesting,
-    TextureComponentSwizzleDescriptor = 0x0ABCDE, // WGPUSType_TextureComponentSwizzleDescriptor,
     SharedTextureMemoryD3D11BeginState = 0x0ABCDE, // WGPUSType_SharedTextureMemoryD3D11BeginState,
     DawnConsumeAdapterDescriptor = 0x0ABCDE, // WGPUSType_DawnConsumeAdapterDescriptor,
-    BindGroupLayoutDynamicBindingArray = 0x0ABCDE, // WGPUSType_BindGroupLayoutDynamicBindingArray,
-    DynamicBindingArrayLimits = 0x0ABCDE, // WGPUSType_DynamicBindingArrayLimits,
-    BindGroupDynamicBindingArray = 0x0ABCDE, // WGPUSType_BindGroupDynamicBindingArray,
+    TexelBufferBindingEntry = 0x0ABCDE, // WGPUSType_TexelBufferBindingEntry,
+    TexelBufferBindingLayout = 0x0ABCDE, // WGPUSType_TexelBufferBindingLayout,
+    SharedTextureMemoryMetalEndAccessState = 0x0ABCDE, // WGPUSType_SharedTextureMemoryMetalEndAccessState,
+    AdapterPropertiesWGPU = 0x0ABCDE, // WGPUSType_AdapterPropertiesWGPU,
+    SharedBufferMemoryD3D12SharedMemoryFileMappingHandleDescriptor = 0x0ABCDE, // WGPUSType_SharedBufferMemoryD3D12SharedMemoryFileMappingHandleDescriptor,
+    SharedTextureMemoryD3D12ResourceDescriptor = 0x0ABCDE, // WGPUSType_SharedTextureMemoryD3D12ResourceDescriptor,
+    RequestAdapterOptionsAngleVirtualizationGroup = 0x0ABCDE, // WGPUSType_RequestAdapterOptionsAngleVirtualizationGroup,
+    PipelineLayoutResourceTable = 0x0ABCDE, // WGPUSType_PipelineLayoutResourceTable,
+    AdapterPropertiesExplicitComputeSubgroupSizeConfigs = 0x0ABCDE, // WGPUSType_AdapterPropertiesExplicitComputeSubgroupSizeConfigs,
 };
 static_assert(sizeof(SType) == sizeof(WGPUSType), "sizeof mismatch for SType");
 static_assert(alignof(SType) == alignof(WGPUSType), "alignof mismatch for SType");
@@ -826,6 +829,14 @@ enum class SurfaceGetCurrentTextureStatus : uint32_t {
 };
 static_assert(sizeof(SurfaceGetCurrentTextureStatus) == sizeof(WGPUSurfaceGetCurrentTextureStatus), "sizeof mismatch for SurfaceGetCurrentTextureStatus");
 static_assert(alignof(SurfaceGetCurrentTextureStatus) == alignof(WGPUSurfaceGetCurrentTextureStatus), "alignof mismatch for SurfaceGetCurrentTextureStatus");
+
+enum class TexelBufferAccess : uint32_t {
+    Undefined = 0x0ABCDE, // WGPUTexelBufferAccess_Undefined,
+    ReadOnly = 0x0ABCDE, // WGPUTexelBufferAccess_ReadOnly,
+    ReadWrite = 0x0ABCDE, // WGPUTexelBufferAccess_ReadWrite,
+};
+// static_assert(sizeof(TexelBufferAccess) == sizeof(WGPUTexelBufferAccess), "sizeof mismatch for TexelBufferAccess");
+// static_assert(alignof(TexelBufferAccess) == alignof(WGPUTexelBufferAccess), "alignof mismatch for TexelBufferAccess");
 
 enum class TextureAspect : uint32_t {
     Undefined = WGPUTextureAspect_Undefined,
@@ -854,8 +865,8 @@ enum class TextureFormat : uint32_t {
     R8Snorm = WGPUTextureFormat_R8Snorm,
     R8Uint = WGPUTextureFormat_R8Uint,
     R8Sint = WGPUTextureFormat_R8Sint,
-    R16Unorm = 0x0ABCDE, // WGPUTextureFormat_R16Unorm,
-    R16Snorm = 0x0ABCDE, // WGPUTextureFormat_R16Snorm,
+    R16Unorm = WGPUTextureFormat_R16Unorm,
+    R16Snorm = WGPUTextureFormat_R16Snorm,
     R16Uint = WGPUTextureFormat_R16Uint,
     R16Sint = WGPUTextureFormat_R16Sint,
     R16Float = WGPUTextureFormat_R16Float,
@@ -866,8 +877,8 @@ enum class TextureFormat : uint32_t {
     R32Float = WGPUTextureFormat_R32Float,
     R32Uint = WGPUTextureFormat_R32Uint,
     R32Sint = WGPUTextureFormat_R32Sint,
-    RG16Unorm = 0x0ABCDE, // WGPUTextureFormat_RG16Unorm,
-    RG16Snorm = 0x0ABCDE, // WGPUTextureFormat_RG16Snorm,
+    RG16Unorm = WGPUTextureFormat_RG16Unorm,
+    RG16Snorm = WGPUTextureFormat_RG16Snorm,
     RG16Uint = WGPUTextureFormat_RG16Uint,
     RG16Sint = WGPUTextureFormat_RG16Sint,
     RG16Float = WGPUTextureFormat_RG16Float,
@@ -885,8 +896,8 @@ enum class TextureFormat : uint32_t {
     RG32Float = WGPUTextureFormat_RG32Float,
     RG32Uint = WGPUTextureFormat_RG32Uint,
     RG32Sint = WGPUTextureFormat_RG32Sint,
-    RGBA16Unorm = 0x0ABCDE, // WGPUTextureFormat_RGBA16Unorm,
-    RGBA16Snorm = 0x0ABCDE, // WGPUTextureFormat_RGBA16Snorm,
+    RGBA16Unorm = WGPUTextureFormat_RGBA16Unorm,
+    RGBA16Snorm = WGPUTextureFormat_RGBA16Snorm,
     RGBA16Uint = WGPUTextureFormat_RGBA16Uint,
     RGBA16Sint = WGPUTextureFormat_RGBA16Sint,
     RGBA16Float = WGPUTextureFormat_RGBA16Float,
@@ -958,7 +969,7 @@ enum class TextureFormat : uint32_t {
     R8BG8Biplanar444Unorm = 0x0ABCDE, // WGPUTextureFormat_R8BG8Biplanar444Unorm,
     R10X6BG10X6Biplanar422Unorm = 0x0ABCDE, // WGPUTextureFormat_R10X6BG10X6Biplanar422Unorm,
     R10X6BG10X6Biplanar444Unorm = 0x0ABCDE, // WGPUTextureFormat_R10X6BG10X6Biplanar444Unorm,
-    External = 0x0ABCDE, // WGPUTextureFormat_External,
+    OpaqueYCbCrAndroid = 0x0ABCDE, // WGPUTextureFormat_OpaqueYCbCrAndroid,
 };
 static_assert(sizeof(TextureFormat) == sizeof(WGPUTextureFormat), "sizeof mismatch for TextureFormat");
 static_assert(alignof(TextureFormat) == alignof(WGPUTextureFormat), "alignof mismatch for TextureFormat");
@@ -1061,14 +1072,25 @@ enum class WGSLLanguageFeatureName : uint32_t {
     Packed4x8IntegerDotProduct = WGPUWGSLLanguageFeatureName_Packed4x8IntegerDotProduct,
     UnrestrictedPointerParameters = WGPUWGSLLanguageFeatureName_UnrestrictedPointerParameters,
     PointerCompositeAccess = WGPUWGSLLanguageFeatureName_PointerCompositeAccess,
-    SizedBindingArray = 0x0ABCDE, // WGPUWGSLLanguageFeatureName_SizedBindingArray,
-    TexelBuffers = 0x0ABCDE, // WGPUWGSLLanguageFeatureName_TexelBuffers,
-    ChromiumPrint = 0x0ABCDE, // WGPUWGSLLanguageFeatureName_ChromiumPrint,
+    UniformBufferStandardLayout = WGPUWGSLLanguageFeatureName_UniformBufferStandardLayout,
+    SubgroupId = WGPUWGSLLanguageFeatureName_SubgroupId,
+    TextureAndSamplerLet = WGPUWGSLLanguageFeatureName_TextureAndSamplerLet,
+    SubgroupUniformity = WGPUWGSLLanguageFeatureName_SubgroupUniformity,
+    TextureFormatsTier1 = WGPUWGSLLanguageFeatureName_TextureFormatsTier1,
     ChromiumTestingUnimplemented = 0x0ABCDE, // WGPUWGSLLanguageFeatureName_ChromiumTestingUnimplemented,
     ChromiumTestingUnsafeExperimental = 0x0ABCDE, // WGPUWGSLLanguageFeatureName_ChromiumTestingUnsafeExperimental,
     ChromiumTestingExperimental = 0x0ABCDE, // WGPUWGSLLanguageFeatureName_ChromiumTestingExperimental,
     ChromiumTestingShippedWithKillswitch = 0x0ABCDE, // WGPUWGSLLanguageFeatureName_ChromiumTestingShippedWithKillswitch,
     ChromiumTestingShipped = 0x0ABCDE, // WGPUWGSLLanguageFeatureName_ChromiumTestingShipped,
+    SizedBindingArray = 0x0ABCDE, // WGPUWGSLLanguageFeatureName_SizedBindingArray,
+    TexelBuffers = 0x0ABCDE, // WGPUWGSLLanguageFeatureName_TexelBuffers,
+    ChromiumPrint = 0x0ABCDE, // WGPUWGSLLanguageFeatureName_ChromiumPrint,
+    FragmentDepth = 0x0ABCDE, // WGPUWGSLLanguageFeatureName_FragmentDepth,
+    ImmediateAddressSpace = 0x0ABCDE, // WGPUWGSLLanguageFeatureName_ImmediateAddressSpace,
+    BufferView = 0x0ABCDE, // WGPUWGSLLanguageFeatureName_BufferView,
+    FilteringParameters = 0x0ABCDE, // WGPUWGSLLanguageFeatureName_FilteringParameters,
+    SwizzleAssignment = 0x0ABCDE, // WGPUWGSLLanguageFeatureName_SwizzleAssignment,
+    LinearIndexing = 0x0ABCDE, // WGPUWGSLLanguageFeatureName_LinearIndexing,
 };
 static_assert(sizeof(WGSLLanguageFeatureName) == sizeof(WGPUWGSLLanguageFeatureName), "sizeof mismatch for WGSLLanguageFeatureName");
 static_assert(alignof(WGSLLanguageFeatureName) == alignof(WGPUWGSLLanguageFeatureName), "alignof mismatch for WGSLLanguageFeatureName");
@@ -1137,7 +1159,7 @@ enum class TextureUsage : uint64_t {
     TextureBinding = WGPUTextureUsage_TextureBinding,
     StorageBinding = WGPUTextureUsage_StorageBinding,
     RenderAttachment = WGPUTextureUsage_RenderAttachment,
-    TransientAttachment = 0x0ABCDE, // WGPUTextureUsage_TransientAttachment,
+    TransientAttachment = WGPUTextureUsage_TransientAttachment,
     StorageAttachment = 0x0ABCDE, // WGPUTextureUsage_StorageAttachment,
 };
 static_assert(sizeof(TextureUsage) == sizeof(WGPUTextureUsage), "sizeof mismatch for TextureUsage");
@@ -1325,7 +1347,6 @@ class BindGroupLayout;
 class Buffer;
 class CommandBuffer;
 class CommandEncoder;
-class ComputePassEncoder;
 class ComputePipeline;
 class Device;
 class ExternalTexture;
@@ -1334,9 +1355,8 @@ class PipelineLayout;
 class QuerySet;
 class Queue;
 class RenderBundle;
-class RenderBundleEncoder;
-class RenderPassEncoder;
 class RenderPipeline;
+class ResourceTable;
 class Sampler;
 class ShaderModule;
 class SharedBufferMemory;
@@ -1346,11 +1366,16 @@ class Surface;
 class TexelBufferView;
 class Texture;
 class TextureView;
+class ComputePassEncoder;
+class RenderBundleEncoder;
+class RenderPassEncoder;
 
 struct StringView;
 struct AdapterPropertiesD3D;
+struct AdapterPropertiesExplicitComputeSubgroupSizeConfigs;
 struct AdapterPropertiesVk;
-struct BindGroupDynamicBindingArray;
+struct AdapterPropertiesWGPU;
+struct BindingResource;
 struct BlendComponent;
 struct BufferBindingLayout;
 struct BufferHostMappedPointer;
@@ -1372,15 +1397,13 @@ struct DawnFakeBufferOOMForTesting;
 struct DawnFakeDeviceInitializeErrorForTesting;
 struct DawnHostMappedPointerLimits;
 struct DawnInjectedInvalidSType;
-struct DawnRenderPassColorAttachmentRenderToSingleSampled;
+struct DawnRenderPassSampleCount;
 struct DawnShaderModuleSPIRVOptionsDescriptor;
 struct DawnTexelCopyBufferRowAlignmentLimits;
 struct DawnTextureInternalUsageDescriptor;
 struct DawnTogglesDescriptor;
 struct DawnWGSLBlocklist;
 struct DawnWireWGSLControl;
-struct DynamicBindingArrayLayout;
-struct DynamicBindingArrayLimits;
 struct EmscriptenSurfaceSourceCanvasHTMLSelector;
 struct Extent2D;
 struct Extent3D;
@@ -1394,6 +1417,7 @@ struct MultisampleState;
 struct Origin2D;
 struct Origin3D;
 struct PassTimestampWrites;
+struct PipelineLayoutResourceTable;
 struct PipelineLayoutStorageAttachment;
 struct PrimitiveState;
 struct QuerySetDescriptor;
@@ -1401,17 +1425,17 @@ struct QueueDescriptor;
 struct RenderBundleDescriptor;
 struct RenderBundleEncoderDescriptor;
 struct RenderPassDepthStencilAttachment;
-struct RenderPassDescriptorExpandResolveRect;
 struct RenderPassDescriptorResolveRect;
 struct RenderPassMaxDrawCount;
 struct RequestAdapterWebGPUBackendOptions;
 struct RequestAdapterWebXROptions;
+struct ResourceTableDescriptor;
 struct SamplerBindingLayout;
 struct ShaderModuleCompilationOptions;
 struct ShaderSourceSPIRV;
 struct ShaderSourceWGSL;
 struct SharedBufferMemoryBeginAccessDescriptor;
-struct SharedBufferMemoryDescriptor;
+struct SharedBufferMemoryD3D12SharedMemoryFileMappingHandleDescriptor;
 struct SharedBufferMemoryEndAccessState;
 struct SharedBufferMemoryProperties;
 struct SharedFenceDXGISharedHandleDescriptor;
@@ -1458,10 +1482,12 @@ struct SurfaceSourceWindowsHWND;
 struct SurfaceSourceXCBWindow;
 struct SurfaceSourceXlibWindow;
 struct SurfaceTexture;
+struct TexelBufferBindingEntry;
+struct TexelBufferBindingLayout;
 struct TexelBufferViewDescriptor;
 struct TexelCopyBufferLayout;
 struct TextureBindingLayout;
-struct TextureBindingViewDimensionDescriptor;
+struct TextureBindingViewDimension;
 struct TextureComponentSwizzle;
 struct VertexAttribute;
 struct YCbCrVkDescriptor;
@@ -1469,7 +1495,6 @@ struct AdapterPropertiesMemoryHeaps;
 struct AdapterPropertiesSubgroupMatrixConfigs;
 struct AHardwareBufferProperties;
 struct BindGroupEntry;
-struct BindGroupLayoutDynamicBindingArray;
 struct BindGroupLayoutEntry;
 struct BlendState;
 struct BufferDescriptor;
@@ -1486,16 +1511,18 @@ struct InstanceDescriptor;
 struct Limits;
 struct PipelineLayoutPixelLocalStorage;
 struct RenderPassColorAttachment;
+struct RenderPassRenderAreaRect;
 struct RenderPassStorageAttachment;
 struct RequestAdapterOptions;
 struct SamplerDescriptor;
 struct ShaderModuleDescriptor;
+struct SharedBufferMemoryDescriptor;
 struct SharedFenceDescriptor;
 struct SharedFenceExportInfo;
 struct SharedTextureMemoryAHardwareBufferProperties;
 struct SharedTextureMemoryBeginAccessDescriptor;
 struct SharedTextureMemoryDmaBufDescriptor;
-struct SharedTextureMemoryEndAccessState;
+struct SharedTextureMemoryMetalEndAccessState;
 struct SurfaceDescriptor;
 struct TexelCopyBufferInfo;
 struct TexelCopyTextureInfo;
@@ -1513,6 +1540,7 @@ struct DeviceDescriptor;
 struct PipelineLayoutDescriptor;
 struct RenderPassPixelLocalStorage;
 struct SharedTextureMemoryDescriptor;
+struct SharedTextureMemoryEndAccessState;
 struct SharedTextureMemoryProperties;
 struct TextureViewDescriptor;
 struct VertexState;
@@ -1717,7 +1745,6 @@ class BindGroup : public ObjectBase<BindGroup, WGPUBindGroup> {
     using ObjectBase::ObjectBase;
     using ObjectBase::operator=;
 
-    inline void Destroy() const;
     inline void SetLabel(StringView label) const;
 
 
@@ -1746,6 +1773,7 @@ class Buffer : public ObjectBase<Buffer, WGPUBuffer> {
     using ObjectBase::ObjectBase;
     using ObjectBase::operator=;
 
+    inline TexelBufferView CreateTexelView(TexelBufferViewDescriptor const * descriptor) const;
     inline void Destroy() const;
     inline void const * GetConstMappedRange(size_t offset = 0, size_t size = kWholeMapSize) const;
     inline void * GetMappedRange(size_t offset = 0, size_t size = kWholeMapSize) const;
@@ -1817,30 +1845,6 @@ class CommandEncoder : public ObjectBase<CommandEncoder, WGPUCommandEncoder> {
     static inline void WGPURelease(WGPUCommandEncoder handle);
 };
 
-class ComputePassEncoder : public ObjectBase<ComputePassEncoder, WGPUComputePassEncoder> {
-  public:
-    using ObjectBase::ObjectBase;
-    using ObjectBase::operator=;
-
-    inline void DispatchWorkgroups(uint32_t workgroupCountX, uint32_t workgroupCountY = 1, uint32_t workgroupCountZ = 1) const;
-    inline void DispatchWorkgroupsIndirect(Buffer const& indirectBuffer, uint64_t indirectOffset) const;
-    inline void End() const;
-    inline void InsertDebugMarker(StringView markerLabel) const;
-    inline void PopDebugGroup() const;
-    inline void PushDebugGroup(StringView groupLabel) const;
-    inline void SetBindGroup(uint32_t groupIndex, BindGroup const& group = nullptr, size_t dynamicOffsetCount = 0, uint32_t const * dynamicOffsets = nullptr) const;
-    inline void SetImmediateData(uint32_t offset, void const * data, size_t size) const;
-    inline void SetLabel(StringView label) const;
-    inline void SetPipeline(ComputePipeline const& pipeline) const;
-    inline void WriteTimestamp(QuerySet const& querySet, uint32_t queryIndex) const;
-
-
-  private:
-    friend ObjectBase<ComputePassEncoder, WGPUComputePassEncoder>;
-    static inline void WGPUAddRef(WGPUComputePassEncoder handle);
-    static inline void WGPURelease(WGPUComputePassEncoder handle);
-};
-
 class ComputePipeline : public ObjectBase<ComputePipeline, WGPUComputePipeline> {
   public:
     using ObjectBase::ObjectBase;
@@ -1895,6 +1899,7 @@ class Device : public ObjectBase<Device, WGPUDevice> {
               typename CbChar = std::function<void(CreatePipelineAsyncStatus status, RenderPipeline pipeline, const char* message)>,
               typename = std::enable_if_t<std::is_convertible_v<L, Cb> || std::is_convertible_v<L, CbChar>>>
     Future CreateRenderPipelineAsync(RenderPipelineDescriptor const * descriptor, CallbackMode callbackMode,L callback) const;
+    inline ResourceTable CreateResourceTable(ResourceTableDescriptor const * descriptor) const;
     inline Sampler CreateSampler(SamplerDescriptor const * descriptor = nullptr) const;
     inline ShaderModule CreateShaderModule(ShaderModuleDescriptor const * descriptor) const;
     inline Texture CreateTexture(TextureDescriptor const * descriptor) const;
@@ -2064,71 +2069,6 @@ class RenderBundle : public ObjectBase<RenderBundle, WGPURenderBundle> {
     static inline void WGPURelease(WGPURenderBundle handle);
 };
 
-class RenderBundleEncoder : public ObjectBase<RenderBundleEncoder, WGPURenderBundleEncoder> {
-  public:
-    using ObjectBase::ObjectBase;
-    using ObjectBase::operator=;
-
-    inline void Draw(uint32_t vertexCount, uint32_t instanceCount = 1, uint32_t firstVertex = 0, uint32_t firstInstance = 0) const;
-    inline void DrawIndexed(uint32_t indexCount, uint32_t instanceCount = 1, uint32_t firstIndex = 0, int32_t baseVertex = 0, uint32_t firstInstance = 0) const;
-    inline void DrawIndexedIndirect(Buffer const& indirectBuffer, uint64_t indirectOffset) const;
-    inline void DrawIndirect(Buffer const& indirectBuffer, uint64_t indirectOffset) const;
-    inline RenderBundle Finish(RenderBundleDescriptor const * descriptor = nullptr) const;
-    inline void InsertDebugMarker(StringView markerLabel) const;
-    inline void PopDebugGroup() const;
-    inline void PushDebugGroup(StringView groupLabel) const;
-    inline void SetBindGroup(uint32_t groupIndex, BindGroup const& group = nullptr, size_t dynamicOffsetCount = 0, uint32_t const * dynamicOffsets = nullptr) const;
-    inline void SetImmediateData(uint32_t offset, void const * data, size_t size) const;
-    inline void SetIndexBuffer(Buffer const& buffer, IndexFormat format, uint64_t offset = 0, uint64_t size = kWholeSize) const;
-    inline void SetLabel(StringView label) const;
-    inline void SetPipeline(RenderPipeline const& pipeline) const;
-    inline void SetVertexBuffer(uint32_t slot, Buffer const& buffer = nullptr, uint64_t offset = 0, uint64_t size = kWholeSize) const;
-
-
-  private:
-    friend ObjectBase<RenderBundleEncoder, WGPURenderBundleEncoder>;
-    static inline void WGPUAddRef(WGPURenderBundleEncoder handle);
-    static inline void WGPURelease(WGPURenderBundleEncoder handle);
-};
-
-class RenderPassEncoder : public ObjectBase<RenderPassEncoder, WGPURenderPassEncoder> {
-  public:
-    using ObjectBase::ObjectBase;
-    using ObjectBase::operator=;
-
-    inline void BeginOcclusionQuery(uint32_t queryIndex) const;
-    inline void Draw(uint32_t vertexCount, uint32_t instanceCount = 1, uint32_t firstVertex = 0, uint32_t firstInstance = 0) const;
-    inline void DrawIndexed(uint32_t indexCount, uint32_t instanceCount = 1, uint32_t firstIndex = 0, int32_t baseVertex = 0, uint32_t firstInstance = 0) const;
-    inline void DrawIndexedIndirect(Buffer const& indirectBuffer, uint64_t indirectOffset) const;
-    inline void DrawIndirect(Buffer const& indirectBuffer, uint64_t indirectOffset) const;
-    inline void End() const;
-    inline void EndOcclusionQuery() const;
-    inline void ExecuteBundles(size_t bundleCount, RenderBundle const * bundles) const;
-    inline void InsertDebugMarker(StringView markerLabel) const;
-    inline void MultiDrawIndexedIndirect(Buffer const& indirectBuffer, uint64_t indirectOffset, uint32_t maxDrawCount, Buffer const& drawCountBuffer = nullptr, uint64_t drawCountBufferOffset = 0) const;
-    inline void MultiDrawIndirect(Buffer const& indirectBuffer, uint64_t indirectOffset, uint32_t maxDrawCount, Buffer const& drawCountBuffer = nullptr, uint64_t drawCountBufferOffset = 0) const;
-    inline void PixelLocalStorageBarrier() const;
-    inline void PopDebugGroup() const;
-    inline void PushDebugGroup(StringView groupLabel) const;
-    inline void SetBindGroup(uint32_t groupIndex, BindGroup const& group = nullptr, size_t dynamicOffsetCount = 0, uint32_t const * dynamicOffsets = nullptr) const;
-    inline void SetBlendConstant(Color const * color) const;
-    inline void SetImmediateData(uint32_t offset, void const * data, size_t size) const;
-    inline void SetIndexBuffer(Buffer const& buffer, IndexFormat format, uint64_t offset = 0, uint64_t size = kWholeSize) const;
-    inline void SetLabel(StringView label) const;
-    inline void SetPipeline(RenderPipeline const& pipeline) const;
-    inline void SetScissorRect(uint32_t x, uint32_t y, uint32_t width, uint32_t height) const;
-    inline void SetStencilReference(uint32_t reference) const;
-    inline void SetVertexBuffer(uint32_t slot, Buffer const& buffer = nullptr, uint64_t offset = 0, uint64_t size = kWholeSize) const;
-    inline void SetViewport(float x, float y, float width, float height, float minDepth, float maxDepth) const;
-    inline void WriteTimestamp(QuerySet const& querySet, uint32_t queryIndex) const;
-
-
-  private:
-    friend ObjectBase<RenderPassEncoder, WGPURenderPassEncoder>;
-    static inline void WGPUAddRef(WGPURenderPassEncoder handle);
-    static inline void WGPURelease(WGPURenderPassEncoder handle);
-};
-
 class RenderPipeline : public ObjectBase<RenderPipeline, WGPURenderPipeline> {
   public:
     using ObjectBase::ObjectBase;
@@ -2142,6 +2082,24 @@ class RenderPipeline : public ObjectBase<RenderPipeline, WGPURenderPipeline> {
     friend ObjectBase<RenderPipeline, WGPURenderPipeline>;
     static inline void WGPUAddRef(WGPURenderPipeline handle);
     static inline void WGPURelease(WGPURenderPipeline handle);
+};
+
+class ResourceTable : public ObjectBase<ResourceTable, WGPUResourceTable> {
+  public:
+    using ObjectBase::ObjectBase;
+    using ObjectBase::operator=;
+
+    inline void Destroy() const;
+    inline uint32_t GetSize() const;
+    inline uint32_t InsertBinding(BindingResource const * resource) const;
+    inline ConvertibleStatus RemoveBinding(uint32_t slot) const;
+    inline ConvertibleStatus Update(uint32_t slot, BindingResource const * resource) const;
+
+
+  private:
+    friend ObjectBase<ResourceTable, WGPUResourceTable>;
+    static inline void WGPUAddRef(WGPUResourceTable handle);
+    static inline void WGPURelease(WGPUResourceTable handle);
 };
 
 class Sampler : public ObjectBase<Sampler, WGPUSampler> {
@@ -2281,10 +2239,12 @@ class Texture : public ObjectBase<Texture, WGPUTexture> {
     inline uint32_t GetHeight() const;
     inline uint32_t GetMipLevelCount() const;
     inline uint32_t GetSampleCount() const;
+    inline TextureViewDimension GetTextureBindingViewDimension() const;
     inline TextureUsage GetUsage() const;
     inline uint32_t GetWidth() const;
     inline void Pin(TextureUsage usage) const;
     inline void SetLabel(StringView label) const;
+    inline void SetOwnershipForMemoryDump(uint64_t ownerGuid = 0) const;
     inline void Unpin() const;
 
 
@@ -2306,6 +2266,98 @@ class TextureView : public ObjectBase<TextureView, WGPUTextureView> {
     friend ObjectBase<TextureView, WGPUTextureView>;
     static inline void WGPUAddRef(WGPUTextureView handle);
     static inline void WGPURelease(WGPUTextureView handle);
+};
+
+class ComputePassEncoder : public ObjectBase<ComputePassEncoder, WGPUComputePassEncoder> {
+  public:
+    using ObjectBase::ObjectBase;
+    using ObjectBase::operator=;
+
+    inline void DispatchWorkgroups(uint32_t workgroupCountX, uint32_t workgroupCountY = 1, uint32_t workgroupCountZ = 1) const;
+    inline void DispatchWorkgroupsIndirect(Buffer const& indirectBuffer, uint64_t indirectOffset) const;
+    inline void End() const;
+    inline void InsertDebugMarker(StringView markerLabel) const;
+    inline void PopDebugGroup() const;
+    inline void PushDebugGroup(StringView groupLabel) const;
+    inline void SetBindGroup(uint32_t groupIndex, BindGroup const& group = nullptr, size_t dynamicOffsetCount = 0, uint32_t const * dynamicOffsets = nullptr) const;
+    inline void SetImmediates(uint32_t offset, void const * data, size_t size) const;
+    inline void SetLabel(StringView label) const;
+    inline void SetPipeline(ComputePipeline const& pipeline) const;
+    inline void SetResourceTable(ResourceTable const& table = nullptr) const;
+    inline void WriteTimestamp(QuerySet const& querySet, uint32_t queryIndex) const;
+
+
+  private:
+    friend ObjectBase<ComputePassEncoder, WGPUComputePassEncoder>;
+    static inline void WGPUAddRef(WGPUComputePassEncoder handle);
+    static inline void WGPURelease(WGPUComputePassEncoder handle);
+};
+
+class RenderBundleEncoder : public ObjectBase<RenderBundleEncoder, WGPURenderBundleEncoder> {
+  public:
+    using ObjectBase::ObjectBase;
+    using ObjectBase::operator=;
+
+    inline void Draw(uint32_t vertexCount, uint32_t instanceCount = 1, uint32_t firstVertex = 0, uint32_t firstInstance = 0) const;
+    inline void DrawIndexed(uint32_t indexCount, uint32_t instanceCount = 1, uint32_t firstIndex = 0, int32_t baseVertex = 0, uint32_t firstInstance = 0) const;
+    inline void DrawIndexedIndirect(Buffer const& indirectBuffer, uint64_t indirectOffset) const;
+    inline void DrawIndirect(Buffer const& indirectBuffer, uint64_t indirectOffset) const;
+    inline RenderBundle Finish(RenderBundleDescriptor const * descriptor = nullptr) const;
+    inline void InsertDebugMarker(StringView markerLabel) const;
+    inline void PopDebugGroup() const;
+    inline void PushDebugGroup(StringView groupLabel) const;
+    inline void SetBindGroup(uint32_t groupIndex, BindGroup const& group = nullptr, size_t dynamicOffsetCount = 0, uint32_t const * dynamicOffsets = nullptr) const;
+    inline void SetImmediates(uint32_t offset, void const * data, size_t size) const;
+    inline void SetIndexBuffer(Buffer const& buffer, IndexFormat format, uint64_t offset = 0, uint64_t size = kWholeSize) const;
+    inline void SetLabel(StringView label) const;
+    inline void SetPipeline(RenderPipeline const& pipeline) const;
+    inline void SetResourceTable(ResourceTable const& table = nullptr) const;
+    inline void SetVertexBuffer(uint32_t slot, Buffer const& buffer = nullptr, uint64_t offset = 0, uint64_t size = kWholeSize) const;
+
+
+  private:
+    friend ObjectBase<RenderBundleEncoder, WGPURenderBundleEncoder>;
+    static inline void WGPUAddRef(WGPURenderBundleEncoder handle);
+    static inline void WGPURelease(WGPURenderBundleEncoder handle);
+};
+
+class RenderPassEncoder : public ObjectBase<RenderPassEncoder, WGPURenderPassEncoder> {
+  public:
+    using ObjectBase::ObjectBase;
+    using ObjectBase::operator=;
+
+    inline void BeginOcclusionQuery(uint32_t queryIndex) const;
+    inline void Draw(uint32_t vertexCount, uint32_t instanceCount = 1, uint32_t firstVertex = 0, uint32_t firstInstance = 0) const;
+    inline void DrawIndexed(uint32_t indexCount, uint32_t instanceCount = 1, uint32_t firstIndex = 0, int32_t baseVertex = 0, uint32_t firstInstance = 0) const;
+    inline void DrawIndexedIndirect(Buffer const& indirectBuffer, uint64_t indirectOffset) const;
+    inline void DrawIndirect(Buffer const& indirectBuffer, uint64_t indirectOffset) const;
+    inline void End() const;
+    inline void EndOcclusionQuery() const;
+    inline void ExecuteBundles(size_t bundleCount, RenderBundle const * bundles) const;
+    inline void InsertDebugMarker(StringView markerLabel) const;
+    inline void MultiDrawIndexedIndirect(Buffer const& indirectBuffer, uint64_t indirectOffset, uint32_t maxDrawCount, Buffer const& drawCountBuffer = nullptr, uint64_t drawCountBufferOffset = 0) const;
+    inline void MultiDrawIndirect(Buffer const& indirectBuffer, uint64_t indirectOffset, uint32_t maxDrawCount, Buffer const& drawCountBuffer = nullptr, uint64_t drawCountBufferOffset = 0) const;
+    inline void PixelLocalStorageBarrier() const;
+    inline void PopDebugGroup() const;
+    inline void PushDebugGroup(StringView groupLabel) const;
+    inline void SetBindGroup(uint32_t groupIndex, BindGroup const& group = nullptr, size_t dynamicOffsetCount = 0, uint32_t const * dynamicOffsets = nullptr) const;
+    inline void SetBlendConstant(Color const * color) const;
+    inline void SetImmediates(uint32_t offset, void const * data, size_t size) const;
+    inline void SetIndexBuffer(Buffer const& buffer, IndexFormat format, uint64_t offset = 0, uint64_t size = kWholeSize) const;
+    inline void SetLabel(StringView label) const;
+    inline void SetPipeline(RenderPipeline const& pipeline) const;
+    inline void SetResourceTable(ResourceTable const& table = nullptr) const;
+    inline void SetScissorRect(uint32_t x, uint32_t y, uint32_t width, uint32_t height) const;
+    inline void SetStencilReference(uint32_t reference) const;
+    inline void SetVertexBuffer(uint32_t slot, Buffer const& buffer = nullptr, uint64_t offset = 0, uint64_t size = kWholeSize) const;
+    inline void SetViewport(float x, float y, float width, float height, float minDepth, float maxDepth) const;
+    inline void WriteTimestamp(QuerySet const& querySet, uint32_t queryIndex) const;
+
+
+  private:
+    friend ObjectBase<RenderPassEncoder, WGPURenderPassEncoder>;
+    static inline void WGPUAddRef(WGPURenderPassEncoder handle);
+    static inline void WGPURelease(WGPURenderPassEncoder handle);
 };
 
 
@@ -2333,6 +2385,20 @@ struct AdapterPropertiesD3D : ChainedStructOut {
 };
 
 // Can be chained in AdapterInfo
+struct AdapterPropertiesExplicitComputeSubgroupSizeConfigs : ChainedStructOut {
+    inline AdapterPropertiesExplicitComputeSubgroupSizeConfigs();
+
+    struct Init;
+    inline AdapterPropertiesExplicitComputeSubgroupSizeConfigs(Init&& init);
+    inline operator const WGPUAdapterPropertiesExplicitComputeSubgroupSizeConfigs&() const noexcept;
+
+    static constexpr size_t kFirstMemberAlignment = detail::ConstexprMax(alignof(ChainedStruct), alignof(uint32_t));
+    alignas(kFirstMemberAlignment) uint32_t minExplicitComputeSubgroupSize;
+    uint32_t maxExplicitComputeSubgroupSize;
+    uint32_t maxComputeWorkgroupSubgroups;
+};
+
+// Can be chained in AdapterInfo
 struct AdapterPropertiesVk : ChainedStructOut {
     inline AdapterPropertiesVk();
 
@@ -2344,16 +2410,27 @@ struct AdapterPropertiesVk : ChainedStructOut {
     alignas(kFirstMemberAlignment) uint32_t driverVersion;
 };
 
-// Can be chained in BindGroupDescriptor
-struct BindGroupDynamicBindingArray : ChainedStruct {
-    inline BindGroupDynamicBindingArray();
+// Can be chained in AdapterInfo
+struct AdapterPropertiesWGPU : ChainedStructOut {
+    inline AdapterPropertiesWGPU();
 
     struct Init;
-    inline BindGroupDynamicBindingArray(Init&& init);
-    inline operator const WGPUBindGroupDynamicBindingArray&() const noexcept;
+    inline AdapterPropertiesWGPU(Init&& init);
+    inline operator const WGPUAdapterPropertiesWGPU&() const noexcept;
 
-    static constexpr size_t kFirstMemberAlignment = detail::ConstexprMax(alignof(ChainedStruct), alignof(uint32_t));
-    alignas(kFirstMemberAlignment) uint32_t dynamicArraySize = 0;
+    static constexpr size_t kFirstMemberAlignment = detail::ConstexprMax(alignof(ChainedStruct), alignof(BackendType));
+    alignas(kFirstMemberAlignment) BackendType backendType = BackendType::Undefined;
+};
+
+struct BindingResource {
+    inline operator const WGPUBindingResource&() const noexcept;
+
+    ChainedStruct const * nextInChain = nullptr;
+    Buffer buffer = nullptr;
+    uint64_t offset = 0;
+    uint64_t size = kWholeSize;
+    Sampler sampler = nullptr;
+    TextureView textureView = nullptr;
 };
 
 struct BlendComponent {
@@ -2595,16 +2672,16 @@ struct DawnInjectedInvalidSType : ChainedStruct {
     alignas(kFirstMemberAlignment) SType invalidSType = {};
 };
 
-// Can be chained in RenderPassColorAttachment
-struct DawnRenderPassColorAttachmentRenderToSingleSampled : ChainedStruct {
-    inline DawnRenderPassColorAttachmentRenderToSingleSampled();
+// Can be chained in RenderPassDescriptor
+struct DawnRenderPassSampleCount : ChainedStruct {
+    inline DawnRenderPassSampleCount();
 
     struct Init;
-    inline DawnRenderPassColorAttachmentRenderToSingleSampled(Init&& init);
-    inline operator const WGPUDawnRenderPassColorAttachmentRenderToSingleSampled&() const noexcept;
+    inline DawnRenderPassSampleCount(Init&& init);
+    inline operator const WGPUDawnRenderPassSampleCount&() const noexcept;
 
     static constexpr size_t kFirstMemberAlignment = detail::ConstexprMax(alignof(ChainedStruct), alignof(uint32_t));
-    alignas(kFirstMemberAlignment) uint32_t implicitSampleCount = 1;
+    alignas(kFirstMemberAlignment) uint32_t sampleCount = 1;
 };
 
 // Can be chained in ShaderModuleDescriptor
@@ -2685,26 +2762,6 @@ struct DawnWireWGSLControl : ChainedStruct {
     alignas(kFirstMemberAlignment) Bool enableExperimental = false;
     Bool enableUnsafe = false;
     Bool enableTesting = false;
-};
-
-struct DynamicBindingArrayLayout {
-    inline operator const WGPUDynamicBindingArrayLayout&() const noexcept;
-
-    ChainedStruct const * nextInChain = nullptr;
-    uint32_t start = 0;
-    DynamicBindingKind kind = DynamicBindingKind::Undefined;
-};
-
-// Can be chained in Limits
-struct DynamicBindingArrayLimits : ChainedStructOut {
-    inline DynamicBindingArrayLimits();
-
-    struct Init;
-    inline DynamicBindingArrayLimits(Init&& init);
-    inline operator const WGPUDynamicBindingArrayLimits&() const noexcept;
-
-    static constexpr size_t kFirstMemberAlignment = detail::ConstexprMax(alignof(ChainedStruct), alignof(uint32_t));
-    alignas(kFirstMemberAlignment) uint32_t maxDynamicBindingArraySize = kLimitU32Undefined;
 };
 
 // Can be chained in SurfaceDescriptor
@@ -2815,6 +2872,18 @@ struct PassTimestampWrites {
     uint32_t endOfPassWriteIndex = kQuerySetIndexUndefined;
 };
 
+// Can be chained in PipelineLayoutDescriptor
+struct PipelineLayoutResourceTable : ChainedStruct {
+    inline PipelineLayoutResourceTable();
+
+    struct Init;
+    inline PipelineLayoutResourceTable(Init&& init);
+    inline operator const WGPUPipelineLayoutResourceTable&() const noexcept;
+
+    static constexpr size_t kFirstMemberAlignment = detail::ConstexprMax(alignof(ChainedStruct), alignof(Bool));
+    alignas(kFirstMemberAlignment) Bool usesResourceTable = false;
+};
+
 struct PipelineLayoutStorageAttachment {
     inline operator const WGPUPipelineLayoutStorageAttachment&() const noexcept;
 
@@ -2886,21 +2955,6 @@ struct RenderPassDepthStencilAttachment {
 };
 
 // Can be chained in RenderPassDescriptor
-struct RenderPassDescriptorExpandResolveRect : ChainedStruct {
-    inline RenderPassDescriptorExpandResolveRect();
-
-    struct Init;
-    inline RenderPassDescriptorExpandResolveRect(Init&& init);
-    inline operator const WGPURenderPassDescriptorExpandResolveRect&() const noexcept;
-
-    static constexpr size_t kFirstMemberAlignment = detail::ConstexprMax(alignof(ChainedStruct), alignof(uint32_t));
-    alignas(kFirstMemberAlignment) uint32_t x;
-    uint32_t y;
-    uint32_t width;
-    uint32_t height;
-};
-
-// Can be chained in RenderPassDescriptor
 struct RenderPassDescriptorResolveRect : ChainedStruct {
     inline RenderPassDescriptorResolveRect();
 
@@ -2949,6 +3003,14 @@ struct RequestAdapterWebXROptions : ChainedStruct {
 
     static constexpr size_t kFirstMemberAlignment = detail::ConstexprMax(alignof(ChainedStruct), alignof(Bool));
     alignas(kFirstMemberAlignment) Bool xrCompatible;
+};
+
+struct ResourceTableDescriptor {
+    inline operator const WGPUResourceTableDescriptor&() const noexcept;
+
+    ChainedStruct const * nextInChain = nullptr;
+    StringView label = {};
+    uint32_t size;
 };
 
 struct SamplerBindingLayout {
@@ -3005,11 +3067,17 @@ struct SharedBufferMemoryBeginAccessDescriptor {
     uint64_t const * signaledValues = nullptr;
 };
 
-struct SharedBufferMemoryDescriptor {
-    inline operator const WGPUSharedBufferMemoryDescriptor&() const noexcept;
+// Can be chained in SharedBufferMemoryDescriptor
+struct SharedBufferMemoryD3D12SharedMemoryFileMappingHandleDescriptor : ChainedStruct {
+    inline SharedBufferMemoryD3D12SharedMemoryFileMappingHandleDescriptor();
 
-    ChainedStruct const * nextInChain = nullptr;
-    StringView label = {};
+    struct Init;
+    inline SharedBufferMemoryD3D12SharedMemoryFileMappingHandleDescriptor(Init&& init);
+    inline operator const WGPUSharedBufferMemoryD3D12SharedMemoryFileMappingHandleDescriptor&() const noexcept;
+
+    static constexpr size_t kFirstMemberAlignment = detail::ConstexprMax(alignof(ChainedStruct), alignof(void *));
+    alignas(kFirstMemberAlignment) void * handle;
+    uint64_t size;
 };
 
 struct SharedBufferMemoryEndAccessState {
@@ -3194,7 +3262,6 @@ struct SharedTextureMemoryAHardwareBufferDescriptor : ChainedStruct {
 
     static constexpr size_t kFirstMemberAlignment = detail::ConstexprMax(alignof(ChainedStruct), alignof(void *));
     alignas(kFirstMemberAlignment) void * handle;
-    Bool useExternalFormat;
 };
 
 // Can be chained in SharedTextureMemoryBeginAccessDescriptor
@@ -3597,6 +3664,31 @@ struct SurfaceTexture {
     SurfaceGetCurrentTextureStatus status = {};
 };
 
+// Can be chained in BindGroupEntry
+struct TexelBufferBindingEntry : ChainedStruct {
+    inline TexelBufferBindingEntry();
+
+    struct Init;
+    inline TexelBufferBindingEntry(Init&& init);
+    inline operator const WGPUTexelBufferBindingEntry&() const noexcept;
+
+    static constexpr size_t kFirstMemberAlignment = detail::ConstexprMax(alignof(ChainedStruct), alignof(TexelBufferView));
+    alignas(kFirstMemberAlignment) TexelBufferView texelBufferView = nullptr;
+};
+
+// Can be chained in BindGroupLayoutEntry
+struct TexelBufferBindingLayout : ChainedStruct {
+    inline TexelBufferBindingLayout();
+
+    struct Init;
+    inline TexelBufferBindingLayout(Init&& init);
+    inline operator const WGPUTexelBufferBindingLayout&() const noexcept;
+
+    static constexpr size_t kFirstMemberAlignment = detail::ConstexprMax(alignof(ChainedStruct), alignof(TexelBufferAccess));
+    alignas(kFirstMemberAlignment) TexelBufferAccess access = TexelBufferAccess::Undefined;
+    TextureFormat format = TextureFormat::Undefined;
+};
+
 struct TexelBufferViewDescriptor {
     inline operator const WGPUTexelBufferViewDescriptor&() const noexcept;
 
@@ -3625,12 +3717,12 @@ struct TextureBindingLayout {
 };
 
 // Can be chained in TextureDescriptor
-struct TextureBindingViewDimensionDescriptor : ChainedStruct {
-    inline TextureBindingViewDimensionDescriptor();
+struct TextureBindingViewDimension : ChainedStruct {
+    inline TextureBindingViewDimension();
 
     struct Init;
-    inline TextureBindingViewDimensionDescriptor(Init&& init);
-    inline operator const WGPUTextureBindingViewDimensionDescriptor&() const noexcept;
+    inline TextureBindingViewDimension(Init&& init);
+    inline operator const WGPUTextureBindingViewDimension&() const noexcept;
 
     static constexpr size_t kFirstMemberAlignment = detail::ConstexprMax(alignof(ChainedStruct), alignof(TextureViewDimension));
     alignas(kFirstMemberAlignment) TextureViewDimension textureBindingViewDimension = TextureViewDimension::Undefined;
@@ -3738,18 +3830,6 @@ struct BindGroupEntry {
     uint64_t size = kWholeSize;
     Sampler sampler = nullptr;
     TextureView textureView = nullptr;
-};
-
-// Can be chained in BindGroupLayoutDescriptor
-struct BindGroupLayoutDynamicBindingArray : ChainedStruct {
-    inline BindGroupLayoutDynamicBindingArray();
-
-    struct Init;
-    inline BindGroupLayoutDynamicBindingArray(Init&& init);
-    inline operator const WGPUBindGroupLayoutDynamicBindingArray&() const noexcept;
-
-    static constexpr size_t kFirstMemberAlignment = detail::ConstexprMax(alignof(ChainedStruct), alignof(DynamicBindingArrayLayout));
-    alignas(kFirstMemberAlignment) DynamicBindingArrayLayout dynamicArray = {};
 };
 
 struct BindGroupLayoutEntry {
@@ -3965,6 +4045,19 @@ struct RenderPassColorAttachment {
     Color clearValue = {};
 };
 
+// Can be chained in RenderPassDescriptor
+struct RenderPassRenderAreaRect : ChainedStruct {
+    inline RenderPassRenderAreaRect();
+
+    struct Init;
+    inline RenderPassRenderAreaRect(Init&& init);
+    inline operator const WGPURenderPassRenderAreaRect&() const noexcept;
+
+    static constexpr size_t kFirstMemberAlignment = detail::ConstexprMax(alignof(ChainedStruct), alignof(Origin2D));
+    alignas(kFirstMemberAlignment) Origin2D origin = {};
+    Extent2D size = {};
+};
+
 struct RenderPassStorageAttachment {
     inline operator const WGPURenderPassStorageAttachment&() const noexcept;
 
@@ -4006,6 +4099,13 @@ struct SamplerDescriptor {
 
 struct ShaderModuleDescriptor {
     inline operator const WGPUShaderModuleDescriptor&() const noexcept;
+
+    ChainedStruct const * nextInChain = nullptr;
+    StringView label = {};
+};
+
+struct SharedBufferMemoryDescriptor {
+    inline operator const WGPUSharedBufferMemoryDescriptor&() const noexcept;
 
     ChainedStruct const * nextInChain = nullptr;
     StringView label = {};
@@ -4064,24 +4164,16 @@ struct SharedTextureMemoryDmaBufDescriptor : ChainedStruct {
     SharedTextureMemoryDmaBufPlane const * planes = nullptr;
 };
 
-struct SharedTextureMemoryEndAccessState {
-    inline SharedTextureMemoryEndAccessState();
-    inline ~SharedTextureMemoryEndAccessState();
-    SharedTextureMemoryEndAccessState(const SharedTextureMemoryEndAccessState&) = delete;
-    SharedTextureMemoryEndAccessState& operator=(const SharedTextureMemoryEndAccessState&) = delete;
-    inline SharedTextureMemoryEndAccessState(SharedTextureMemoryEndAccessState&&);
-    inline SharedTextureMemoryEndAccessState& operator=(SharedTextureMemoryEndAccessState&&);
-    inline operator const WGPUSharedTextureMemoryEndAccessState&() const noexcept;
+// Can be chained in SharedTextureMemoryEndAccessState
+struct SharedTextureMemoryMetalEndAccessState : ChainedStructOut {
+    inline SharedTextureMemoryMetalEndAccessState();
 
-    ChainedStructOut  * nextInChain = nullptr;
-    Bool const initialized = {};
-    size_t const fenceCount = {};
-    SharedFence const * const fences = nullptr;
-    uint64_t const * const signaledValues = nullptr;
+    struct Init;
+    inline SharedTextureMemoryMetalEndAccessState(Init&& init);
+    inline operator const WGPUSharedTextureMemoryMetalEndAccessState&() const noexcept;
 
-  private:
-    inline void FreeMembers();
-    static inline void Reset(SharedTextureMemoryEndAccessState& value);
+    static constexpr size_t kFirstMemberAlignment = detail::ConstexprMax(alignof(ChainedStruct), alignof(Future));
+    alignas(kFirstMemberAlignment) Future commandsScheduledFuture = {};
 };
 
 struct SurfaceDescriptor {
@@ -4252,6 +4344,26 @@ struct SharedTextureMemoryDescriptor {
     StringView label = {};
 };
 
+struct SharedTextureMemoryEndAccessState {
+    inline SharedTextureMemoryEndAccessState();
+    inline ~SharedTextureMemoryEndAccessState();
+    SharedTextureMemoryEndAccessState(const SharedTextureMemoryEndAccessState&) = delete;
+    SharedTextureMemoryEndAccessState& operator=(const SharedTextureMemoryEndAccessState&) = delete;
+    inline SharedTextureMemoryEndAccessState(SharedTextureMemoryEndAccessState&&);
+    inline SharedTextureMemoryEndAccessState& operator=(SharedTextureMemoryEndAccessState&&);
+    inline operator const WGPUSharedTextureMemoryEndAccessState&() const noexcept;
+
+    ChainedStructOut  * nextInChain = nullptr;
+    Bool const initialized = {};
+    size_t const fenceCount = {};
+    SharedFence const * const fences = nullptr;
+    uint64_t const * const signaledValues = nullptr;
+
+  private:
+    inline void FreeMembers();
+    static inline void Reset(SharedTextureMemoryEndAccessState& value);
+};
+
 struct SharedTextureMemoryProperties {
     inline operator const WGPUSharedTextureMemoryProperties&() const noexcept;
 
@@ -4385,7 +4497,7 @@ struct AdapterPropertiesD3D::Init {
     uint32_t shaderModel;
 };
 AdapterPropertiesD3D::AdapterPropertiesD3D(AdapterPropertiesD3D::Init&& init)
-  : ChainedStructOut { init.nextInChain, SType::AdapterPropertiesD3D },
+  : ChainedStructOut { init.nextInChain, SType::AdapterPropertiesD3D }, 
     shaderModel(std::move(init.shaderModel)){}
 
 AdapterPropertiesD3D::operator const WGPUAdapterPropertiesD3D&() const noexcept {
@@ -4395,7 +4507,35 @@ AdapterPropertiesD3D::operator const WGPUAdapterPropertiesD3D&() const noexcept 
 // static_assert(sizeof(AdapterPropertiesD3D) == sizeof(WGPUAdapterPropertiesD3D), "sizeof mismatch for AdapterPropertiesD3D");
 // static_assert(alignof(AdapterPropertiesD3D) == alignof(WGPUAdapterPropertiesD3D), "alignof mismatch for AdapterPropertiesD3D");
 // static_assert(offsetof(AdapterPropertiesD3D, shaderModel) == offsetof(WGPUAdapterPropertiesD3D, shaderModel),
-        // "offsetof mismatch for AdapterPropertiesD3D::shaderModel");
+//         "offsetof mismatch for AdapterPropertiesD3D::shaderModel");
+
+// AdapterPropertiesExplicitComputeSubgroupSizeConfigs implementation
+AdapterPropertiesExplicitComputeSubgroupSizeConfigs::AdapterPropertiesExplicitComputeSubgroupSizeConfigs()
+  : ChainedStructOut { nullptr, SType::AdapterPropertiesExplicitComputeSubgroupSizeConfigs } {}
+struct AdapterPropertiesExplicitComputeSubgroupSizeConfigs::Init {
+    ChainedStructOut *  nextInChain;
+    uint32_t minExplicitComputeSubgroupSize;
+    uint32_t maxExplicitComputeSubgroupSize;
+    uint32_t maxComputeWorkgroupSubgroups;
+};
+AdapterPropertiesExplicitComputeSubgroupSizeConfigs::AdapterPropertiesExplicitComputeSubgroupSizeConfigs(AdapterPropertiesExplicitComputeSubgroupSizeConfigs::Init&& init)
+  : ChainedStructOut { init.nextInChain, SType::AdapterPropertiesExplicitComputeSubgroupSizeConfigs }, 
+    minExplicitComputeSubgroupSize(std::move(init.minExplicitComputeSubgroupSize)), 
+    maxExplicitComputeSubgroupSize(std::move(init.maxExplicitComputeSubgroupSize)), 
+    maxComputeWorkgroupSubgroups(std::move(init.maxComputeWorkgroupSubgroups)){}
+
+AdapterPropertiesExplicitComputeSubgroupSizeConfigs::operator const WGPUAdapterPropertiesExplicitComputeSubgroupSizeConfigs&() const noexcept {
+    return *reinterpret_cast<const WGPUAdapterPropertiesExplicitComputeSubgroupSizeConfigs*>(this);
+}
+
+// static_assert(sizeof(AdapterPropertiesExplicitComputeSubgroupSizeConfigs) == sizeof(WGPUAdapterPropertiesExplicitComputeSubgroupSizeConfigs), "sizeof mismatch for AdapterPropertiesExplicitComputeSubgroupSizeConfigs");
+// static_assert(alignof(AdapterPropertiesExplicitComputeSubgroupSizeConfigs) == alignof(WGPUAdapterPropertiesExplicitComputeSubgroupSizeConfigs), "alignof mismatch for AdapterPropertiesExplicitComputeSubgroupSizeConfigs");
+// static_assert(offsetof(AdapterPropertiesExplicitComputeSubgroupSizeConfigs, minExplicitComputeSubgroupSize) == offsetof(WGPUAdapterPropertiesExplicitComputeSubgroupSizeConfigs, minExplicitComputeSubgroupSize),
+//         "offsetof mismatch for AdapterPropertiesExplicitComputeSubgroupSizeConfigs::minExplicitComputeSubgroupSize");
+// static_assert(offsetof(AdapterPropertiesExplicitComputeSubgroupSizeConfigs, maxExplicitComputeSubgroupSize) == offsetof(WGPUAdapterPropertiesExplicitComputeSubgroupSizeConfigs, maxExplicitComputeSubgroupSize),
+//         "offsetof mismatch for AdapterPropertiesExplicitComputeSubgroupSizeConfigs::maxExplicitComputeSubgroupSize");
+// static_assert(offsetof(AdapterPropertiesExplicitComputeSubgroupSizeConfigs, maxComputeWorkgroupSubgroups) == offsetof(WGPUAdapterPropertiesExplicitComputeSubgroupSizeConfigs, maxComputeWorkgroupSubgroups),
+//         "offsetof mismatch for AdapterPropertiesExplicitComputeSubgroupSizeConfigs::maxComputeWorkgroupSubgroups");
 
 // AdapterPropertiesVk implementation
 AdapterPropertiesVk::AdapterPropertiesVk()
@@ -4405,7 +4545,7 @@ struct AdapterPropertiesVk::Init {
     uint32_t driverVersion;
 };
 AdapterPropertiesVk::AdapterPropertiesVk(AdapterPropertiesVk::Init&& init)
-  : ChainedStructOut { init.nextInChain, SType::AdapterPropertiesVk },
+  : ChainedStructOut { init.nextInChain, SType::AdapterPropertiesVk }, 
     driverVersion(std::move(init.driverVersion)){}
 
 AdapterPropertiesVk::operator const WGPUAdapterPropertiesVk&() const noexcept {
@@ -4415,27 +4555,48 @@ AdapterPropertiesVk::operator const WGPUAdapterPropertiesVk&() const noexcept {
 // static_assert(sizeof(AdapterPropertiesVk) == sizeof(WGPUAdapterPropertiesVk), "sizeof mismatch for AdapterPropertiesVk");
 // static_assert(alignof(AdapterPropertiesVk) == alignof(WGPUAdapterPropertiesVk), "alignof mismatch for AdapterPropertiesVk");
 // static_assert(offsetof(AdapterPropertiesVk, driverVersion) == offsetof(WGPUAdapterPropertiesVk, driverVersion),
-        // "offsetof mismatch for AdapterPropertiesVk::driverVersion");
+//         "offsetof mismatch for AdapterPropertiesVk::driverVersion");
 
-// BindGroupDynamicBindingArray implementation
-BindGroupDynamicBindingArray::BindGroupDynamicBindingArray()
-  : ChainedStruct { nullptr, SType::BindGroupDynamicBindingArray } {}
-struct BindGroupDynamicBindingArray::Init {
-    ChainedStruct * const nextInChain;
-    uint32_t dynamicArraySize = 0;
+// AdapterPropertiesWGPU implementation
+AdapterPropertiesWGPU::AdapterPropertiesWGPU()
+  : ChainedStructOut { nullptr, SType::AdapterPropertiesWGPU } {}
+struct AdapterPropertiesWGPU::Init {
+    ChainedStructOut *  nextInChain;
+    BackendType backendType = BackendType::Undefined;
 };
-BindGroupDynamicBindingArray::BindGroupDynamicBindingArray(BindGroupDynamicBindingArray::Init&& init)
-  : ChainedStruct { init.nextInChain, SType::BindGroupDynamicBindingArray },
-    dynamicArraySize(std::move(init.dynamicArraySize)){}
+AdapterPropertiesWGPU::AdapterPropertiesWGPU(AdapterPropertiesWGPU::Init&& init)
+  : ChainedStructOut { init.nextInChain, SType::AdapterPropertiesWGPU }, 
+    backendType(std::move(init.backendType)){}
 
-BindGroupDynamicBindingArray::operator const WGPUBindGroupDynamicBindingArray&() const noexcept {
-    return *reinterpret_cast<const WGPUBindGroupDynamicBindingArray*>(this);
+AdapterPropertiesWGPU::operator const WGPUAdapterPropertiesWGPU&() const noexcept {
+    return *reinterpret_cast<const WGPUAdapterPropertiesWGPU*>(this);
 }
 
-// static_assert(sizeof(BindGroupDynamicBindingArray) == sizeof(WGPUBindGroupDynamicBindingArray), "sizeof mismatch for BindGroupDynamicBindingArray");
-// static_assert(alignof(BindGroupDynamicBindingArray) == alignof(WGPUBindGroupDynamicBindingArray), "alignof mismatch for BindGroupDynamicBindingArray");
-// static_assert(offsetof(BindGroupDynamicBindingArray, dynamicArraySize) == offsetof(WGPUBindGroupDynamicBindingArray, dynamicArraySize),
-        // "offsetof mismatch for BindGroupDynamicBindingArray::dynamicArraySize");
+// static_assert(sizeof(AdapterPropertiesWGPU) == sizeof(WGPUAdapterPropertiesWGPU), "sizeof mismatch for AdapterPropertiesWGPU");
+// static_assert(alignof(AdapterPropertiesWGPU) == alignof(WGPUAdapterPropertiesWGPU), "alignof mismatch for AdapterPropertiesWGPU");
+// static_assert(offsetof(AdapterPropertiesWGPU, backendType) == offsetof(WGPUAdapterPropertiesWGPU, backendType),
+//         "offsetof mismatch for AdapterPropertiesWGPU::backendType");
+
+// BindingResource implementation
+
+BindingResource::operator const WGPUBindingResource&() const noexcept {
+    return *reinterpret_cast<const WGPUBindingResource*>(this);
+}
+
+// static_assert(sizeof(BindingResource) == sizeof(WGPUBindingResource), "sizeof mismatch for BindingResource");
+// static_assert(alignof(BindingResource) == alignof(WGPUBindingResource), "alignof mismatch for BindingResource");
+// static_assert(offsetof(BindingResource, nextInChain) == offsetof(WGPUBindingResource, nextInChain),
+//         "offsetof mismatch for BindingResource::nextInChain");
+// static_assert(offsetof(BindingResource, buffer) == offsetof(WGPUBindingResource, buffer),
+//         "offsetof mismatch for BindingResource::buffer");
+// static_assert(offsetof(BindingResource, offset) == offsetof(WGPUBindingResource, offset),
+//         "offsetof mismatch for BindingResource::offset");
+// static_assert(offsetof(BindingResource, size) == offsetof(WGPUBindingResource, size),
+//         "offsetof mismatch for BindingResource::size");
+// static_assert(offsetof(BindingResource, sampler) == offsetof(WGPUBindingResource, sampler),
+//         "offsetof mismatch for BindingResource::sampler");
+// static_assert(offsetof(BindingResource, textureView) == offsetof(WGPUBindingResource, textureView),
+//         "offsetof mismatch for BindingResource::textureView");
 
 // BlendComponent implementation
 
@@ -4479,9 +4640,9 @@ struct BufferHostMappedPointer::Init {
     void * userdata;
 };
 BufferHostMappedPointer::BufferHostMappedPointer(BufferHostMappedPointer::Init&& init)
-  : ChainedStruct { init.nextInChain, SType::BufferHostMappedPointer },
-    pointer(std::move(init.pointer)),
-    disposeCallback(std::move(init.disposeCallback)),
+  : ChainedStruct { init.nextInChain, SType::BufferHostMappedPointer }, 
+    pointer(std::move(init.pointer)), 
+    disposeCallback(std::move(init.disposeCallback)), 
     userdata(std::move(init.userdata)){}
 
 BufferHostMappedPointer::operator const WGPUBufferHostMappedPointer&() const noexcept {
@@ -4491,11 +4652,11 @@ BufferHostMappedPointer::operator const WGPUBufferHostMappedPointer&() const noe
 // static_assert(sizeof(BufferHostMappedPointer) == sizeof(WGPUBufferHostMappedPointer), "sizeof mismatch for BufferHostMappedPointer");
 // static_assert(alignof(BufferHostMappedPointer) == alignof(WGPUBufferHostMappedPointer), "alignof mismatch for BufferHostMappedPointer");
 // static_assert(offsetof(BufferHostMappedPointer, pointer) == offsetof(WGPUBufferHostMappedPointer, pointer),
-        // "offsetof mismatch for BufferHostMappedPointer::pointer");
+//         "offsetof mismatch for BufferHostMappedPointer::pointer");
 // static_assert(offsetof(BufferHostMappedPointer, disposeCallback) == offsetof(WGPUBufferHostMappedPointer, disposeCallback),
-        // "offsetof mismatch for BufferHostMappedPointer::disposeCallback");
+//         "offsetof mismatch for BufferHostMappedPointer::disposeCallback");
 // static_assert(offsetof(BufferHostMappedPointer, userdata) == offsetof(WGPUBufferHostMappedPointer, userdata),
-        // "offsetof mismatch for BufferHostMappedPointer::userdata");
+//         "offsetof mismatch for BufferHostMappedPointer::userdata");
 
 // Color implementation
 
@@ -4522,7 +4683,7 @@ struct ColorTargetStateExpandResolveTextureDawn::Init {
     Bool enabled = false;
 };
 ColorTargetStateExpandResolveTextureDawn::ColorTargetStateExpandResolveTextureDawn(ColorTargetStateExpandResolveTextureDawn::Init&& init)
-  : ChainedStruct { init.nextInChain, SType::ColorTargetStateExpandResolveTextureDawn },
+  : ChainedStruct { init.nextInChain, SType::ColorTargetStateExpandResolveTextureDawn }, 
     enabled(std::move(init.enabled)){}
 
 ColorTargetStateExpandResolveTextureDawn::operator const WGPUColorTargetStateExpandResolveTextureDawn&() const noexcept {
@@ -4532,7 +4693,7 @@ ColorTargetStateExpandResolveTextureDawn::operator const WGPUColorTargetStateExp
 // static_assert(sizeof(ColorTargetStateExpandResolveTextureDawn) == sizeof(WGPUColorTargetStateExpandResolveTextureDawn), "sizeof mismatch for ColorTargetStateExpandResolveTextureDawn");
 // static_assert(alignof(ColorTargetStateExpandResolveTextureDawn) == alignof(WGPUColorTargetStateExpandResolveTextureDawn), "alignof mismatch for ColorTargetStateExpandResolveTextureDawn");
 // static_assert(offsetof(ColorTargetStateExpandResolveTextureDawn, enabled) == offsetof(WGPUColorTargetStateExpandResolveTextureDawn, enabled),
-        // "offsetof mismatch for ColorTargetStateExpandResolveTextureDawn::enabled");
+//         "offsetof mismatch for ColorTargetStateExpandResolveTextureDawn::enabled");
 
 // CommandBufferDescriptor implementation
 
@@ -4558,26 +4719,26 @@ struct CompatibilityModeLimits::Init {
     uint32_t maxStorageTexturesInFragmentStage = kLimitU32Undefined;
 };
 CompatibilityModeLimits::CompatibilityModeLimits(CompatibilityModeLimits::Init&& init)
-  : ChainedStructOut { init.nextInChain, SType::CompatibilityModeLimits },
-    maxStorageBuffersInVertexStage(std::move(init.maxStorageBuffersInVertexStage)),
-    maxStorageTexturesInVertexStage(std::move(init.maxStorageTexturesInVertexStage)),
-    maxStorageBuffersInFragmentStage(std::move(init.maxStorageBuffersInFragmentStage)),
+  : ChainedStructOut { init.nextInChain, SType::CompatibilityModeLimits }, 
+    maxStorageBuffersInVertexStage(std::move(init.maxStorageBuffersInVertexStage)), 
+    maxStorageTexturesInVertexStage(std::move(init.maxStorageTexturesInVertexStage)), 
+    maxStorageBuffersInFragmentStage(std::move(init.maxStorageBuffersInFragmentStage)), 
     maxStorageTexturesInFragmentStage(std::move(init.maxStorageTexturesInFragmentStage)){}
 
 CompatibilityModeLimits::operator const WGPUCompatibilityModeLimits&() const noexcept {
     return *reinterpret_cast<const WGPUCompatibilityModeLimits*>(this);
 }
 
-// static_assert(sizeof(CompatibilityModeLimits) == sizeof(WGPUCompatibilityModeLimits), "sizeof mismatch for CompatibilityModeLimits");
-// static_assert(alignof(CompatibilityModeLimits) == alignof(WGPUCompatibilityModeLimits), "alignof mismatch for CompatibilityModeLimits");
-// static_assert(offsetof(CompatibilityModeLimits, maxStorageBuffersInVertexStage) == offsetof(WGPUCompatibilityModeLimits, maxStorageBuffersInVertexStage),
-        // "offsetof mismatch for CompatibilityModeLimits::maxStorageBuffersInVertexStage");
-// static_assert(offsetof(CompatibilityModeLimits, maxStorageTexturesInVertexStage) == offsetof(WGPUCompatibilityModeLimits, maxStorageTexturesInVertexStage),
-        // "offsetof mismatch for CompatibilityModeLimits::maxStorageTexturesInVertexStage");
-// static_assert(offsetof(CompatibilityModeLimits, maxStorageBuffersInFragmentStage) == offsetof(WGPUCompatibilityModeLimits, maxStorageBuffersInFragmentStage),
-        // "offsetof mismatch for CompatibilityModeLimits::maxStorageBuffersInFragmentStage");
-// static_assert(offsetof(CompatibilityModeLimits, maxStorageTexturesInFragmentStage) == offsetof(WGPUCompatibilityModeLimits, maxStorageTexturesInFragmentStage),
-        // "offsetof mismatch for CompatibilityModeLimits::maxStorageTexturesInFragmentStage");
+static_assert(sizeof(CompatibilityModeLimits) == sizeof(WGPUCompatibilityModeLimits), "sizeof mismatch for CompatibilityModeLimits");
+static_assert(alignof(CompatibilityModeLimits) == alignof(WGPUCompatibilityModeLimits), "alignof mismatch for CompatibilityModeLimits");
+static_assert(offsetof(CompatibilityModeLimits, maxStorageBuffersInVertexStage) == offsetof(WGPUCompatibilityModeLimits, maxStorageBuffersInVertexStage),
+        "offsetof mismatch for CompatibilityModeLimits::maxStorageBuffersInVertexStage");
+static_assert(offsetof(CompatibilityModeLimits, maxStorageTexturesInVertexStage) == offsetof(WGPUCompatibilityModeLimits, maxStorageTexturesInVertexStage),
+        "offsetof mismatch for CompatibilityModeLimits::maxStorageTexturesInVertexStage");
+static_assert(offsetof(CompatibilityModeLimits, maxStorageBuffersInFragmentStage) == offsetof(WGPUCompatibilityModeLimits, maxStorageBuffersInFragmentStage),
+        "offsetof mismatch for CompatibilityModeLimits::maxStorageBuffersInFragmentStage");
+static_assert(offsetof(CompatibilityModeLimits, maxStorageTexturesInFragmentStage) == offsetof(WGPUCompatibilityModeLimits, maxStorageTexturesInFragmentStage),
+        "offsetof mismatch for CompatibilityModeLimits::maxStorageTexturesInFragmentStage");
 
 // ConstantEntry implementation
 
@@ -4603,23 +4764,23 @@ CopyTextureForBrowserOptions::operator const WGPUCopyTextureForBrowserOptions&()
 // static_assert(sizeof(CopyTextureForBrowserOptions) == sizeof(WGPUCopyTextureForBrowserOptions), "sizeof mismatch for CopyTextureForBrowserOptions");
 // static_assert(alignof(CopyTextureForBrowserOptions) == alignof(WGPUCopyTextureForBrowserOptions), "alignof mismatch for CopyTextureForBrowserOptions");
 // static_assert(offsetof(CopyTextureForBrowserOptions, nextInChain) == offsetof(WGPUCopyTextureForBrowserOptions, nextInChain),
-        // "offsetof mismatch for CopyTextureForBrowserOptions::nextInChain");
+//         "offsetof mismatch for CopyTextureForBrowserOptions::nextInChain");
 // static_assert(offsetof(CopyTextureForBrowserOptions, flipY) == offsetof(WGPUCopyTextureForBrowserOptions, flipY),
-        // "offsetof mismatch for CopyTextureForBrowserOptions::flipY");
+//         "offsetof mismatch for CopyTextureForBrowserOptions::flipY");
 // static_assert(offsetof(CopyTextureForBrowserOptions, needsColorSpaceConversion) == offsetof(WGPUCopyTextureForBrowserOptions, needsColorSpaceConversion),
-        // "offsetof mismatch for CopyTextureForBrowserOptions::needsColorSpaceConversion");
+//         "offsetof mismatch for CopyTextureForBrowserOptions::needsColorSpaceConversion");
 // static_assert(offsetof(CopyTextureForBrowserOptions, srcAlphaMode) == offsetof(WGPUCopyTextureForBrowserOptions, srcAlphaMode),
-        // "offsetof mismatch for CopyTextureForBrowserOptions::srcAlphaMode");
+//         "offsetof mismatch for CopyTextureForBrowserOptions::srcAlphaMode");
 // static_assert(offsetof(CopyTextureForBrowserOptions, srcTransferFunctionParameters) == offsetof(WGPUCopyTextureForBrowserOptions, srcTransferFunctionParameters),
-        // "offsetof mismatch for CopyTextureForBrowserOptions::srcTransferFunctionParameters");
+//         "offsetof mismatch for CopyTextureForBrowserOptions::srcTransferFunctionParameters");
 // static_assert(offsetof(CopyTextureForBrowserOptions, conversionMatrix) == offsetof(WGPUCopyTextureForBrowserOptions, conversionMatrix),
-        // "offsetof mismatch for CopyTextureForBrowserOptions::conversionMatrix");
+//         "offsetof mismatch for CopyTextureForBrowserOptions::conversionMatrix");
 // static_assert(offsetof(CopyTextureForBrowserOptions, dstTransferFunctionParameters) == offsetof(WGPUCopyTextureForBrowserOptions, dstTransferFunctionParameters),
-        // "offsetof mismatch for CopyTextureForBrowserOptions::dstTransferFunctionParameters");
+//         "offsetof mismatch for CopyTextureForBrowserOptions::dstTransferFunctionParameters");
 // static_assert(offsetof(CopyTextureForBrowserOptions, dstAlphaMode) == offsetof(WGPUCopyTextureForBrowserOptions, dstAlphaMode),
-        // "offsetof mismatch for CopyTextureForBrowserOptions::dstAlphaMode");
+//         "offsetof mismatch for CopyTextureForBrowserOptions::dstAlphaMode");
 // static_assert(offsetof(CopyTextureForBrowserOptions, internalUsage) == offsetof(WGPUCopyTextureForBrowserOptions, internalUsage),
-        // "offsetof mismatch for CopyTextureForBrowserOptions::internalUsage");
+//         "offsetof mismatch for CopyTextureForBrowserOptions::internalUsage");
 
 // DawnAdapterPropertiesPowerPreference implementation
 DawnAdapterPropertiesPowerPreference::DawnAdapterPropertiesPowerPreference()
@@ -4629,7 +4790,7 @@ struct DawnAdapterPropertiesPowerPreference::Init {
     PowerPreference powerPreference = PowerPreference::Undefined;
 };
 DawnAdapterPropertiesPowerPreference::DawnAdapterPropertiesPowerPreference(DawnAdapterPropertiesPowerPreference::Init&& init)
-  : ChainedStructOut { init.nextInChain, SType::DawnAdapterPropertiesPowerPreference },
+  : ChainedStructOut { init.nextInChain, SType::DawnAdapterPropertiesPowerPreference }, 
     powerPreference(std::move(init.powerPreference)){}
 
 DawnAdapterPropertiesPowerPreference::operator const WGPUDawnAdapterPropertiesPowerPreference&() const noexcept {
@@ -4639,7 +4800,7 @@ DawnAdapterPropertiesPowerPreference::operator const WGPUDawnAdapterPropertiesPo
 // static_assert(sizeof(DawnAdapterPropertiesPowerPreference) == sizeof(WGPUDawnAdapterPropertiesPowerPreference), "sizeof mismatch for DawnAdapterPropertiesPowerPreference");
 // static_assert(alignof(DawnAdapterPropertiesPowerPreference) == alignof(WGPUDawnAdapterPropertiesPowerPreference), "alignof mismatch for DawnAdapterPropertiesPowerPreference");
 // static_assert(offsetof(DawnAdapterPropertiesPowerPreference, powerPreference) == offsetof(WGPUDawnAdapterPropertiesPowerPreference, powerPreference),
-        // "offsetof mismatch for DawnAdapterPropertiesPowerPreference::powerPreference");
+//         "offsetof mismatch for DawnAdapterPropertiesPowerPreference::powerPreference");
 
 // DawnBufferDescriptorErrorInfoFromWireClient implementation
 DawnBufferDescriptorErrorInfoFromWireClient::DawnBufferDescriptorErrorInfoFromWireClient()
@@ -4649,7 +4810,7 @@ struct DawnBufferDescriptorErrorInfoFromWireClient::Init {
     Bool outOfMemory = false;
 };
 DawnBufferDescriptorErrorInfoFromWireClient::DawnBufferDescriptorErrorInfoFromWireClient(DawnBufferDescriptorErrorInfoFromWireClient::Init&& init)
-  : ChainedStruct { init.nextInChain, SType::DawnBufferDescriptorErrorInfoFromWireClient },
+  : ChainedStruct { init.nextInChain, SType::DawnBufferDescriptorErrorInfoFromWireClient }, 
     outOfMemory(std::move(init.outOfMemory)){}
 
 DawnBufferDescriptorErrorInfoFromWireClient::operator const WGPUDawnBufferDescriptorErrorInfoFromWireClient&() const noexcept {
@@ -4659,7 +4820,7 @@ DawnBufferDescriptorErrorInfoFromWireClient::operator const WGPUDawnBufferDescri
 // static_assert(sizeof(DawnBufferDescriptorErrorInfoFromWireClient) == sizeof(WGPUDawnBufferDescriptorErrorInfoFromWireClient), "sizeof mismatch for DawnBufferDescriptorErrorInfoFromWireClient");
 // static_assert(alignof(DawnBufferDescriptorErrorInfoFromWireClient) == alignof(WGPUDawnBufferDescriptorErrorInfoFromWireClient), "alignof mismatch for DawnBufferDescriptorErrorInfoFromWireClient");
 // static_assert(offsetof(DawnBufferDescriptorErrorInfoFromWireClient, outOfMemory) == offsetof(WGPUDawnBufferDescriptorErrorInfoFromWireClient, outOfMemory),
-        // "offsetof mismatch for DawnBufferDescriptorErrorInfoFromWireClient::outOfMemory");
+//         "offsetof mismatch for DawnBufferDescriptorErrorInfoFromWireClient::outOfMemory");
 
 // DawnCacheDeviceDescriptor implementation
 DawnCacheDeviceDescriptor::DawnCacheDeviceDescriptor()
@@ -4672,10 +4833,10 @@ struct DawnCacheDeviceDescriptor::Init {
     void * functionUserdata = nullptr;
 };
 DawnCacheDeviceDescriptor::DawnCacheDeviceDescriptor(DawnCacheDeviceDescriptor::Init&& init)
-  : ChainedStruct { init.nextInChain, SType::DawnCacheDeviceDescriptor },
-    isolationKey(std::move(init.isolationKey)),
-    loadDataFunction(std::move(init.loadDataFunction)),
-    storeDataFunction(std::move(init.storeDataFunction)),
+  : ChainedStruct { init.nextInChain, SType::DawnCacheDeviceDescriptor }, 
+    isolationKey(std::move(init.isolationKey)), 
+    loadDataFunction(std::move(init.loadDataFunction)), 
+    storeDataFunction(std::move(init.storeDataFunction)), 
     functionUserdata(std::move(init.functionUserdata)){}
 
 DawnCacheDeviceDescriptor::operator const WGPUDawnCacheDeviceDescriptor&() const noexcept {
@@ -4685,13 +4846,13 @@ DawnCacheDeviceDescriptor::operator const WGPUDawnCacheDeviceDescriptor&() const
 // static_assert(sizeof(DawnCacheDeviceDescriptor) == sizeof(WGPUDawnCacheDeviceDescriptor), "sizeof mismatch for DawnCacheDeviceDescriptor");
 // static_assert(alignof(DawnCacheDeviceDescriptor) == alignof(WGPUDawnCacheDeviceDescriptor), "alignof mismatch for DawnCacheDeviceDescriptor");
 // static_assert(offsetof(DawnCacheDeviceDescriptor, isolationKey) == offsetof(WGPUDawnCacheDeviceDescriptor, isolationKey),
-        // "offsetof mismatch for DawnCacheDeviceDescriptor::isolationKey");
+//         "offsetof mismatch for DawnCacheDeviceDescriptor::isolationKey");
 // static_assert(offsetof(DawnCacheDeviceDescriptor, loadDataFunction) == offsetof(WGPUDawnCacheDeviceDescriptor, loadDataFunction),
-        // "offsetof mismatch for DawnCacheDeviceDescriptor::loadDataFunction");
+//         "offsetof mismatch for DawnCacheDeviceDescriptor::loadDataFunction");
 // static_assert(offsetof(DawnCacheDeviceDescriptor, storeDataFunction) == offsetof(WGPUDawnCacheDeviceDescriptor, storeDataFunction),
-        // "offsetof mismatch for DawnCacheDeviceDescriptor::storeDataFunction");
+//         "offsetof mismatch for DawnCacheDeviceDescriptor::storeDataFunction");
 // static_assert(offsetof(DawnCacheDeviceDescriptor, functionUserdata) == offsetof(WGPUDawnCacheDeviceDescriptor, functionUserdata),
-        // "offsetof mismatch for DawnCacheDeviceDescriptor::functionUserdata");
+//         "offsetof mismatch for DawnCacheDeviceDescriptor::functionUserdata");
 
 // DawnCompilationMessageUtf16 implementation
 DawnCompilationMessageUtf16::DawnCompilationMessageUtf16()
@@ -4703,9 +4864,9 @@ struct DawnCompilationMessageUtf16::Init {
     uint64_t length;
 };
 DawnCompilationMessageUtf16::DawnCompilationMessageUtf16(DawnCompilationMessageUtf16::Init&& init)
-  : ChainedStruct { init.nextInChain, SType::DawnCompilationMessageUtf16 },
-    linePos(std::move(init.linePos)),
-    offset(std::move(init.offset)),
+  : ChainedStruct { init.nextInChain, SType::DawnCompilationMessageUtf16 }, 
+    linePos(std::move(init.linePos)), 
+    offset(std::move(init.offset)), 
     length(std::move(init.length)){}
 
 DawnCompilationMessageUtf16::operator const WGPUDawnCompilationMessageUtf16&() const noexcept {
@@ -4715,11 +4876,11 @@ DawnCompilationMessageUtf16::operator const WGPUDawnCompilationMessageUtf16&() c
 // static_assert(sizeof(DawnCompilationMessageUtf16) == sizeof(WGPUDawnCompilationMessageUtf16), "sizeof mismatch for DawnCompilationMessageUtf16");
 // static_assert(alignof(DawnCompilationMessageUtf16) == alignof(WGPUDawnCompilationMessageUtf16), "alignof mismatch for DawnCompilationMessageUtf16");
 // static_assert(offsetof(DawnCompilationMessageUtf16, linePos) == offsetof(WGPUDawnCompilationMessageUtf16, linePos),
-        // "offsetof mismatch for DawnCompilationMessageUtf16::linePos");
+//         "offsetof mismatch for DawnCompilationMessageUtf16::linePos");
 // static_assert(offsetof(DawnCompilationMessageUtf16, offset) == offsetof(WGPUDawnCompilationMessageUtf16, offset),
-        // "offsetof mismatch for DawnCompilationMessageUtf16::offset");
+//         "offsetof mismatch for DawnCompilationMessageUtf16::offset");
 // static_assert(offsetof(DawnCompilationMessageUtf16, length) == offsetof(WGPUDawnCompilationMessageUtf16, length),
-        // "offsetof mismatch for DawnCompilationMessageUtf16::length");
+//         "offsetof mismatch for DawnCompilationMessageUtf16::length");
 
 // DawnConsumeAdapterDescriptor implementation
 DawnConsumeAdapterDescriptor::DawnConsumeAdapterDescriptor()
@@ -4729,7 +4890,7 @@ struct DawnConsumeAdapterDescriptor::Init {
     Bool consumeAdapter = false;
 };
 DawnConsumeAdapterDescriptor::DawnConsumeAdapterDescriptor(DawnConsumeAdapterDescriptor::Init&& init)
-  : ChainedStruct { init.nextInChain, SType::DawnConsumeAdapterDescriptor },
+  : ChainedStruct { init.nextInChain, SType::DawnConsumeAdapterDescriptor }, 
     consumeAdapter(std::move(init.consumeAdapter)){}
 
 DawnConsumeAdapterDescriptor::operator const WGPUDawnConsumeAdapterDescriptor&() const noexcept {
@@ -4739,7 +4900,7 @@ DawnConsumeAdapterDescriptor::operator const WGPUDawnConsumeAdapterDescriptor&()
 // static_assert(sizeof(DawnConsumeAdapterDescriptor) == sizeof(WGPUDawnConsumeAdapterDescriptor), "sizeof mismatch for DawnConsumeAdapterDescriptor");
 // static_assert(alignof(DawnConsumeAdapterDescriptor) == alignof(WGPUDawnConsumeAdapterDescriptor), "alignof mismatch for DawnConsumeAdapterDescriptor");
 // static_assert(offsetof(DawnConsumeAdapterDescriptor, consumeAdapter) == offsetof(WGPUDawnConsumeAdapterDescriptor, consumeAdapter),
-        // "offsetof mismatch for DawnConsumeAdapterDescriptor::consumeAdapter");
+//         "offsetof mismatch for DawnConsumeAdapterDescriptor::consumeAdapter");
 
 // DawnDeviceAllocatorControl implementation
 DawnDeviceAllocatorControl::DawnDeviceAllocatorControl()
@@ -4749,7 +4910,7 @@ struct DawnDeviceAllocatorControl::Init {
     size_t allocatorHeapBlockSize = 0;
 };
 DawnDeviceAllocatorControl::DawnDeviceAllocatorControl(DawnDeviceAllocatorControl::Init&& init)
-  : ChainedStruct { init.nextInChain, SType::DawnDeviceAllocatorControl },
+  : ChainedStruct { init.nextInChain, SType::DawnDeviceAllocatorControl }, 
     allocatorHeapBlockSize(std::move(init.allocatorHeapBlockSize)){}
 
 DawnDeviceAllocatorControl::operator const WGPUDawnDeviceAllocatorControl&() const noexcept {
@@ -4759,7 +4920,7 @@ DawnDeviceAllocatorControl::operator const WGPUDawnDeviceAllocatorControl&() con
 // static_assert(sizeof(DawnDeviceAllocatorControl) == sizeof(WGPUDawnDeviceAllocatorControl), "sizeof mismatch for DawnDeviceAllocatorControl");
 // static_assert(alignof(DawnDeviceAllocatorControl) == alignof(WGPUDawnDeviceAllocatorControl), "alignof mismatch for DawnDeviceAllocatorControl");
 // static_assert(offsetof(DawnDeviceAllocatorControl, allocatorHeapBlockSize) == offsetof(WGPUDawnDeviceAllocatorControl, allocatorHeapBlockSize),
-        // "offsetof mismatch for DawnDeviceAllocatorControl::allocatorHeapBlockSize");
+//         "offsetof mismatch for DawnDeviceAllocatorControl::allocatorHeapBlockSize");
 
 // DawnDrmFormatProperties implementation
 
@@ -4770,9 +4931,9 @@ DawnDrmFormatProperties::operator const WGPUDawnDrmFormatProperties&() const noe
 // static_assert(sizeof(DawnDrmFormatProperties) == sizeof(WGPUDawnDrmFormatProperties), "sizeof mismatch for DawnDrmFormatProperties");
 // static_assert(alignof(DawnDrmFormatProperties) == alignof(WGPUDawnDrmFormatProperties), "alignof mismatch for DawnDrmFormatProperties");
 // static_assert(offsetof(DawnDrmFormatProperties, modifier) == offsetof(WGPUDawnDrmFormatProperties, modifier),
-        // "offsetof mismatch for DawnDrmFormatProperties::modifier");
+//         "offsetof mismatch for DawnDrmFormatProperties::modifier");
 // static_assert(offsetof(DawnDrmFormatProperties, modifierPlaneCount) == offsetof(WGPUDawnDrmFormatProperties, modifierPlaneCount),
-        // "offsetof mismatch for DawnDrmFormatProperties::modifierPlaneCount");
+//         "offsetof mismatch for DawnDrmFormatProperties::modifierPlaneCount");
 
 // DawnEncoderInternalUsageDescriptor implementation
 DawnEncoderInternalUsageDescriptor::DawnEncoderInternalUsageDescriptor()
@@ -4782,7 +4943,7 @@ struct DawnEncoderInternalUsageDescriptor::Init {
     Bool useInternalUsages = false;
 };
 DawnEncoderInternalUsageDescriptor::DawnEncoderInternalUsageDescriptor(DawnEncoderInternalUsageDescriptor::Init&& init)
-  : ChainedStruct { init.nextInChain, SType::DawnEncoderInternalUsageDescriptor },
+  : ChainedStruct { init.nextInChain, SType::DawnEncoderInternalUsageDescriptor }, 
     useInternalUsages(std::move(init.useInternalUsages)){}
 
 DawnEncoderInternalUsageDescriptor::operator const WGPUDawnEncoderInternalUsageDescriptor&() const noexcept {
@@ -4792,7 +4953,7 @@ DawnEncoderInternalUsageDescriptor::operator const WGPUDawnEncoderInternalUsageD
 // static_assert(sizeof(DawnEncoderInternalUsageDescriptor) == sizeof(WGPUDawnEncoderInternalUsageDescriptor), "sizeof mismatch for DawnEncoderInternalUsageDescriptor");
 // static_assert(alignof(DawnEncoderInternalUsageDescriptor) == alignof(WGPUDawnEncoderInternalUsageDescriptor), "alignof mismatch for DawnEncoderInternalUsageDescriptor");
 // static_assert(offsetof(DawnEncoderInternalUsageDescriptor, useInternalUsages) == offsetof(WGPUDawnEncoderInternalUsageDescriptor, useInternalUsages),
-        // "offsetof mismatch for DawnEncoderInternalUsageDescriptor::useInternalUsages");
+//         "offsetof mismatch for DawnEncoderInternalUsageDescriptor::useInternalUsages");
 
 // DawnFakeBufferOOMForTesting implementation
 DawnFakeBufferOOMForTesting::DawnFakeBufferOOMForTesting()
@@ -4804,9 +4965,9 @@ struct DawnFakeBufferOOMForTesting::Init {
     Bool fakeOOMAtDevice;
 };
 DawnFakeBufferOOMForTesting::DawnFakeBufferOOMForTesting(DawnFakeBufferOOMForTesting::Init&& init)
-  : ChainedStruct { init.nextInChain, SType::DawnFakeBufferOOMForTesting },
-    fakeOOMAtWireClientMap(std::move(init.fakeOOMAtWireClientMap)),
-    fakeOOMAtNativeMap(std::move(init.fakeOOMAtNativeMap)),
+  : ChainedStruct { init.nextInChain, SType::DawnFakeBufferOOMForTesting }, 
+    fakeOOMAtWireClientMap(std::move(init.fakeOOMAtWireClientMap)), 
+    fakeOOMAtNativeMap(std::move(init.fakeOOMAtNativeMap)), 
     fakeOOMAtDevice(std::move(init.fakeOOMAtDevice)){}
 
 DawnFakeBufferOOMForTesting::operator const WGPUDawnFakeBufferOOMForTesting&() const noexcept {
@@ -4816,11 +4977,11 @@ DawnFakeBufferOOMForTesting::operator const WGPUDawnFakeBufferOOMForTesting&() c
 // static_assert(sizeof(DawnFakeBufferOOMForTesting) == sizeof(WGPUDawnFakeBufferOOMForTesting), "sizeof mismatch for DawnFakeBufferOOMForTesting");
 // static_assert(alignof(DawnFakeBufferOOMForTesting) == alignof(WGPUDawnFakeBufferOOMForTesting), "alignof mismatch for DawnFakeBufferOOMForTesting");
 // static_assert(offsetof(DawnFakeBufferOOMForTesting, fakeOOMAtWireClientMap) == offsetof(WGPUDawnFakeBufferOOMForTesting, fakeOOMAtWireClientMap),
-        // "offsetof mismatch for DawnFakeBufferOOMForTesting::fakeOOMAtWireClientMap");
+//         "offsetof mismatch for DawnFakeBufferOOMForTesting::fakeOOMAtWireClientMap");
 // static_assert(offsetof(DawnFakeBufferOOMForTesting, fakeOOMAtNativeMap) == offsetof(WGPUDawnFakeBufferOOMForTesting, fakeOOMAtNativeMap),
-        // "offsetof mismatch for DawnFakeBufferOOMForTesting::fakeOOMAtNativeMap");
+//         "offsetof mismatch for DawnFakeBufferOOMForTesting::fakeOOMAtNativeMap");
 // static_assert(offsetof(DawnFakeBufferOOMForTesting, fakeOOMAtDevice) == offsetof(WGPUDawnFakeBufferOOMForTesting, fakeOOMAtDevice),
-        // "offsetof mismatch for DawnFakeBufferOOMForTesting::fakeOOMAtDevice");
+//         "offsetof mismatch for DawnFakeBufferOOMForTesting::fakeOOMAtDevice");
 
 // DawnFakeDeviceInitializeErrorForTesting implementation
 DawnFakeDeviceInitializeErrorForTesting::DawnFakeDeviceInitializeErrorForTesting()
@@ -4846,7 +5007,7 @@ struct DawnHostMappedPointerLimits::Init {
     uint32_t hostMappedPointerAlignment = kLimitU32Undefined;
 };
 DawnHostMappedPointerLimits::DawnHostMappedPointerLimits(DawnHostMappedPointerLimits::Init&& init)
-  : ChainedStructOut { init.nextInChain, SType::DawnHostMappedPointerLimits },
+  : ChainedStructOut { init.nextInChain, SType::DawnHostMappedPointerLimits }, 
     hostMappedPointerAlignment(std::move(init.hostMappedPointerAlignment)){}
 
 DawnHostMappedPointerLimits::operator const WGPUDawnHostMappedPointerLimits&() const noexcept {
@@ -4856,7 +5017,7 @@ DawnHostMappedPointerLimits::operator const WGPUDawnHostMappedPointerLimits&() c
 // static_assert(sizeof(DawnHostMappedPointerLimits) == sizeof(WGPUDawnHostMappedPointerLimits), "sizeof mismatch for DawnHostMappedPointerLimits");
 // static_assert(alignof(DawnHostMappedPointerLimits) == alignof(WGPUDawnHostMappedPointerLimits), "alignof mismatch for DawnHostMappedPointerLimits");
 // static_assert(offsetof(DawnHostMappedPointerLimits, hostMappedPointerAlignment) == offsetof(WGPUDawnHostMappedPointerLimits, hostMappedPointerAlignment),
-        // "offsetof mismatch for DawnHostMappedPointerLimits::hostMappedPointerAlignment");
+//         "offsetof mismatch for DawnHostMappedPointerLimits::hostMappedPointerAlignment");
 
 // DawnInjectedInvalidSType implementation
 DawnInjectedInvalidSType::DawnInjectedInvalidSType()
@@ -4866,7 +5027,7 @@ struct DawnInjectedInvalidSType::Init {
     SType invalidSType = {};
 };
 DawnInjectedInvalidSType::DawnInjectedInvalidSType(DawnInjectedInvalidSType::Init&& init)
-  : ChainedStruct { init.nextInChain, SType::DawnInjectedInvalidSType },
+  : ChainedStruct { init.nextInChain, SType::DawnInjectedInvalidSType }, 
     invalidSType(std::move(init.invalidSType)){}
 
 DawnInjectedInvalidSType::operator const WGPUDawnInjectedInvalidSType&() const noexcept {
@@ -4876,27 +5037,27 @@ DawnInjectedInvalidSType::operator const WGPUDawnInjectedInvalidSType&() const n
 // static_assert(sizeof(DawnInjectedInvalidSType) == sizeof(WGPUDawnInjectedInvalidSType), "sizeof mismatch for DawnInjectedInvalidSType");
 // static_assert(alignof(DawnInjectedInvalidSType) == alignof(WGPUDawnInjectedInvalidSType), "alignof mismatch for DawnInjectedInvalidSType");
 // static_assert(offsetof(DawnInjectedInvalidSType, invalidSType) == offsetof(WGPUDawnInjectedInvalidSType, invalidSType),
-        // "offsetof mismatch for DawnInjectedInvalidSType::invalidSType");
+//         "offsetof mismatch for DawnInjectedInvalidSType::invalidSType");
 
-// DawnRenderPassColorAttachmentRenderToSingleSampled implementation
-DawnRenderPassColorAttachmentRenderToSingleSampled::DawnRenderPassColorAttachmentRenderToSingleSampled()
-  : ChainedStruct { nullptr, SType::DawnRenderPassColorAttachmentRenderToSingleSampled } {}
-struct DawnRenderPassColorAttachmentRenderToSingleSampled::Init {
+// DawnRenderPassSampleCount implementation
+DawnRenderPassSampleCount::DawnRenderPassSampleCount()
+  : ChainedStruct { nullptr, SType::DawnRenderPassSampleCount } {}
+struct DawnRenderPassSampleCount::Init {
     ChainedStruct * const nextInChain;
-    uint32_t implicitSampleCount = 1;
+    uint32_t sampleCount = 1;
 };
-DawnRenderPassColorAttachmentRenderToSingleSampled::DawnRenderPassColorAttachmentRenderToSingleSampled(DawnRenderPassColorAttachmentRenderToSingleSampled::Init&& init)
-  : ChainedStruct { init.nextInChain, SType::DawnRenderPassColorAttachmentRenderToSingleSampled },
-    implicitSampleCount(std::move(init.implicitSampleCount)){}
+DawnRenderPassSampleCount::DawnRenderPassSampleCount(DawnRenderPassSampleCount::Init&& init)
+  : ChainedStruct { init.nextInChain, SType::DawnRenderPassSampleCount }, 
+    sampleCount(std::move(init.sampleCount)){}
 
-DawnRenderPassColorAttachmentRenderToSingleSampled::operator const WGPUDawnRenderPassColorAttachmentRenderToSingleSampled&() const noexcept {
-    return *reinterpret_cast<const WGPUDawnRenderPassColorAttachmentRenderToSingleSampled*>(this);
+DawnRenderPassSampleCount::operator const WGPUDawnRenderPassSampleCount&() const noexcept {
+    return *reinterpret_cast<const WGPUDawnRenderPassSampleCount*>(this);
 }
 
-// static_assert(sizeof(DawnRenderPassColorAttachmentRenderToSingleSampled) == sizeof(WGPUDawnRenderPassColorAttachmentRenderToSingleSampled), "sizeof mismatch for DawnRenderPassColorAttachmentRenderToSingleSampled");
-// static_assert(alignof(DawnRenderPassColorAttachmentRenderToSingleSampled) == alignof(WGPUDawnRenderPassColorAttachmentRenderToSingleSampled), "alignof mismatch for DawnRenderPassColorAttachmentRenderToSingleSampled");
-// static_assert(offsetof(DawnRenderPassColorAttachmentRenderToSingleSampled, implicitSampleCount) == offsetof(WGPUDawnRenderPassColorAttachmentRenderToSingleSampled, implicitSampleCount),
-        // "offsetof mismatch for DawnRenderPassColorAttachmentRenderToSingleSampled::implicitSampleCount");
+// static_assert(sizeof(DawnRenderPassSampleCount) == sizeof(WGPUDawnRenderPassSampleCount), "sizeof mismatch for DawnRenderPassSampleCount");
+// static_assert(alignof(DawnRenderPassSampleCount) == alignof(WGPUDawnRenderPassSampleCount), "alignof mismatch for DawnRenderPassSampleCount");
+// static_assert(offsetof(DawnRenderPassSampleCount, sampleCount) == offsetof(WGPUDawnRenderPassSampleCount, sampleCount),
+//         "offsetof mismatch for DawnRenderPassSampleCount::sampleCount");
 
 // DawnShaderModuleSPIRVOptionsDescriptor implementation
 DawnShaderModuleSPIRVOptionsDescriptor::DawnShaderModuleSPIRVOptionsDescriptor()
@@ -4906,7 +5067,7 @@ struct DawnShaderModuleSPIRVOptionsDescriptor::Init {
     Bool allowNonUniformDerivatives = false;
 };
 DawnShaderModuleSPIRVOptionsDescriptor::DawnShaderModuleSPIRVOptionsDescriptor(DawnShaderModuleSPIRVOptionsDescriptor::Init&& init)
-  : ChainedStruct { init.nextInChain, SType::DawnShaderModuleSPIRVOptionsDescriptor },
+  : ChainedStruct { init.nextInChain, SType::DawnShaderModuleSPIRVOptionsDescriptor }, 
     allowNonUniformDerivatives(std::move(init.allowNonUniformDerivatives)){}
 
 DawnShaderModuleSPIRVOptionsDescriptor::operator const WGPUDawnShaderModuleSPIRVOptionsDescriptor&() const noexcept {
@@ -4916,7 +5077,7 @@ DawnShaderModuleSPIRVOptionsDescriptor::operator const WGPUDawnShaderModuleSPIRV
 // static_assert(sizeof(DawnShaderModuleSPIRVOptionsDescriptor) == sizeof(WGPUDawnShaderModuleSPIRVOptionsDescriptor), "sizeof mismatch for DawnShaderModuleSPIRVOptionsDescriptor");
 // static_assert(alignof(DawnShaderModuleSPIRVOptionsDescriptor) == alignof(WGPUDawnShaderModuleSPIRVOptionsDescriptor), "alignof mismatch for DawnShaderModuleSPIRVOptionsDescriptor");
 // static_assert(offsetof(DawnShaderModuleSPIRVOptionsDescriptor, allowNonUniformDerivatives) == offsetof(WGPUDawnShaderModuleSPIRVOptionsDescriptor, allowNonUniformDerivatives),
-        // "offsetof mismatch for DawnShaderModuleSPIRVOptionsDescriptor::allowNonUniformDerivatives");
+//         "offsetof mismatch for DawnShaderModuleSPIRVOptionsDescriptor::allowNonUniformDerivatives");
 
 // DawnTexelCopyBufferRowAlignmentLimits implementation
 DawnTexelCopyBufferRowAlignmentLimits::DawnTexelCopyBufferRowAlignmentLimits()
@@ -4926,7 +5087,7 @@ struct DawnTexelCopyBufferRowAlignmentLimits::Init {
     uint32_t minTexelCopyBufferRowAlignment = kLimitU32Undefined;
 };
 DawnTexelCopyBufferRowAlignmentLimits::DawnTexelCopyBufferRowAlignmentLimits(DawnTexelCopyBufferRowAlignmentLimits::Init&& init)
-  : ChainedStructOut { init.nextInChain, SType::DawnTexelCopyBufferRowAlignmentLimits },
+  : ChainedStructOut { init.nextInChain, SType::DawnTexelCopyBufferRowAlignmentLimits }, 
     minTexelCopyBufferRowAlignment(std::move(init.minTexelCopyBufferRowAlignment)){}
 
 DawnTexelCopyBufferRowAlignmentLimits::operator const WGPUDawnTexelCopyBufferRowAlignmentLimits&() const noexcept {
@@ -4936,7 +5097,7 @@ DawnTexelCopyBufferRowAlignmentLimits::operator const WGPUDawnTexelCopyBufferRow
 // static_assert(sizeof(DawnTexelCopyBufferRowAlignmentLimits) == sizeof(WGPUDawnTexelCopyBufferRowAlignmentLimits), "sizeof mismatch for DawnTexelCopyBufferRowAlignmentLimits");
 // static_assert(alignof(DawnTexelCopyBufferRowAlignmentLimits) == alignof(WGPUDawnTexelCopyBufferRowAlignmentLimits), "alignof mismatch for DawnTexelCopyBufferRowAlignmentLimits");
 // static_assert(offsetof(DawnTexelCopyBufferRowAlignmentLimits, minTexelCopyBufferRowAlignment) == offsetof(WGPUDawnTexelCopyBufferRowAlignmentLimits, minTexelCopyBufferRowAlignment),
-        // "offsetof mismatch for DawnTexelCopyBufferRowAlignmentLimits::minTexelCopyBufferRowAlignment");
+//         "offsetof mismatch for DawnTexelCopyBufferRowAlignmentLimits::minTexelCopyBufferRowAlignment");
 
 // DawnTextureInternalUsageDescriptor implementation
 DawnTextureInternalUsageDescriptor::DawnTextureInternalUsageDescriptor()
@@ -4946,7 +5107,7 @@ struct DawnTextureInternalUsageDescriptor::Init {
     TextureUsage internalUsage = TextureUsage::None;
 };
 DawnTextureInternalUsageDescriptor::DawnTextureInternalUsageDescriptor(DawnTextureInternalUsageDescriptor::Init&& init)
-  : ChainedStruct { init.nextInChain, SType::DawnTextureInternalUsageDescriptor },
+  : ChainedStruct { init.nextInChain, SType::DawnTextureInternalUsageDescriptor }, 
     internalUsage(std::move(init.internalUsage)){}
 
 DawnTextureInternalUsageDescriptor::operator const WGPUDawnTextureInternalUsageDescriptor&() const noexcept {
@@ -4956,7 +5117,7 @@ DawnTextureInternalUsageDescriptor::operator const WGPUDawnTextureInternalUsageD
 // static_assert(sizeof(DawnTextureInternalUsageDescriptor) == sizeof(WGPUDawnTextureInternalUsageDescriptor), "sizeof mismatch for DawnTextureInternalUsageDescriptor");
 // static_assert(alignof(DawnTextureInternalUsageDescriptor) == alignof(WGPUDawnTextureInternalUsageDescriptor), "alignof mismatch for DawnTextureInternalUsageDescriptor");
 // static_assert(offsetof(DawnTextureInternalUsageDescriptor, internalUsage) == offsetof(WGPUDawnTextureInternalUsageDescriptor, internalUsage),
-        // "offsetof mismatch for DawnTextureInternalUsageDescriptor::internalUsage");
+//         "offsetof mismatch for DawnTextureInternalUsageDescriptor::internalUsage");
 
 // DawnTogglesDescriptor implementation
 DawnTogglesDescriptor::DawnTogglesDescriptor()
@@ -4969,10 +5130,10 @@ struct DawnTogglesDescriptor::Init {
     const char* const * disabledToggles = nullptr;
 };
 DawnTogglesDescriptor::DawnTogglesDescriptor(DawnTogglesDescriptor::Init&& init)
-  : ChainedStruct { init.nextInChain, SType::DawnTogglesDescriptor },
-    enabledToggleCount(std::move(init.enabledToggleCount)),
-    enabledToggles(std::move(init.enabledToggles)),
-    disabledToggleCount(std::move(init.disabledToggleCount)),
+  : ChainedStruct { init.nextInChain, SType::DawnTogglesDescriptor }, 
+    enabledToggleCount(std::move(init.enabledToggleCount)), 
+    enabledToggles(std::move(init.enabledToggles)), 
+    disabledToggleCount(std::move(init.disabledToggleCount)), 
     disabledToggles(std::move(init.disabledToggles)){}
 
 DawnTogglesDescriptor::operator const WGPUDawnTogglesDescriptor&() const noexcept {
@@ -4982,13 +5143,13 @@ DawnTogglesDescriptor::operator const WGPUDawnTogglesDescriptor&() const noexcep
 // static_assert(sizeof(DawnTogglesDescriptor) == sizeof(WGPUDawnTogglesDescriptor), "sizeof mismatch for DawnTogglesDescriptor");
 // static_assert(alignof(DawnTogglesDescriptor) == alignof(WGPUDawnTogglesDescriptor), "alignof mismatch for DawnTogglesDescriptor");
 // static_assert(offsetof(DawnTogglesDescriptor, enabledToggleCount) == offsetof(WGPUDawnTogglesDescriptor, enabledToggleCount),
-        // "offsetof mismatch for DawnTogglesDescriptor::enabledToggleCount");
+//         "offsetof mismatch for DawnTogglesDescriptor::enabledToggleCount");
 // static_assert(offsetof(DawnTogglesDescriptor, enabledToggles) == offsetof(WGPUDawnTogglesDescriptor, enabledToggles),
-        // "offsetof mismatch for DawnTogglesDescriptor::enabledToggles");
+//         "offsetof mismatch for DawnTogglesDescriptor::enabledToggles");
 // static_assert(offsetof(DawnTogglesDescriptor, disabledToggleCount) == offsetof(WGPUDawnTogglesDescriptor, disabledToggleCount),
-        // "offsetof mismatch for DawnTogglesDescriptor::disabledToggleCount");
+//         "offsetof mismatch for DawnTogglesDescriptor::disabledToggleCount");
 // static_assert(offsetof(DawnTogglesDescriptor, disabledToggles) == offsetof(WGPUDawnTogglesDescriptor, disabledToggles),
-        // "offsetof mismatch for DawnTogglesDescriptor::disabledToggles");
+//         "offsetof mismatch for DawnTogglesDescriptor::disabledToggles");
 
 // DawnWGSLBlocklist implementation
 DawnWGSLBlocklist::DawnWGSLBlocklist()
@@ -4999,8 +5160,8 @@ struct DawnWGSLBlocklist::Init {
     const char* const * blocklistedFeatures = nullptr;
 };
 DawnWGSLBlocklist::DawnWGSLBlocklist(DawnWGSLBlocklist::Init&& init)
-  : ChainedStruct { init.nextInChain, SType::DawnWGSLBlocklist },
-    blocklistedFeatureCount(std::move(init.blocklistedFeatureCount)),
+  : ChainedStruct { init.nextInChain, SType::DawnWGSLBlocklist }, 
+    blocklistedFeatureCount(std::move(init.blocklistedFeatureCount)), 
     blocklistedFeatures(std::move(init.blocklistedFeatures)){}
 
 DawnWGSLBlocklist::operator const WGPUDawnWGSLBlocklist&() const noexcept {
@@ -5010,9 +5171,9 @@ DawnWGSLBlocklist::operator const WGPUDawnWGSLBlocklist&() const noexcept {
 // static_assert(sizeof(DawnWGSLBlocklist) == sizeof(WGPUDawnWGSLBlocklist), "sizeof mismatch for DawnWGSLBlocklist");
 // static_assert(alignof(DawnWGSLBlocklist) == alignof(WGPUDawnWGSLBlocklist), "alignof mismatch for DawnWGSLBlocklist");
 // static_assert(offsetof(DawnWGSLBlocklist, blocklistedFeatureCount) == offsetof(WGPUDawnWGSLBlocklist, blocklistedFeatureCount),
-        // "offsetof mismatch for DawnWGSLBlocklist::blocklistedFeatureCount");
+//         "offsetof mismatch for DawnWGSLBlocklist::blocklistedFeatureCount");
 // static_assert(offsetof(DawnWGSLBlocklist, blocklistedFeatures) == offsetof(WGPUDawnWGSLBlocklist, blocklistedFeatures),
-        // "offsetof mismatch for DawnWGSLBlocklist::blocklistedFeatures");
+//         "offsetof mismatch for DawnWGSLBlocklist::blocklistedFeatures");
 
 // DawnWireWGSLControl implementation
 DawnWireWGSLControl::DawnWireWGSLControl()
@@ -5024,9 +5185,9 @@ struct DawnWireWGSLControl::Init {
     Bool enableTesting = false;
 };
 DawnWireWGSLControl::DawnWireWGSLControl(DawnWireWGSLControl::Init&& init)
-  : ChainedStruct { init.nextInChain, SType::DawnWireWGSLControl },
-    enableExperimental(std::move(init.enableExperimental)),
-    enableUnsafe(std::move(init.enableUnsafe)),
+  : ChainedStruct { init.nextInChain, SType::DawnWireWGSLControl }, 
+    enableExperimental(std::move(init.enableExperimental)), 
+    enableUnsafe(std::move(init.enableUnsafe)), 
     enableTesting(std::move(init.enableTesting)){}
 
 DawnWireWGSLControl::operator const WGPUDawnWireWGSLControl&() const noexcept {
@@ -5036,46 +5197,11 @@ DawnWireWGSLControl::operator const WGPUDawnWireWGSLControl&() const noexcept {
 // static_assert(sizeof(DawnWireWGSLControl) == sizeof(WGPUDawnWireWGSLControl), "sizeof mismatch for DawnWireWGSLControl");
 // static_assert(alignof(DawnWireWGSLControl) == alignof(WGPUDawnWireWGSLControl), "alignof mismatch for DawnWireWGSLControl");
 // static_assert(offsetof(DawnWireWGSLControl, enableExperimental) == offsetof(WGPUDawnWireWGSLControl, enableExperimental),
-        // "offsetof mismatch for DawnWireWGSLControl::enableExperimental");
+//         "offsetof mismatch for DawnWireWGSLControl::enableExperimental");
 // static_assert(offsetof(DawnWireWGSLControl, enableUnsafe) == offsetof(WGPUDawnWireWGSLControl, enableUnsafe),
-        // "offsetof mismatch for DawnWireWGSLControl::enableUnsafe");
+//         "offsetof mismatch for DawnWireWGSLControl::enableUnsafe");
 // static_assert(offsetof(DawnWireWGSLControl, enableTesting) == offsetof(WGPUDawnWireWGSLControl, enableTesting),
-        // "offsetof mismatch for DawnWireWGSLControl::enableTesting");
-
-// DynamicBindingArrayLayout implementation
-
-DynamicBindingArrayLayout::operator const WGPUDynamicBindingArrayLayout&() const noexcept {
-    return *reinterpret_cast<const WGPUDynamicBindingArrayLayout*>(this);
-}
-
-// static_assert(sizeof(DynamicBindingArrayLayout) == sizeof(WGPUDynamicBindingArrayLayout), "sizeof mismatch for DynamicBindingArrayLayout");
-// static_assert(alignof(DynamicBindingArrayLayout) == alignof(WGPUDynamicBindingArrayLayout), "alignof mismatch for DynamicBindingArrayLayout");
-// static_assert(offsetof(DynamicBindingArrayLayout, nextInChain) == offsetof(WGPUDynamicBindingArrayLayout, nextInChain),
-        // "offsetof mismatch for DynamicBindingArrayLayout::nextInChain");
-// static_assert(offsetof(DynamicBindingArrayLayout, start) == offsetof(WGPUDynamicBindingArrayLayout, start),
-        // "offsetof mismatch for DynamicBindingArrayLayout::start");
-// static_assert(offsetof(DynamicBindingArrayLayout, kind) == offsetof(WGPUDynamicBindingArrayLayout, kind),
-        // "offsetof mismatch for DynamicBindingArrayLayout::kind");
-
-// DynamicBindingArrayLimits implementation
-DynamicBindingArrayLimits::DynamicBindingArrayLimits()
-  : ChainedStructOut { nullptr, SType::DynamicBindingArrayLimits } {}
-struct DynamicBindingArrayLimits::Init {
-    ChainedStructOut *  nextInChain;
-    uint32_t maxDynamicBindingArraySize = kLimitU32Undefined;
-};
-DynamicBindingArrayLimits::DynamicBindingArrayLimits(DynamicBindingArrayLimits::Init&& init)
-  : ChainedStructOut { init.nextInChain, SType::DynamicBindingArrayLimits },
-    maxDynamicBindingArraySize(std::move(init.maxDynamicBindingArraySize)){}
-
-DynamicBindingArrayLimits::operator const WGPUDynamicBindingArrayLimits&() const noexcept {
-    return *reinterpret_cast<const WGPUDynamicBindingArrayLimits*>(this);
-}
-
-// static_assert(sizeof(DynamicBindingArrayLimits) == sizeof(WGPUDynamicBindingArrayLimits), "sizeof mismatch for DynamicBindingArrayLimits");
-// static_assert(alignof(DynamicBindingArrayLimits) == alignof(WGPUDynamicBindingArrayLimits), "alignof mismatch for DynamicBindingArrayLimits");
-// static_assert(offsetof(DynamicBindingArrayLimits, maxDynamicBindingArraySize) == offsetof(WGPUDynamicBindingArrayLimits, maxDynamicBindingArraySize),
-        // "offsetof mismatch for DynamicBindingArrayLimits::maxDynamicBindingArraySize");
+//         "offsetof mismatch for DawnWireWGSLControl::enableTesting");
 
 // EmscriptenSurfaceSourceCanvasHTMLSelector implementation
 EmscriptenSurfaceSourceCanvasHTMLSelector::EmscriptenSurfaceSourceCanvasHTMLSelector()
@@ -5085,7 +5211,7 @@ struct EmscriptenSurfaceSourceCanvasHTMLSelector::Init {
     StringView selector = {};
 };
 EmscriptenSurfaceSourceCanvasHTMLSelector::EmscriptenSurfaceSourceCanvasHTMLSelector(EmscriptenSurfaceSourceCanvasHTMLSelector::Init&& init)
-  : ChainedStruct { init.nextInChain, SType::EmscriptenSurfaceSourceCanvasHTMLSelector },
+  : ChainedStruct { init.nextInChain, SType::EmscriptenSurfaceSourceCanvasHTMLSelector }, 
     selector(std::move(init.selector)){}
 
 EmscriptenSurfaceSourceCanvasHTMLSelector::operator const WGPUEmscriptenSurfaceSourceCanvasHTMLSelector&() const noexcept {
@@ -5095,7 +5221,7 @@ EmscriptenSurfaceSourceCanvasHTMLSelector::operator const WGPUEmscriptenSurfaceS
 // static_assert(sizeof(EmscriptenSurfaceSourceCanvasHTMLSelector) == sizeof(WGPUEmscriptenSurfaceSourceCanvasHTMLSelector), "sizeof mismatch for EmscriptenSurfaceSourceCanvasHTMLSelector");
 // static_assert(alignof(EmscriptenSurfaceSourceCanvasHTMLSelector) == alignof(WGPUEmscriptenSurfaceSourceCanvasHTMLSelector), "alignof mismatch for EmscriptenSurfaceSourceCanvasHTMLSelector");
 // static_assert(offsetof(EmscriptenSurfaceSourceCanvasHTMLSelector, selector) == offsetof(WGPUEmscriptenSurfaceSourceCanvasHTMLSelector, selector),
-        // "offsetof mismatch for EmscriptenSurfaceSourceCanvasHTMLSelector::selector");
+//         "offsetof mismatch for EmscriptenSurfaceSourceCanvasHTMLSelector::selector");
 
 // Extent2D implementation
 
@@ -5106,9 +5232,9 @@ Extent2D::operator const WGPUExtent2D&() const noexcept {
 // static_assert(sizeof(Extent2D) == sizeof(WGPUExtent2D), "sizeof mismatch for Extent2D");
 // static_assert(alignof(Extent2D) == alignof(WGPUExtent2D), "alignof mismatch for Extent2D");
 // static_assert(offsetof(Extent2D, width) == offsetof(WGPUExtent2D, width),
-        // "offsetof mismatch for Extent2D::width");
+//         "offsetof mismatch for Extent2D::width");
 // static_assert(offsetof(Extent2D, height) == offsetof(WGPUExtent2D, height),
-        // "offsetof mismatch for Extent2D::height");
+//         "offsetof mismatch for Extent2D::height");
 
 // Extent3D implementation
 
@@ -5133,17 +5259,17 @@ struct ExternalTextureBindingEntry::Init {
     ExternalTexture externalTexture = nullptr;
 };
 ExternalTextureBindingEntry::ExternalTextureBindingEntry(ExternalTextureBindingEntry::Init&& init)
-  : ChainedStruct { init.nextInChain, SType::ExternalTextureBindingEntry },
+  : ChainedStruct { init.nextInChain, SType::ExternalTextureBindingEntry }, 
     externalTexture(std::move(init.externalTexture)){}
 
 ExternalTextureBindingEntry::operator const WGPUExternalTextureBindingEntry&() const noexcept {
     return *reinterpret_cast<const WGPUExternalTextureBindingEntry*>(this);
 }
 
-// static_assert(sizeof(ExternalTextureBindingEntry) == sizeof(WGPUExternalTextureBindingEntry), "sizeof mismatch for ExternalTextureBindingEntry");
-// static_assert(alignof(ExternalTextureBindingEntry) == alignof(WGPUExternalTextureBindingEntry), "alignof mismatch for ExternalTextureBindingEntry");
-// static_assert(offsetof(ExternalTextureBindingEntry, externalTexture) == offsetof(WGPUExternalTextureBindingEntry, externalTexture),
-        // "offsetof mismatch for ExternalTextureBindingEntry::externalTexture");
+static_assert(sizeof(ExternalTextureBindingEntry) == sizeof(WGPUExternalTextureBindingEntry), "sizeof mismatch for ExternalTextureBindingEntry");
+static_assert(alignof(ExternalTextureBindingEntry) == alignof(WGPUExternalTextureBindingEntry), "alignof mismatch for ExternalTextureBindingEntry");
+static_assert(offsetof(ExternalTextureBindingEntry, externalTexture) == offsetof(WGPUExternalTextureBindingEntry, externalTexture),
+        "offsetof mismatch for ExternalTextureBindingEntry::externalTexture");
 
 // ExternalTextureBindingLayout implementation
 ExternalTextureBindingLayout::ExternalTextureBindingLayout()
@@ -5158,8 +5284,8 @@ ExternalTextureBindingLayout::operator const WGPUExternalTextureBindingLayout&()
     return *reinterpret_cast<const WGPUExternalTextureBindingLayout*>(this);
 }
 
-// static_assert(sizeof(ExternalTextureBindingLayout) == sizeof(WGPUExternalTextureBindingLayout), "sizeof mismatch for ExternalTextureBindingLayout");
-// static_assert(alignof(ExternalTextureBindingLayout) == alignof(WGPUExternalTextureBindingLayout), "alignof mismatch for ExternalTextureBindingLayout");
+static_assert(sizeof(ExternalTextureBindingLayout) == sizeof(WGPUExternalTextureBindingLayout), "sizeof mismatch for ExternalTextureBindingLayout");
+static_assert(alignof(ExternalTextureBindingLayout) == alignof(WGPUExternalTextureBindingLayout), "alignof mismatch for ExternalTextureBindingLayout");
 
 // Future implementation
 
@@ -5178,12 +5304,12 @@ InstanceLimits::operator const WGPUInstanceLimits&() const noexcept {
     return *reinterpret_cast<const WGPUInstanceLimits*>(this);
 }
 
-// static_assert(sizeof(InstanceLimits) == sizeof(WGPUInstanceLimits), "sizeof mismatch for InstanceLimits");
-// static_assert(alignof(InstanceLimits) == alignof(WGPUInstanceLimits), "alignof mismatch for InstanceLimits");
-// static_assert(offsetof(InstanceLimits, nextInChain) == offsetof(WGPUInstanceLimits, nextInChain),
-        // "offsetof mismatch for InstanceLimits::nextInChain");
-// static_assert(offsetof(InstanceLimits, timedWaitAnyMaxCount) == offsetof(WGPUInstanceLimits, timedWaitAnyMaxCount),
-        // "offsetof mismatch for InstanceLimits::timedWaitAnyMaxCount");
+static_assert(sizeof(InstanceLimits) == sizeof(WGPUInstanceLimits), "sizeof mismatch for InstanceLimits");
+static_assert(alignof(InstanceLimits) == alignof(WGPUInstanceLimits), "alignof mismatch for InstanceLimits");
+static_assert(offsetof(InstanceLimits, nextInChain) == offsetof(WGPUInstanceLimits, nextInChain),
+        "offsetof mismatch for InstanceLimits::nextInChain");
+static_assert(offsetof(InstanceLimits, timedWaitAnyMaxCount) == offsetof(WGPUInstanceLimits, timedWaitAnyMaxCount),
+        "offsetof mismatch for InstanceLimits::timedWaitAnyMaxCount");
 
 // INTERNAL_HAVE_EMDAWNWEBGPU_HEADER implementation
 
@@ -5194,7 +5320,7 @@ INTERNAL_HAVE_EMDAWNWEBGPU_HEADER::operator const WGPUINTERNAL_HAVE_EMDAWNWEBGPU
 // static_assert(sizeof(INTERNAL_HAVE_EMDAWNWEBGPU_HEADER) == sizeof(WGPUINTERNAL_HAVE_EMDAWNWEBGPU_HEADER), "sizeof mismatch for INTERNAL_HAVE_EMDAWNWEBGPU_HEADER");
 // static_assert(alignof(INTERNAL_HAVE_EMDAWNWEBGPU_HEADER) == alignof(WGPUINTERNAL_HAVE_EMDAWNWEBGPU_HEADER), "alignof mismatch for INTERNAL_HAVE_EMDAWNWEBGPU_HEADER");
 // static_assert(offsetof(INTERNAL_HAVE_EMDAWNWEBGPU_HEADER, unused) == offsetof(WGPUINTERNAL_HAVE_EMDAWNWEBGPU_HEADER, unused),
-        // "offsetof mismatch for INTERNAL_HAVE_EMDAWNWEBGPU_HEADER::unused");
+//         "offsetof mismatch for INTERNAL_HAVE_EMDAWNWEBGPU_HEADER::unused");
 
 // MemoryHeapInfo implementation
 
@@ -5205,9 +5331,9 @@ MemoryHeapInfo::operator const WGPUMemoryHeapInfo&() const noexcept {
 // static_assert(sizeof(MemoryHeapInfo) == sizeof(WGPUMemoryHeapInfo), "sizeof mismatch for MemoryHeapInfo");
 // static_assert(alignof(MemoryHeapInfo) == alignof(WGPUMemoryHeapInfo), "alignof mismatch for MemoryHeapInfo");
 // static_assert(offsetof(MemoryHeapInfo, properties) == offsetof(WGPUMemoryHeapInfo, properties),
-        // "offsetof mismatch for MemoryHeapInfo::properties");
+//         "offsetof mismatch for MemoryHeapInfo::properties");
 // static_assert(offsetof(MemoryHeapInfo, size) == offsetof(WGPUMemoryHeapInfo, size),
-        // "offsetof mismatch for MemoryHeapInfo::size");
+//         "offsetof mismatch for MemoryHeapInfo::size");
 
 // MultisampleState implementation
 
@@ -5235,9 +5361,9 @@ Origin2D::operator const WGPUOrigin2D&() const noexcept {
 // static_assert(sizeof(Origin2D) == sizeof(WGPUOrigin2D), "sizeof mismatch for Origin2D");
 // static_assert(alignof(Origin2D) == alignof(WGPUOrigin2D), "alignof mismatch for Origin2D");
 // static_assert(offsetof(Origin2D, x) == offsetof(WGPUOrigin2D, x),
-        // "offsetof mismatch for Origin2D::x");
+//         "offsetof mismatch for Origin2D::x");
 // static_assert(offsetof(Origin2D, y) == offsetof(WGPUOrigin2D, y),
-        // "offsetof mismatch for Origin2D::y");
+//         "offsetof mismatch for Origin2D::y");
 
 // Origin3D implementation
 
@@ -5271,6 +5397,26 @@ static_assert(offsetof(PassTimestampWrites, beginningOfPassWriteIndex) == offset
 static_assert(offsetof(PassTimestampWrites, endOfPassWriteIndex) == offsetof(WGPUPassTimestampWrites, endOfPassWriteIndex),
         "offsetof mismatch for PassTimestampWrites::endOfPassWriteIndex");
 
+// PipelineLayoutResourceTable implementation
+PipelineLayoutResourceTable::PipelineLayoutResourceTable()
+  : ChainedStruct { nullptr, SType::PipelineLayoutResourceTable } {}
+struct PipelineLayoutResourceTable::Init {
+    ChainedStruct * const nextInChain;
+    Bool usesResourceTable = false;
+};
+PipelineLayoutResourceTable::PipelineLayoutResourceTable(PipelineLayoutResourceTable::Init&& init)
+  : ChainedStruct { init.nextInChain, SType::PipelineLayoutResourceTable }, 
+    usesResourceTable(std::move(init.usesResourceTable)){}
+
+PipelineLayoutResourceTable::operator const WGPUPipelineLayoutResourceTable&() const noexcept {
+    return *reinterpret_cast<const WGPUPipelineLayoutResourceTable*>(this);
+}
+
+// static_assert(sizeof(PipelineLayoutResourceTable) == sizeof(WGPUPipelineLayoutResourceTable), "sizeof mismatch for PipelineLayoutResourceTable");
+// static_assert(alignof(PipelineLayoutResourceTable) == alignof(WGPUPipelineLayoutResourceTable), "alignof mismatch for PipelineLayoutResourceTable");
+// static_assert(offsetof(PipelineLayoutResourceTable, usesResourceTable) == offsetof(WGPUPipelineLayoutResourceTable, usesResourceTable),
+//         "offsetof mismatch for PipelineLayoutResourceTable::usesResourceTable");
+
 // PipelineLayoutStorageAttachment implementation
 
 PipelineLayoutStorageAttachment::operator const WGPUPipelineLayoutStorageAttachment&() const noexcept {
@@ -5280,11 +5426,11 @@ PipelineLayoutStorageAttachment::operator const WGPUPipelineLayoutStorageAttachm
 // static_assert(sizeof(PipelineLayoutStorageAttachment) == sizeof(WGPUPipelineLayoutStorageAttachment), "sizeof mismatch for PipelineLayoutStorageAttachment");
 // static_assert(alignof(PipelineLayoutStorageAttachment) == alignof(WGPUPipelineLayoutStorageAttachment), "alignof mismatch for PipelineLayoutStorageAttachment");
 // static_assert(offsetof(PipelineLayoutStorageAttachment, nextInChain) == offsetof(WGPUPipelineLayoutStorageAttachment, nextInChain),
-        // "offsetof mismatch for PipelineLayoutStorageAttachment::nextInChain");
+//         "offsetof mismatch for PipelineLayoutStorageAttachment::nextInChain");
 // static_assert(offsetof(PipelineLayoutStorageAttachment, offset) == offsetof(WGPUPipelineLayoutStorageAttachment, offset),
-        // "offsetof mismatch for PipelineLayoutStorageAttachment::offset");
+//         "offsetof mismatch for PipelineLayoutStorageAttachment::offset");
 // static_assert(offsetof(PipelineLayoutStorageAttachment, format) == offsetof(WGPUPipelineLayoutStorageAttachment, format),
-        // "offsetof mismatch for PipelineLayoutStorageAttachment::format");
+//         "offsetof mismatch for PipelineLayoutStorageAttachment::format");
 
 // PrimitiveState implementation
 
@@ -5404,38 +5550,6 @@ static_assert(offsetof(RenderPassDepthStencilAttachment, stencilClearValue) == o
 static_assert(offsetof(RenderPassDepthStencilAttachment, stencilReadOnly) == offsetof(WGPURenderPassDepthStencilAttachment, stencilReadOnly),
         "offsetof mismatch for RenderPassDepthStencilAttachment::stencilReadOnly");
 
-// RenderPassDescriptorExpandResolveRect implementation
-RenderPassDescriptorExpandResolveRect::RenderPassDescriptorExpandResolveRect()
-  : ChainedStruct { nullptr, SType::RenderPassDescriptorExpandResolveRect } {}
-struct RenderPassDescriptorExpandResolveRect::Init {
-    ChainedStruct * const nextInChain;
-    uint32_t x;
-    uint32_t y;
-    uint32_t width;
-    uint32_t height;
-};
-RenderPassDescriptorExpandResolveRect::RenderPassDescriptorExpandResolveRect(RenderPassDescriptorExpandResolveRect::Init&& init)
-  : ChainedStruct { init.nextInChain, SType::RenderPassDescriptorExpandResolveRect },
-    x(std::move(init.x)),
-    y(std::move(init.y)),
-    width(std::move(init.width)),
-    height(std::move(init.height)){}
-
-RenderPassDescriptorExpandResolveRect::operator const WGPURenderPassDescriptorExpandResolveRect&() const noexcept {
-    return *reinterpret_cast<const WGPURenderPassDescriptorExpandResolveRect*>(this);
-}
-
-// static_assert(sizeof(RenderPassDescriptorExpandResolveRect) == sizeof(WGPURenderPassDescriptorExpandResolveRect), "sizeof mismatch for RenderPassDescriptorExpandResolveRect");
-// static_assert(alignof(RenderPassDescriptorExpandResolveRect) == alignof(WGPURenderPassDescriptorExpandResolveRect), "alignof mismatch for RenderPassDescriptorExpandResolveRect");
-// static_assert(offsetof(RenderPassDescriptorExpandResolveRect, x) == offsetof(WGPURenderPassDescriptorExpandResolveRect, x),
-        // "offsetof mismatch for RenderPassDescriptorExpandResolveRect::x");
-// static_assert(offsetof(RenderPassDescriptorExpandResolveRect, y) == offsetof(WGPURenderPassDescriptorExpandResolveRect, y),
-        // "offsetof mismatch for RenderPassDescriptorExpandResolveRect::y");
-// static_assert(offsetof(RenderPassDescriptorExpandResolveRect, width) == offsetof(WGPURenderPassDescriptorExpandResolveRect, width),
-        // "offsetof mismatch for RenderPassDescriptorExpandResolveRect::width");
-// static_assert(offsetof(RenderPassDescriptorExpandResolveRect, height) == offsetof(WGPURenderPassDescriptorExpandResolveRect, height),
-        // "offsetof mismatch for RenderPassDescriptorExpandResolveRect::height");
-
 // RenderPassDescriptorResolveRect implementation
 RenderPassDescriptorResolveRect::RenderPassDescriptorResolveRect()
   : ChainedStruct { nullptr, SType::RenderPassDescriptorResolveRect } {}
@@ -5449,12 +5563,12 @@ struct RenderPassDescriptorResolveRect::Init {
     uint32_t height;
 };
 RenderPassDescriptorResolveRect::RenderPassDescriptorResolveRect(RenderPassDescriptorResolveRect::Init&& init)
-  : ChainedStruct { init.nextInChain, SType::RenderPassDescriptorResolveRect },
-    colorOffsetX(std::move(init.colorOffsetX)),
-    colorOffsetY(std::move(init.colorOffsetY)),
-    resolveOffsetX(std::move(init.resolveOffsetX)),
-    resolveOffsetY(std::move(init.resolveOffsetY)),
-    width(std::move(init.width)),
+  : ChainedStruct { init.nextInChain, SType::RenderPassDescriptorResolveRect }, 
+    colorOffsetX(std::move(init.colorOffsetX)), 
+    colorOffsetY(std::move(init.colorOffsetY)), 
+    resolveOffsetX(std::move(init.resolveOffsetX)), 
+    resolveOffsetY(std::move(init.resolveOffsetY)), 
+    width(std::move(init.width)), 
     height(std::move(init.height)){}
 
 RenderPassDescriptorResolveRect::operator const WGPURenderPassDescriptorResolveRect&() const noexcept {
@@ -5464,17 +5578,17 @@ RenderPassDescriptorResolveRect::operator const WGPURenderPassDescriptorResolveR
 // static_assert(sizeof(RenderPassDescriptorResolveRect) == sizeof(WGPURenderPassDescriptorResolveRect), "sizeof mismatch for RenderPassDescriptorResolveRect");
 // static_assert(alignof(RenderPassDescriptorResolveRect) == alignof(WGPURenderPassDescriptorResolveRect), "alignof mismatch for RenderPassDescriptorResolveRect");
 // static_assert(offsetof(RenderPassDescriptorResolveRect, colorOffsetX) == offsetof(WGPURenderPassDescriptorResolveRect, colorOffsetX),
-        // "offsetof mismatch for RenderPassDescriptorResolveRect::colorOffsetX");
+//         "offsetof mismatch for RenderPassDescriptorResolveRect::colorOffsetX");
 // static_assert(offsetof(RenderPassDescriptorResolveRect, colorOffsetY) == offsetof(WGPURenderPassDescriptorResolveRect, colorOffsetY),
-        // "offsetof mismatch for RenderPassDescriptorResolveRect::colorOffsetY");
+//         "offsetof mismatch for RenderPassDescriptorResolveRect::colorOffsetY");
 // static_assert(offsetof(RenderPassDescriptorResolveRect, resolveOffsetX) == offsetof(WGPURenderPassDescriptorResolveRect, resolveOffsetX),
-        // "offsetof mismatch for RenderPassDescriptorResolveRect::resolveOffsetX");
+//         "offsetof mismatch for RenderPassDescriptorResolveRect::resolveOffsetX");
 // static_assert(offsetof(RenderPassDescriptorResolveRect, resolveOffsetY) == offsetof(WGPURenderPassDescriptorResolveRect, resolveOffsetY),
-        // "offsetof mismatch for RenderPassDescriptorResolveRect::resolveOffsetY");
+//         "offsetof mismatch for RenderPassDescriptorResolveRect::resolveOffsetY");
 // static_assert(offsetof(RenderPassDescriptorResolveRect, width) == offsetof(WGPURenderPassDescriptorResolveRect, width),
-        // "offsetof mismatch for RenderPassDescriptorResolveRect::width");
+//         "offsetof mismatch for RenderPassDescriptorResolveRect::width");
 // static_assert(offsetof(RenderPassDescriptorResolveRect, height) == offsetof(WGPURenderPassDescriptorResolveRect, height),
-        // "offsetof mismatch for RenderPassDescriptorResolveRect::height");
+//         "offsetof mismatch for RenderPassDescriptorResolveRect::height");
 
 // RenderPassMaxDrawCount implementation
 RenderPassMaxDrawCount::RenderPassMaxDrawCount()
@@ -5484,7 +5598,7 @@ struct RenderPassMaxDrawCount::Init {
     uint64_t maxDrawCount = 50000000;
 };
 RenderPassMaxDrawCount::RenderPassMaxDrawCount(RenderPassMaxDrawCount::Init&& init)
-  : ChainedStruct { init.nextInChain, SType::RenderPassMaxDrawCount },
+  : ChainedStruct { init.nextInChain, SType::RenderPassMaxDrawCount }, 
     maxDrawCount(std::move(init.maxDrawCount)){}
 
 RenderPassMaxDrawCount::operator const WGPURenderPassMaxDrawCount&() const noexcept {
@@ -5520,7 +5634,7 @@ struct RequestAdapterWebXROptions::Init {
     Bool xrCompatible;
 };
 RequestAdapterWebXROptions::RequestAdapterWebXROptions(RequestAdapterWebXROptions::Init&& init)
-  : ChainedStruct { init.nextInChain, SType::RequestAdapterWebXROptions },
+  : ChainedStruct { init.nextInChain, SType::RequestAdapterWebXROptions }, 
     xrCompatible(std::move(init.xrCompatible)){}
 
 RequestAdapterWebXROptions::operator const WGPURequestAdapterWebXROptions&() const noexcept {
@@ -5531,6 +5645,21 @@ static_assert(sizeof(RequestAdapterWebXROptions) == sizeof(WGPURequestAdapterWeb
 static_assert(alignof(RequestAdapterWebXROptions) == alignof(WGPURequestAdapterWebXROptions), "alignof mismatch for RequestAdapterWebXROptions");
 static_assert(offsetof(RequestAdapterWebXROptions, xrCompatible) == offsetof(WGPURequestAdapterWebXROptions, xrCompatible),
         "offsetof mismatch for RequestAdapterWebXROptions::xrCompatible");
+
+// ResourceTableDescriptor implementation
+
+ResourceTableDescriptor::operator const WGPUResourceTableDescriptor&() const noexcept {
+    return *reinterpret_cast<const WGPUResourceTableDescriptor*>(this);
+}
+
+// static_assert(sizeof(ResourceTableDescriptor) == sizeof(WGPUResourceTableDescriptor), "sizeof mismatch for ResourceTableDescriptor");
+// static_assert(alignof(ResourceTableDescriptor) == alignof(WGPUResourceTableDescriptor), "alignof mismatch for ResourceTableDescriptor");
+// static_assert(offsetof(ResourceTableDescriptor, nextInChain) == offsetof(WGPUResourceTableDescriptor, nextInChain),
+//         "offsetof mismatch for ResourceTableDescriptor::nextInChain");
+// static_assert(offsetof(ResourceTableDescriptor, label) == offsetof(WGPUResourceTableDescriptor, label),
+//         "offsetof mismatch for ResourceTableDescriptor::label");
+// static_assert(offsetof(ResourceTableDescriptor, size) == offsetof(WGPUResourceTableDescriptor, size),
+//         "offsetof mismatch for ResourceTableDescriptor::size");
 
 // SamplerBindingLayout implementation
 
@@ -5553,7 +5682,7 @@ struct ShaderModuleCompilationOptions::Init {
     Bool strictMath;
 };
 ShaderModuleCompilationOptions::ShaderModuleCompilationOptions(ShaderModuleCompilationOptions::Init&& init)
-  : ChainedStruct { init.nextInChain, SType::ShaderModuleCompilationOptions },
+  : ChainedStruct { init.nextInChain, SType::ShaderModuleCompilationOptions }, 
     strictMath(std::move(init.strictMath)){}
 
 ShaderModuleCompilationOptions::operator const WGPUShaderModuleCompilationOptions&() const noexcept {
@@ -5563,7 +5692,7 @@ ShaderModuleCompilationOptions::operator const WGPUShaderModuleCompilationOption
 // static_assert(sizeof(ShaderModuleCompilationOptions) == sizeof(WGPUShaderModuleCompilationOptions), "sizeof mismatch for ShaderModuleCompilationOptions");
 // static_assert(alignof(ShaderModuleCompilationOptions) == alignof(WGPUShaderModuleCompilationOptions), "alignof mismatch for ShaderModuleCompilationOptions");
 // static_assert(offsetof(ShaderModuleCompilationOptions, strictMath) == offsetof(WGPUShaderModuleCompilationOptions, strictMath),
-        // "offsetof mismatch for ShaderModuleCompilationOptions::strictMath");
+//         "offsetof mismatch for ShaderModuleCompilationOptions::strictMath");
 
 // ShaderSourceSPIRV implementation
 ShaderSourceSPIRV::ShaderSourceSPIRV()
@@ -5574,8 +5703,8 @@ struct ShaderSourceSPIRV::Init {
     uint32_t const * code = nullptr;
 };
 ShaderSourceSPIRV::ShaderSourceSPIRV(ShaderSourceSPIRV::Init&& init)
-  : ChainedStruct { init.nextInChain, SType::ShaderSourceSPIRV },
-    codeSize(std::move(init.codeSize)),
+  : ChainedStruct { init.nextInChain, SType::ShaderSourceSPIRV }, 
+    codeSize(std::move(init.codeSize)), 
     code(std::move(init.code)){}
 
 ShaderSourceSPIRV::operator const WGPUShaderSourceSPIRV&() const noexcept {
@@ -5597,7 +5726,7 @@ struct ShaderSourceWGSL::Init {
     StringView code = {};
 };
 ShaderSourceWGSL::ShaderSourceWGSL(ShaderSourceWGSL::Init&& init)
-  : ChainedStruct { init.nextInChain, SType::ShaderSourceWGSL },
+  : ChainedStruct { init.nextInChain, SType::ShaderSourceWGSL }, 
     code(std::move(init.code)){}
 
 ShaderSourceWGSL::operator const WGPUShaderSourceWGSL&() const noexcept {
@@ -5618,28 +5747,39 @@ SharedBufferMemoryBeginAccessDescriptor::operator const WGPUSharedBufferMemoryBe
 // static_assert(sizeof(SharedBufferMemoryBeginAccessDescriptor) == sizeof(WGPUSharedBufferMemoryBeginAccessDescriptor), "sizeof mismatch for SharedBufferMemoryBeginAccessDescriptor");
 // static_assert(alignof(SharedBufferMemoryBeginAccessDescriptor) == alignof(WGPUSharedBufferMemoryBeginAccessDescriptor), "alignof mismatch for SharedBufferMemoryBeginAccessDescriptor");
 // static_assert(offsetof(SharedBufferMemoryBeginAccessDescriptor, nextInChain) == offsetof(WGPUSharedBufferMemoryBeginAccessDescriptor, nextInChain),
-        // "offsetof mismatch for SharedBufferMemoryBeginAccessDescriptor::nextInChain");
+//         "offsetof mismatch for SharedBufferMemoryBeginAccessDescriptor::nextInChain");
 // static_assert(offsetof(SharedBufferMemoryBeginAccessDescriptor, initialized) == offsetof(WGPUSharedBufferMemoryBeginAccessDescriptor, initialized),
-        // "offsetof mismatch for SharedBufferMemoryBeginAccessDescriptor::initialized");
+//         "offsetof mismatch for SharedBufferMemoryBeginAccessDescriptor::initialized");
 // static_assert(offsetof(SharedBufferMemoryBeginAccessDescriptor, fenceCount) == offsetof(WGPUSharedBufferMemoryBeginAccessDescriptor, fenceCount),
-        // "offsetof mismatch for SharedBufferMemoryBeginAccessDescriptor::fenceCount");
+//         "offsetof mismatch for SharedBufferMemoryBeginAccessDescriptor::fenceCount");
 // static_assert(offsetof(SharedBufferMemoryBeginAccessDescriptor, fences) == offsetof(WGPUSharedBufferMemoryBeginAccessDescriptor, fences),
-        // "offsetof mismatch for SharedBufferMemoryBeginAccessDescriptor::fences");
+//         "offsetof mismatch for SharedBufferMemoryBeginAccessDescriptor::fences");
 // static_assert(offsetof(SharedBufferMemoryBeginAccessDescriptor, signaledValues) == offsetof(WGPUSharedBufferMemoryBeginAccessDescriptor, signaledValues),
-        // "offsetof mismatch for SharedBufferMemoryBeginAccessDescriptor::signaledValues");
+//         "offsetof mismatch for SharedBufferMemoryBeginAccessDescriptor::signaledValues");
 
-// SharedBufferMemoryDescriptor implementation
+// SharedBufferMemoryD3D12SharedMemoryFileMappingHandleDescriptor implementation
+SharedBufferMemoryD3D12SharedMemoryFileMappingHandleDescriptor::SharedBufferMemoryD3D12SharedMemoryFileMappingHandleDescriptor()
+  : ChainedStruct { nullptr, SType::SharedBufferMemoryD3D12SharedMemoryFileMappingHandleDescriptor } {}
+struct SharedBufferMemoryD3D12SharedMemoryFileMappingHandleDescriptor::Init {
+    ChainedStruct * const nextInChain;
+    void * handle;
+    uint64_t size;
+};
+SharedBufferMemoryD3D12SharedMemoryFileMappingHandleDescriptor::SharedBufferMemoryD3D12SharedMemoryFileMappingHandleDescriptor(SharedBufferMemoryD3D12SharedMemoryFileMappingHandleDescriptor::Init&& init)
+  : ChainedStruct { init.nextInChain, SType::SharedBufferMemoryD3D12SharedMemoryFileMappingHandleDescriptor }, 
+    handle(std::move(init.handle)), 
+    size(std::move(init.size)){}
 
-SharedBufferMemoryDescriptor::operator const WGPUSharedBufferMemoryDescriptor&() const noexcept {
-    return *reinterpret_cast<const WGPUSharedBufferMemoryDescriptor*>(this);
+SharedBufferMemoryD3D12SharedMemoryFileMappingHandleDescriptor::operator const WGPUSharedBufferMemoryD3D12SharedMemoryFileMappingHandleDescriptor&() const noexcept {
+    return *reinterpret_cast<const WGPUSharedBufferMemoryD3D12SharedMemoryFileMappingHandleDescriptor*>(this);
 }
 
-// static_assert(sizeof(SharedBufferMemoryDescriptor) == sizeof(WGPUSharedBufferMemoryDescriptor), "sizeof mismatch for SharedBufferMemoryDescriptor");
-// static_assert(alignof(SharedBufferMemoryDescriptor) == alignof(WGPUSharedBufferMemoryDescriptor), "alignof mismatch for SharedBufferMemoryDescriptor");
-// static_assert(offsetof(SharedBufferMemoryDescriptor, nextInChain) == offsetof(WGPUSharedBufferMemoryDescriptor, nextInChain),
-        // "offsetof mismatch for SharedBufferMemoryDescriptor::nextInChain");
-// static_assert(offsetof(SharedBufferMemoryDescriptor, label) == offsetof(WGPUSharedBufferMemoryDescriptor, label),
-        // "offsetof mismatch for SharedBufferMemoryDescriptor::label");
+// static_assert(sizeof(SharedBufferMemoryD3D12SharedMemoryFileMappingHandleDescriptor) == sizeof(WGPUSharedBufferMemoryD3D12SharedMemoryFileMappingHandleDescriptor), "sizeof mismatch for SharedBufferMemoryD3D12SharedMemoryFileMappingHandleDescriptor");
+// static_assert(alignof(SharedBufferMemoryD3D12SharedMemoryFileMappingHandleDescriptor) == alignof(WGPUSharedBufferMemoryD3D12SharedMemoryFileMappingHandleDescriptor), "alignof mismatch for SharedBufferMemoryD3D12SharedMemoryFileMappingHandleDescriptor");
+// static_assert(offsetof(SharedBufferMemoryD3D12SharedMemoryFileMappingHandleDescriptor, handle) == offsetof(WGPUSharedBufferMemoryD3D12SharedMemoryFileMappingHandleDescriptor, handle),
+//         "offsetof mismatch for SharedBufferMemoryD3D12SharedMemoryFileMappingHandleDescriptor::handle");
+// static_assert(offsetof(SharedBufferMemoryD3D12SharedMemoryFileMappingHandleDescriptor, size) == offsetof(WGPUSharedBufferMemoryD3D12SharedMemoryFileMappingHandleDescriptor, size),
+//         "offsetof mismatch for SharedBufferMemoryD3D12SharedMemoryFileMappingHandleDescriptor::size");
 
 // SharedBufferMemoryEndAccessState implementation
 SharedBufferMemoryEndAccessState::SharedBufferMemoryEndAccessState() = default;
@@ -5691,15 +5831,15 @@ SharedBufferMemoryEndAccessState::operator const WGPUSharedBufferMemoryEndAccess
 // static_assert(sizeof(SharedBufferMemoryEndAccessState) == sizeof(WGPUSharedBufferMemoryEndAccessState), "sizeof mismatch for SharedBufferMemoryEndAccessState");
 // static_assert(alignof(SharedBufferMemoryEndAccessState) == alignof(WGPUSharedBufferMemoryEndAccessState), "alignof mismatch for SharedBufferMemoryEndAccessState");
 // static_assert(offsetof(SharedBufferMemoryEndAccessState, nextInChain) == offsetof(WGPUSharedBufferMemoryEndAccessState, nextInChain),
-        // "offsetof mismatch for SharedBufferMemoryEndAccessState::nextInChain");
+//         "offsetof mismatch for SharedBufferMemoryEndAccessState::nextInChain");
 // static_assert(offsetof(SharedBufferMemoryEndAccessState, initialized) == offsetof(WGPUSharedBufferMemoryEndAccessState, initialized),
-        // "offsetof mismatch for SharedBufferMemoryEndAccessState::initialized");
+//         "offsetof mismatch for SharedBufferMemoryEndAccessState::initialized");
 // static_assert(offsetof(SharedBufferMemoryEndAccessState, fenceCount) == offsetof(WGPUSharedBufferMemoryEndAccessState, fenceCount),
-        // "offsetof mismatch for SharedBufferMemoryEndAccessState::fenceCount");
+//         "offsetof mismatch for SharedBufferMemoryEndAccessState::fenceCount");
 // static_assert(offsetof(SharedBufferMemoryEndAccessState, fences) == offsetof(WGPUSharedBufferMemoryEndAccessState, fences),
-        // "offsetof mismatch for SharedBufferMemoryEndAccessState::fences");
+//         "offsetof mismatch for SharedBufferMemoryEndAccessState::fences");
 // static_assert(offsetof(SharedBufferMemoryEndAccessState, signaledValues) == offsetof(WGPUSharedBufferMemoryEndAccessState, signaledValues),
-        // "offsetof mismatch for SharedBufferMemoryEndAccessState::signaledValues");
+//         "offsetof mismatch for SharedBufferMemoryEndAccessState::signaledValues");
 
 // SharedBufferMemoryProperties implementation
 
@@ -5710,11 +5850,11 @@ SharedBufferMemoryProperties::operator const WGPUSharedBufferMemoryProperties&()
 // static_assert(sizeof(SharedBufferMemoryProperties) == sizeof(WGPUSharedBufferMemoryProperties), "sizeof mismatch for SharedBufferMemoryProperties");
 // static_assert(alignof(SharedBufferMemoryProperties) == alignof(WGPUSharedBufferMemoryProperties), "alignof mismatch for SharedBufferMemoryProperties");
 // static_assert(offsetof(SharedBufferMemoryProperties, nextInChain) == offsetof(WGPUSharedBufferMemoryProperties, nextInChain),
-        // "offsetof mismatch for SharedBufferMemoryProperties::nextInChain");
+//         "offsetof mismatch for SharedBufferMemoryProperties::nextInChain");
 // static_assert(offsetof(SharedBufferMemoryProperties, usage) == offsetof(WGPUSharedBufferMemoryProperties, usage),
-        // "offsetof mismatch for SharedBufferMemoryProperties::usage");
+//         "offsetof mismatch for SharedBufferMemoryProperties::usage");
 // static_assert(offsetof(SharedBufferMemoryProperties, size) == offsetof(WGPUSharedBufferMemoryProperties, size),
-        // "offsetof mismatch for SharedBufferMemoryProperties::size");
+//         "offsetof mismatch for SharedBufferMemoryProperties::size");
 
 // SharedFenceDXGISharedHandleDescriptor implementation
 SharedFenceDXGISharedHandleDescriptor::SharedFenceDXGISharedHandleDescriptor()
@@ -5724,7 +5864,7 @@ struct SharedFenceDXGISharedHandleDescriptor::Init {
     void * handle;
 };
 SharedFenceDXGISharedHandleDescriptor::SharedFenceDXGISharedHandleDescriptor(SharedFenceDXGISharedHandleDescriptor::Init&& init)
-  : ChainedStruct { init.nextInChain, SType::SharedFenceDXGISharedHandleDescriptor },
+  : ChainedStruct { init.nextInChain, SType::SharedFenceDXGISharedHandleDescriptor }, 
     handle(std::move(init.handle)){}
 
 SharedFenceDXGISharedHandleDescriptor::operator const WGPUSharedFenceDXGISharedHandleDescriptor&() const noexcept {
@@ -5734,7 +5874,7 @@ SharedFenceDXGISharedHandleDescriptor::operator const WGPUSharedFenceDXGISharedH
 // static_assert(sizeof(SharedFenceDXGISharedHandleDescriptor) == sizeof(WGPUSharedFenceDXGISharedHandleDescriptor), "sizeof mismatch for SharedFenceDXGISharedHandleDescriptor");
 // static_assert(alignof(SharedFenceDXGISharedHandleDescriptor) == alignof(WGPUSharedFenceDXGISharedHandleDescriptor), "alignof mismatch for SharedFenceDXGISharedHandleDescriptor");
 // static_assert(offsetof(SharedFenceDXGISharedHandleDescriptor, handle) == offsetof(WGPUSharedFenceDXGISharedHandleDescriptor, handle),
-        // "offsetof mismatch for SharedFenceDXGISharedHandleDescriptor::handle");
+//         "offsetof mismatch for SharedFenceDXGISharedHandleDescriptor::handle");
 
 // SharedFenceDXGISharedHandleExportInfo implementation
 SharedFenceDXGISharedHandleExportInfo::SharedFenceDXGISharedHandleExportInfo()
@@ -5744,7 +5884,7 @@ struct SharedFenceDXGISharedHandleExportInfo::Init {
     void * handle;
 };
 SharedFenceDXGISharedHandleExportInfo::SharedFenceDXGISharedHandleExportInfo(SharedFenceDXGISharedHandleExportInfo::Init&& init)
-  : ChainedStructOut { init.nextInChain, SType::SharedFenceDXGISharedHandleExportInfo },
+  : ChainedStructOut { init.nextInChain, SType::SharedFenceDXGISharedHandleExportInfo }, 
     handle(std::move(init.handle)){}
 
 SharedFenceDXGISharedHandleExportInfo::operator const WGPUSharedFenceDXGISharedHandleExportInfo&() const noexcept {
@@ -5754,7 +5894,7 @@ SharedFenceDXGISharedHandleExportInfo::operator const WGPUSharedFenceDXGISharedH
 // static_assert(sizeof(SharedFenceDXGISharedHandleExportInfo) == sizeof(WGPUSharedFenceDXGISharedHandleExportInfo), "sizeof mismatch for SharedFenceDXGISharedHandleExportInfo");
 // static_assert(alignof(SharedFenceDXGISharedHandleExportInfo) == alignof(WGPUSharedFenceDXGISharedHandleExportInfo), "alignof mismatch for SharedFenceDXGISharedHandleExportInfo");
 // static_assert(offsetof(SharedFenceDXGISharedHandleExportInfo, handle) == offsetof(WGPUSharedFenceDXGISharedHandleExportInfo, handle),
-        // "offsetof mismatch for SharedFenceDXGISharedHandleExportInfo::handle");
+//         "offsetof mismatch for SharedFenceDXGISharedHandleExportInfo::handle");
 
 // SharedFenceEGLSyncDescriptor implementation
 SharedFenceEGLSyncDescriptor::SharedFenceEGLSyncDescriptor()
@@ -5764,7 +5904,7 @@ struct SharedFenceEGLSyncDescriptor::Init {
     void * sync;
 };
 SharedFenceEGLSyncDescriptor::SharedFenceEGLSyncDescriptor(SharedFenceEGLSyncDescriptor::Init&& init)
-  : ChainedStruct { init.nextInChain, SType::SharedFenceEGLSyncDescriptor },
+  : ChainedStruct { init.nextInChain, SType::SharedFenceEGLSyncDescriptor }, 
     sync(std::move(init.sync)){}
 
 SharedFenceEGLSyncDescriptor::operator const WGPUSharedFenceEGLSyncDescriptor&() const noexcept {
@@ -5774,7 +5914,7 @@ SharedFenceEGLSyncDescriptor::operator const WGPUSharedFenceEGLSyncDescriptor&()
 // static_assert(sizeof(SharedFenceEGLSyncDescriptor) == sizeof(WGPUSharedFenceEGLSyncDescriptor), "sizeof mismatch for SharedFenceEGLSyncDescriptor");
 // static_assert(alignof(SharedFenceEGLSyncDescriptor) == alignof(WGPUSharedFenceEGLSyncDescriptor), "alignof mismatch for SharedFenceEGLSyncDescriptor");
 // static_assert(offsetof(SharedFenceEGLSyncDescriptor, sync) == offsetof(WGPUSharedFenceEGLSyncDescriptor, sync),
-        // "offsetof mismatch for SharedFenceEGLSyncDescriptor::sync");
+//         "offsetof mismatch for SharedFenceEGLSyncDescriptor::sync");
 
 // SharedFenceEGLSyncExportInfo implementation
 SharedFenceEGLSyncExportInfo::SharedFenceEGLSyncExportInfo()
@@ -5784,7 +5924,7 @@ struct SharedFenceEGLSyncExportInfo::Init {
     void * sync;
 };
 SharedFenceEGLSyncExportInfo::SharedFenceEGLSyncExportInfo(SharedFenceEGLSyncExportInfo::Init&& init)
-  : ChainedStructOut { init.nextInChain, SType::SharedFenceEGLSyncExportInfo },
+  : ChainedStructOut { init.nextInChain, SType::SharedFenceEGLSyncExportInfo }, 
     sync(std::move(init.sync)){}
 
 SharedFenceEGLSyncExportInfo::operator const WGPUSharedFenceEGLSyncExportInfo&() const noexcept {
@@ -5794,7 +5934,7 @@ SharedFenceEGLSyncExportInfo::operator const WGPUSharedFenceEGLSyncExportInfo&()
 // static_assert(sizeof(SharedFenceEGLSyncExportInfo) == sizeof(WGPUSharedFenceEGLSyncExportInfo), "sizeof mismatch for SharedFenceEGLSyncExportInfo");
 // static_assert(alignof(SharedFenceEGLSyncExportInfo) == alignof(WGPUSharedFenceEGLSyncExportInfo), "alignof mismatch for SharedFenceEGLSyncExportInfo");
 // static_assert(offsetof(SharedFenceEGLSyncExportInfo, sync) == offsetof(WGPUSharedFenceEGLSyncExportInfo, sync),
-        // "offsetof mismatch for SharedFenceEGLSyncExportInfo::sync");
+//         "offsetof mismatch for SharedFenceEGLSyncExportInfo::sync");
 
 // SharedFenceMTLSharedEventDescriptor implementation
 SharedFenceMTLSharedEventDescriptor::SharedFenceMTLSharedEventDescriptor()
@@ -5804,7 +5944,7 @@ struct SharedFenceMTLSharedEventDescriptor::Init {
     void * sharedEvent;
 };
 SharedFenceMTLSharedEventDescriptor::SharedFenceMTLSharedEventDescriptor(SharedFenceMTLSharedEventDescriptor::Init&& init)
-  : ChainedStruct { init.nextInChain, SType::SharedFenceMTLSharedEventDescriptor },
+  : ChainedStruct { init.nextInChain, SType::SharedFenceMTLSharedEventDescriptor }, 
     sharedEvent(std::move(init.sharedEvent)){}
 
 SharedFenceMTLSharedEventDescriptor::operator const WGPUSharedFenceMTLSharedEventDescriptor&() const noexcept {
@@ -5814,7 +5954,7 @@ SharedFenceMTLSharedEventDescriptor::operator const WGPUSharedFenceMTLSharedEven
 // static_assert(sizeof(SharedFenceMTLSharedEventDescriptor) == sizeof(WGPUSharedFenceMTLSharedEventDescriptor), "sizeof mismatch for SharedFenceMTLSharedEventDescriptor");
 // static_assert(alignof(SharedFenceMTLSharedEventDescriptor) == alignof(WGPUSharedFenceMTLSharedEventDescriptor), "alignof mismatch for SharedFenceMTLSharedEventDescriptor");
 // static_assert(offsetof(SharedFenceMTLSharedEventDescriptor, sharedEvent) == offsetof(WGPUSharedFenceMTLSharedEventDescriptor, sharedEvent),
-        // "offsetof mismatch for SharedFenceMTLSharedEventDescriptor::sharedEvent");
+//         "offsetof mismatch for SharedFenceMTLSharedEventDescriptor::sharedEvent");
 
 // SharedFenceMTLSharedEventExportInfo implementation
 SharedFenceMTLSharedEventExportInfo::SharedFenceMTLSharedEventExportInfo()
@@ -5824,7 +5964,7 @@ struct SharedFenceMTLSharedEventExportInfo::Init {
     void * sharedEvent;
 };
 SharedFenceMTLSharedEventExportInfo::SharedFenceMTLSharedEventExportInfo(SharedFenceMTLSharedEventExportInfo::Init&& init)
-  : ChainedStructOut { init.nextInChain, SType::SharedFenceMTLSharedEventExportInfo },
+  : ChainedStructOut { init.nextInChain, SType::SharedFenceMTLSharedEventExportInfo }, 
     sharedEvent(std::move(init.sharedEvent)){}
 
 SharedFenceMTLSharedEventExportInfo::operator const WGPUSharedFenceMTLSharedEventExportInfo&() const noexcept {
@@ -5834,7 +5974,7 @@ SharedFenceMTLSharedEventExportInfo::operator const WGPUSharedFenceMTLSharedEven
 // static_assert(sizeof(SharedFenceMTLSharedEventExportInfo) == sizeof(WGPUSharedFenceMTLSharedEventExportInfo), "sizeof mismatch for SharedFenceMTLSharedEventExportInfo");
 // static_assert(alignof(SharedFenceMTLSharedEventExportInfo) == alignof(WGPUSharedFenceMTLSharedEventExportInfo), "alignof mismatch for SharedFenceMTLSharedEventExportInfo");
 // static_assert(offsetof(SharedFenceMTLSharedEventExportInfo, sharedEvent) == offsetof(WGPUSharedFenceMTLSharedEventExportInfo, sharedEvent),
-        // "offsetof mismatch for SharedFenceMTLSharedEventExportInfo::sharedEvent");
+//         "offsetof mismatch for SharedFenceMTLSharedEventExportInfo::sharedEvent");
 
 // SharedFenceSyncFDDescriptor implementation
 SharedFenceSyncFDDescriptor::SharedFenceSyncFDDescriptor()
@@ -5844,7 +5984,7 @@ struct SharedFenceSyncFDDescriptor::Init {
     int handle;
 };
 SharedFenceSyncFDDescriptor::SharedFenceSyncFDDescriptor(SharedFenceSyncFDDescriptor::Init&& init)
-  : ChainedStruct { init.nextInChain, SType::SharedFenceSyncFDDescriptor },
+  : ChainedStruct { init.nextInChain, SType::SharedFenceSyncFDDescriptor }, 
     handle(std::move(init.handle)){}
 
 SharedFenceSyncFDDescriptor::operator const WGPUSharedFenceSyncFDDescriptor&() const noexcept {
@@ -5854,7 +5994,7 @@ SharedFenceSyncFDDescriptor::operator const WGPUSharedFenceSyncFDDescriptor&() c
 // static_assert(sizeof(SharedFenceSyncFDDescriptor) == sizeof(WGPUSharedFenceSyncFDDescriptor), "sizeof mismatch for SharedFenceSyncFDDescriptor");
 // static_assert(alignof(SharedFenceSyncFDDescriptor) == alignof(WGPUSharedFenceSyncFDDescriptor), "alignof mismatch for SharedFenceSyncFDDescriptor");
 // static_assert(offsetof(SharedFenceSyncFDDescriptor, handle) == offsetof(WGPUSharedFenceSyncFDDescriptor, handle),
-        // "offsetof mismatch for SharedFenceSyncFDDescriptor::handle");
+//         "offsetof mismatch for SharedFenceSyncFDDescriptor::handle");
 
 // SharedFenceSyncFDExportInfo implementation
 SharedFenceSyncFDExportInfo::SharedFenceSyncFDExportInfo()
@@ -5864,7 +6004,7 @@ struct SharedFenceSyncFDExportInfo::Init {
     int handle;
 };
 SharedFenceSyncFDExportInfo::SharedFenceSyncFDExportInfo(SharedFenceSyncFDExportInfo::Init&& init)
-  : ChainedStructOut { init.nextInChain, SType::SharedFenceSyncFDExportInfo },
+  : ChainedStructOut { init.nextInChain, SType::SharedFenceSyncFDExportInfo }, 
     handle(std::move(init.handle)){}
 
 SharedFenceSyncFDExportInfo::operator const WGPUSharedFenceSyncFDExportInfo&() const noexcept {
@@ -5874,7 +6014,7 @@ SharedFenceSyncFDExportInfo::operator const WGPUSharedFenceSyncFDExportInfo&() c
 // static_assert(sizeof(SharedFenceSyncFDExportInfo) == sizeof(WGPUSharedFenceSyncFDExportInfo), "sizeof mismatch for SharedFenceSyncFDExportInfo");
 // static_assert(alignof(SharedFenceSyncFDExportInfo) == alignof(WGPUSharedFenceSyncFDExportInfo), "alignof mismatch for SharedFenceSyncFDExportInfo");
 // static_assert(offsetof(SharedFenceSyncFDExportInfo, handle) == offsetof(WGPUSharedFenceSyncFDExportInfo, handle),
-        // "offsetof mismatch for SharedFenceSyncFDExportInfo::handle");
+//         "offsetof mismatch for SharedFenceSyncFDExportInfo::handle");
 
 // SharedFenceVkSemaphoreOpaqueFDDescriptor implementation
 SharedFenceVkSemaphoreOpaqueFDDescriptor::SharedFenceVkSemaphoreOpaqueFDDescriptor()
@@ -5884,7 +6024,7 @@ struct SharedFenceVkSemaphoreOpaqueFDDescriptor::Init {
     int handle;
 };
 SharedFenceVkSemaphoreOpaqueFDDescriptor::SharedFenceVkSemaphoreOpaqueFDDescriptor(SharedFenceVkSemaphoreOpaqueFDDescriptor::Init&& init)
-  : ChainedStruct { init.nextInChain, SType::SharedFenceVkSemaphoreOpaqueFDDescriptor },
+  : ChainedStruct { init.nextInChain, SType::SharedFenceVkSemaphoreOpaqueFDDescriptor }, 
     handle(std::move(init.handle)){}
 
 SharedFenceVkSemaphoreOpaqueFDDescriptor::operator const WGPUSharedFenceVkSemaphoreOpaqueFDDescriptor&() const noexcept {
@@ -5894,7 +6034,7 @@ SharedFenceVkSemaphoreOpaqueFDDescriptor::operator const WGPUSharedFenceVkSemaph
 // static_assert(sizeof(SharedFenceVkSemaphoreOpaqueFDDescriptor) == sizeof(WGPUSharedFenceVkSemaphoreOpaqueFDDescriptor), "sizeof mismatch for SharedFenceVkSemaphoreOpaqueFDDescriptor");
 // static_assert(alignof(SharedFenceVkSemaphoreOpaqueFDDescriptor) == alignof(WGPUSharedFenceVkSemaphoreOpaqueFDDescriptor), "alignof mismatch for SharedFenceVkSemaphoreOpaqueFDDescriptor");
 // static_assert(offsetof(SharedFenceVkSemaphoreOpaqueFDDescriptor, handle) == offsetof(WGPUSharedFenceVkSemaphoreOpaqueFDDescriptor, handle),
-        // "offsetof mismatch for SharedFenceVkSemaphoreOpaqueFDDescriptor::handle");
+//         "offsetof mismatch for SharedFenceVkSemaphoreOpaqueFDDescriptor::handle");
 
 // SharedFenceVkSemaphoreOpaqueFDExportInfo implementation
 SharedFenceVkSemaphoreOpaqueFDExportInfo::SharedFenceVkSemaphoreOpaqueFDExportInfo()
@@ -5904,7 +6044,7 @@ struct SharedFenceVkSemaphoreOpaqueFDExportInfo::Init {
     int handle;
 };
 SharedFenceVkSemaphoreOpaqueFDExportInfo::SharedFenceVkSemaphoreOpaqueFDExportInfo(SharedFenceVkSemaphoreOpaqueFDExportInfo::Init&& init)
-  : ChainedStructOut { init.nextInChain, SType::SharedFenceVkSemaphoreOpaqueFDExportInfo },
+  : ChainedStructOut { init.nextInChain, SType::SharedFenceVkSemaphoreOpaqueFDExportInfo }, 
     handle(std::move(init.handle)){}
 
 SharedFenceVkSemaphoreOpaqueFDExportInfo::operator const WGPUSharedFenceVkSemaphoreOpaqueFDExportInfo&() const noexcept {
@@ -5914,7 +6054,7 @@ SharedFenceVkSemaphoreOpaqueFDExportInfo::operator const WGPUSharedFenceVkSemaph
 // static_assert(sizeof(SharedFenceVkSemaphoreOpaqueFDExportInfo) == sizeof(WGPUSharedFenceVkSemaphoreOpaqueFDExportInfo), "sizeof mismatch for SharedFenceVkSemaphoreOpaqueFDExportInfo");
 // static_assert(alignof(SharedFenceVkSemaphoreOpaqueFDExportInfo) == alignof(WGPUSharedFenceVkSemaphoreOpaqueFDExportInfo), "alignof mismatch for SharedFenceVkSemaphoreOpaqueFDExportInfo");
 // static_assert(offsetof(SharedFenceVkSemaphoreOpaqueFDExportInfo, handle) == offsetof(WGPUSharedFenceVkSemaphoreOpaqueFDExportInfo, handle),
-        // "offsetof mismatch for SharedFenceVkSemaphoreOpaqueFDExportInfo::handle");
+//         "offsetof mismatch for SharedFenceVkSemaphoreOpaqueFDExportInfo::handle");
 
 // SharedFenceVkSemaphoreZirconHandleDescriptor implementation
 SharedFenceVkSemaphoreZirconHandleDescriptor::SharedFenceVkSemaphoreZirconHandleDescriptor()
@@ -5924,7 +6064,7 @@ struct SharedFenceVkSemaphoreZirconHandleDescriptor::Init {
     uint32_t handle;
 };
 SharedFenceVkSemaphoreZirconHandleDescriptor::SharedFenceVkSemaphoreZirconHandleDescriptor(SharedFenceVkSemaphoreZirconHandleDescriptor::Init&& init)
-  : ChainedStruct { init.nextInChain, SType::SharedFenceVkSemaphoreZirconHandleDescriptor },
+  : ChainedStruct { init.nextInChain, SType::SharedFenceVkSemaphoreZirconHandleDescriptor }, 
     handle(std::move(init.handle)){}
 
 SharedFenceVkSemaphoreZirconHandleDescriptor::operator const WGPUSharedFenceVkSemaphoreZirconHandleDescriptor&() const noexcept {
@@ -5934,7 +6074,7 @@ SharedFenceVkSemaphoreZirconHandleDescriptor::operator const WGPUSharedFenceVkSe
 // static_assert(sizeof(SharedFenceVkSemaphoreZirconHandleDescriptor) == sizeof(WGPUSharedFenceVkSemaphoreZirconHandleDescriptor), "sizeof mismatch for SharedFenceVkSemaphoreZirconHandleDescriptor");
 // static_assert(alignof(SharedFenceVkSemaphoreZirconHandleDescriptor) == alignof(WGPUSharedFenceVkSemaphoreZirconHandleDescriptor), "alignof mismatch for SharedFenceVkSemaphoreZirconHandleDescriptor");
 // static_assert(offsetof(SharedFenceVkSemaphoreZirconHandleDescriptor, handle) == offsetof(WGPUSharedFenceVkSemaphoreZirconHandleDescriptor, handle),
-        // "offsetof mismatch for SharedFenceVkSemaphoreZirconHandleDescriptor::handle");
+//         "offsetof mismatch for SharedFenceVkSemaphoreZirconHandleDescriptor::handle");
 
 // SharedFenceVkSemaphoreZirconHandleExportInfo implementation
 SharedFenceVkSemaphoreZirconHandleExportInfo::SharedFenceVkSemaphoreZirconHandleExportInfo()
@@ -5944,7 +6084,7 @@ struct SharedFenceVkSemaphoreZirconHandleExportInfo::Init {
     uint32_t handle;
 };
 SharedFenceVkSemaphoreZirconHandleExportInfo::SharedFenceVkSemaphoreZirconHandleExportInfo(SharedFenceVkSemaphoreZirconHandleExportInfo::Init&& init)
-  : ChainedStructOut { init.nextInChain, SType::SharedFenceVkSemaphoreZirconHandleExportInfo },
+  : ChainedStructOut { init.nextInChain, SType::SharedFenceVkSemaphoreZirconHandleExportInfo }, 
     handle(std::move(init.handle)){}
 
 SharedFenceVkSemaphoreZirconHandleExportInfo::operator const WGPUSharedFenceVkSemaphoreZirconHandleExportInfo&() const noexcept {
@@ -5954,7 +6094,7 @@ SharedFenceVkSemaphoreZirconHandleExportInfo::operator const WGPUSharedFenceVkSe
 // static_assert(sizeof(SharedFenceVkSemaphoreZirconHandleExportInfo) == sizeof(WGPUSharedFenceVkSemaphoreZirconHandleExportInfo), "sizeof mismatch for SharedFenceVkSemaphoreZirconHandleExportInfo");
 // static_assert(alignof(SharedFenceVkSemaphoreZirconHandleExportInfo) == alignof(WGPUSharedFenceVkSemaphoreZirconHandleExportInfo), "alignof mismatch for SharedFenceVkSemaphoreZirconHandleExportInfo");
 // static_assert(offsetof(SharedFenceVkSemaphoreZirconHandleExportInfo, handle) == offsetof(WGPUSharedFenceVkSemaphoreZirconHandleExportInfo, handle),
-        // "offsetof mismatch for SharedFenceVkSemaphoreZirconHandleExportInfo::handle");
+//         "offsetof mismatch for SharedFenceVkSemaphoreZirconHandleExportInfo::handle");
 
 // SharedTextureMemoryAHardwareBufferDescriptor implementation
 SharedTextureMemoryAHardwareBufferDescriptor::SharedTextureMemoryAHardwareBufferDescriptor()
@@ -5962,12 +6102,10 @@ SharedTextureMemoryAHardwareBufferDescriptor::SharedTextureMemoryAHardwareBuffer
 struct SharedTextureMemoryAHardwareBufferDescriptor::Init {
     ChainedStruct * const nextInChain;
     void * handle;
-    Bool useExternalFormat;
 };
 SharedTextureMemoryAHardwareBufferDescriptor::SharedTextureMemoryAHardwareBufferDescriptor(SharedTextureMemoryAHardwareBufferDescriptor::Init&& init)
-  : ChainedStruct { init.nextInChain, SType::SharedTextureMemoryAHardwareBufferDescriptor },
-    handle(std::move(init.handle)),
-    useExternalFormat(std::move(init.useExternalFormat)){}
+  : ChainedStruct { init.nextInChain, SType::SharedTextureMemoryAHardwareBufferDescriptor }, 
+    handle(std::move(init.handle)){}
 
 SharedTextureMemoryAHardwareBufferDescriptor::operator const WGPUSharedTextureMemoryAHardwareBufferDescriptor&() const noexcept {
     return *reinterpret_cast<const WGPUSharedTextureMemoryAHardwareBufferDescriptor*>(this);
@@ -5976,9 +6114,7 @@ SharedTextureMemoryAHardwareBufferDescriptor::operator const WGPUSharedTextureMe
 // static_assert(sizeof(SharedTextureMemoryAHardwareBufferDescriptor) == sizeof(WGPUSharedTextureMemoryAHardwareBufferDescriptor), "sizeof mismatch for SharedTextureMemoryAHardwareBufferDescriptor");
 // static_assert(alignof(SharedTextureMemoryAHardwareBufferDescriptor) == alignof(WGPUSharedTextureMemoryAHardwareBufferDescriptor), "alignof mismatch for SharedTextureMemoryAHardwareBufferDescriptor");
 // static_assert(offsetof(SharedTextureMemoryAHardwareBufferDescriptor, handle) == offsetof(WGPUSharedTextureMemoryAHardwareBufferDescriptor, handle),
-        // "offsetof mismatch for SharedTextureMemoryAHardwareBufferDescriptor::handle");
-// static_assert(offsetof(SharedTextureMemoryAHardwareBufferDescriptor, useExternalFormat) == offsetof(WGPUSharedTextureMemoryAHardwareBufferDescriptor, useExternalFormat),
-        // "offsetof mismatch for SharedTextureMemoryAHardwareBufferDescriptor::useExternalFormat");
+//         "offsetof mismatch for SharedTextureMemoryAHardwareBufferDescriptor::handle");
 
 // SharedTextureMemoryD3D11BeginState implementation
 SharedTextureMemoryD3D11BeginState::SharedTextureMemoryD3D11BeginState()
@@ -5988,7 +6124,7 @@ struct SharedTextureMemoryD3D11BeginState::Init {
     Bool requiresEndAccessFence = true;
 };
 SharedTextureMemoryD3D11BeginState::SharedTextureMemoryD3D11BeginState(SharedTextureMemoryD3D11BeginState::Init&& init)
-  : ChainedStruct { init.nextInChain, SType::SharedTextureMemoryD3D11BeginState },
+  : ChainedStruct { init.nextInChain, SType::SharedTextureMemoryD3D11BeginState }, 
     requiresEndAccessFence(std::move(init.requiresEndAccessFence)){}
 
 SharedTextureMemoryD3D11BeginState::operator const WGPUSharedTextureMemoryD3D11BeginState&() const noexcept {
@@ -5998,7 +6134,7 @@ SharedTextureMemoryD3D11BeginState::operator const WGPUSharedTextureMemoryD3D11B
 // static_assert(sizeof(SharedTextureMemoryD3D11BeginState) == sizeof(WGPUSharedTextureMemoryD3D11BeginState), "sizeof mismatch for SharedTextureMemoryD3D11BeginState");
 // static_assert(alignof(SharedTextureMemoryD3D11BeginState) == alignof(WGPUSharedTextureMemoryD3D11BeginState), "alignof mismatch for SharedTextureMemoryD3D11BeginState");
 // static_assert(offsetof(SharedTextureMemoryD3D11BeginState, requiresEndAccessFence) == offsetof(WGPUSharedTextureMemoryD3D11BeginState, requiresEndAccessFence),
-        // "offsetof mismatch for SharedTextureMemoryD3D11BeginState::requiresEndAccessFence");
+//         "offsetof mismatch for SharedTextureMemoryD3D11BeginState::requiresEndAccessFence");
 
 // SharedTextureMemoryD3DSwapchainBeginState implementation
 SharedTextureMemoryD3DSwapchainBeginState::SharedTextureMemoryD3DSwapchainBeginState()
@@ -6008,7 +6144,7 @@ struct SharedTextureMemoryD3DSwapchainBeginState::Init {
     Bool isSwapchain = false;
 };
 SharedTextureMemoryD3DSwapchainBeginState::SharedTextureMemoryD3DSwapchainBeginState(SharedTextureMemoryD3DSwapchainBeginState::Init&& init)
-  : ChainedStruct { init.nextInChain, SType::SharedTextureMemoryD3DSwapchainBeginState },
+  : ChainedStruct { init.nextInChain, SType::SharedTextureMemoryD3DSwapchainBeginState }, 
     isSwapchain(std::move(init.isSwapchain)){}
 
 SharedTextureMemoryD3DSwapchainBeginState::operator const WGPUSharedTextureMemoryD3DSwapchainBeginState&() const noexcept {
@@ -6018,7 +6154,7 @@ SharedTextureMemoryD3DSwapchainBeginState::operator const WGPUSharedTextureMemor
 // static_assert(sizeof(SharedTextureMemoryD3DSwapchainBeginState) == sizeof(WGPUSharedTextureMemoryD3DSwapchainBeginState), "sizeof mismatch for SharedTextureMemoryD3DSwapchainBeginState");
 // static_assert(alignof(SharedTextureMemoryD3DSwapchainBeginState) == alignof(WGPUSharedTextureMemoryD3DSwapchainBeginState), "alignof mismatch for SharedTextureMemoryD3DSwapchainBeginState");
 // static_assert(offsetof(SharedTextureMemoryD3DSwapchainBeginState, isSwapchain) == offsetof(WGPUSharedTextureMemoryD3DSwapchainBeginState, isSwapchain),
-        // "offsetof mismatch for SharedTextureMemoryD3DSwapchainBeginState::isSwapchain");
+//         "offsetof mismatch for SharedTextureMemoryD3DSwapchainBeginState::isSwapchain");
 
 // SharedTextureMemoryDmaBufPlane implementation
 
@@ -6029,11 +6165,11 @@ SharedTextureMemoryDmaBufPlane::operator const WGPUSharedTextureMemoryDmaBufPlan
 // static_assert(sizeof(SharedTextureMemoryDmaBufPlane) == sizeof(WGPUSharedTextureMemoryDmaBufPlane), "sizeof mismatch for SharedTextureMemoryDmaBufPlane");
 // static_assert(alignof(SharedTextureMemoryDmaBufPlane) == alignof(WGPUSharedTextureMemoryDmaBufPlane), "alignof mismatch for SharedTextureMemoryDmaBufPlane");
 // static_assert(offsetof(SharedTextureMemoryDmaBufPlane, fd) == offsetof(WGPUSharedTextureMemoryDmaBufPlane, fd),
-        // "offsetof mismatch for SharedTextureMemoryDmaBufPlane::fd");
+//         "offsetof mismatch for SharedTextureMemoryDmaBufPlane::fd");
 // static_assert(offsetof(SharedTextureMemoryDmaBufPlane, offset) == offsetof(WGPUSharedTextureMemoryDmaBufPlane, offset),
-        // "offsetof mismatch for SharedTextureMemoryDmaBufPlane::offset");
+//         "offsetof mismatch for SharedTextureMemoryDmaBufPlane::offset");
 // static_assert(offsetof(SharedTextureMemoryDmaBufPlane, stride) == offsetof(WGPUSharedTextureMemoryDmaBufPlane, stride),
-        // "offsetof mismatch for SharedTextureMemoryDmaBufPlane::stride");
+//         "offsetof mismatch for SharedTextureMemoryDmaBufPlane::stride");
 
 // SharedTextureMemoryDXGISharedHandleDescriptor implementation
 SharedTextureMemoryDXGISharedHandleDescriptor::SharedTextureMemoryDXGISharedHandleDescriptor()
@@ -6044,8 +6180,8 @@ struct SharedTextureMemoryDXGISharedHandleDescriptor::Init {
     Bool useKeyedMutex;
 };
 SharedTextureMemoryDXGISharedHandleDescriptor::SharedTextureMemoryDXGISharedHandleDescriptor(SharedTextureMemoryDXGISharedHandleDescriptor::Init&& init)
-  : ChainedStruct { init.nextInChain, SType::SharedTextureMemoryDXGISharedHandleDescriptor },
-    handle(std::move(init.handle)),
+  : ChainedStruct { init.nextInChain, SType::SharedTextureMemoryDXGISharedHandleDescriptor }, 
+    handle(std::move(init.handle)), 
     useKeyedMutex(std::move(init.useKeyedMutex)){}
 
 SharedTextureMemoryDXGISharedHandleDescriptor::operator const WGPUSharedTextureMemoryDXGISharedHandleDescriptor&() const noexcept {
@@ -6055,9 +6191,9 @@ SharedTextureMemoryDXGISharedHandleDescriptor::operator const WGPUSharedTextureM
 // static_assert(sizeof(SharedTextureMemoryDXGISharedHandleDescriptor) == sizeof(WGPUSharedTextureMemoryDXGISharedHandleDescriptor), "sizeof mismatch for SharedTextureMemoryDXGISharedHandleDescriptor");
 // static_assert(alignof(SharedTextureMemoryDXGISharedHandleDescriptor) == alignof(WGPUSharedTextureMemoryDXGISharedHandleDescriptor), "alignof mismatch for SharedTextureMemoryDXGISharedHandleDescriptor");
 // static_assert(offsetof(SharedTextureMemoryDXGISharedHandleDescriptor, handle) == offsetof(WGPUSharedTextureMemoryDXGISharedHandleDescriptor, handle),
-        // "offsetof mismatch for SharedTextureMemoryDXGISharedHandleDescriptor::handle");
+//         "offsetof mismatch for SharedTextureMemoryDXGISharedHandleDescriptor::handle");
 // static_assert(offsetof(SharedTextureMemoryDXGISharedHandleDescriptor, useKeyedMutex) == offsetof(WGPUSharedTextureMemoryDXGISharedHandleDescriptor, useKeyedMutex),
-        // "offsetof mismatch for SharedTextureMemoryDXGISharedHandleDescriptor::useKeyedMutex");
+//         "offsetof mismatch for SharedTextureMemoryDXGISharedHandleDescriptor::useKeyedMutex");
 
 // SharedTextureMemoryEGLImageDescriptor implementation
 SharedTextureMemoryEGLImageDescriptor::SharedTextureMemoryEGLImageDescriptor()
@@ -6067,7 +6203,7 @@ struct SharedTextureMemoryEGLImageDescriptor::Init {
     void * image;
 };
 SharedTextureMemoryEGLImageDescriptor::SharedTextureMemoryEGLImageDescriptor(SharedTextureMemoryEGLImageDescriptor::Init&& init)
-  : ChainedStruct { init.nextInChain, SType::SharedTextureMemoryEGLImageDescriptor },
+  : ChainedStruct { init.nextInChain, SType::SharedTextureMemoryEGLImageDescriptor }, 
     image(std::move(init.image)){}
 
 SharedTextureMemoryEGLImageDescriptor::operator const WGPUSharedTextureMemoryEGLImageDescriptor&() const noexcept {
@@ -6077,7 +6213,7 @@ SharedTextureMemoryEGLImageDescriptor::operator const WGPUSharedTextureMemoryEGL
 // static_assert(sizeof(SharedTextureMemoryEGLImageDescriptor) == sizeof(WGPUSharedTextureMemoryEGLImageDescriptor), "sizeof mismatch for SharedTextureMemoryEGLImageDescriptor");
 // static_assert(alignof(SharedTextureMemoryEGLImageDescriptor) == alignof(WGPUSharedTextureMemoryEGLImageDescriptor), "alignof mismatch for SharedTextureMemoryEGLImageDescriptor");
 // static_assert(offsetof(SharedTextureMemoryEGLImageDescriptor, image) == offsetof(WGPUSharedTextureMemoryEGLImageDescriptor, image),
-        // "offsetof mismatch for SharedTextureMemoryEGLImageDescriptor::image");
+//         "offsetof mismatch for SharedTextureMemoryEGLImageDescriptor::image");
 
 // SharedTextureMemoryIOSurfaceDescriptor implementation
 SharedTextureMemoryIOSurfaceDescriptor::SharedTextureMemoryIOSurfaceDescriptor()
@@ -6088,8 +6224,8 @@ struct SharedTextureMemoryIOSurfaceDescriptor::Init {
     Bool allowStorageBinding = true;
 };
 SharedTextureMemoryIOSurfaceDescriptor::SharedTextureMemoryIOSurfaceDescriptor(SharedTextureMemoryIOSurfaceDescriptor::Init&& init)
-  : ChainedStruct { init.nextInChain, SType::SharedTextureMemoryIOSurfaceDescriptor },
-    ioSurface(std::move(init.ioSurface)),
+  : ChainedStruct { init.nextInChain, SType::SharedTextureMemoryIOSurfaceDescriptor }, 
+    ioSurface(std::move(init.ioSurface)), 
     allowStorageBinding(std::move(init.allowStorageBinding)){}
 
 SharedTextureMemoryIOSurfaceDescriptor::operator const WGPUSharedTextureMemoryIOSurfaceDescriptor&() const noexcept {
@@ -6099,9 +6235,9 @@ SharedTextureMemoryIOSurfaceDescriptor::operator const WGPUSharedTextureMemoryIO
 // static_assert(sizeof(SharedTextureMemoryIOSurfaceDescriptor) == sizeof(WGPUSharedTextureMemoryIOSurfaceDescriptor), "sizeof mismatch for SharedTextureMemoryIOSurfaceDescriptor");
 // static_assert(alignof(SharedTextureMemoryIOSurfaceDescriptor) == alignof(WGPUSharedTextureMemoryIOSurfaceDescriptor), "alignof mismatch for SharedTextureMemoryIOSurfaceDescriptor");
 // static_assert(offsetof(SharedTextureMemoryIOSurfaceDescriptor, ioSurface) == offsetof(WGPUSharedTextureMemoryIOSurfaceDescriptor, ioSurface),
-        // "offsetof mismatch for SharedTextureMemoryIOSurfaceDescriptor::ioSurface");
+//         "offsetof mismatch for SharedTextureMemoryIOSurfaceDescriptor::ioSurface");
 // static_assert(offsetof(SharedTextureMemoryIOSurfaceDescriptor, allowStorageBinding) == offsetof(WGPUSharedTextureMemoryIOSurfaceDescriptor, allowStorageBinding),
-        // "offsetof mismatch for SharedTextureMemoryIOSurfaceDescriptor::allowStorageBinding");
+//         "offsetof mismatch for SharedTextureMemoryIOSurfaceDescriptor::allowStorageBinding");
 
 // SharedTextureMemoryOpaqueFDDescriptor implementation
 SharedTextureMemoryOpaqueFDDescriptor::SharedTextureMemoryOpaqueFDDescriptor()
@@ -6115,11 +6251,11 @@ struct SharedTextureMemoryOpaqueFDDescriptor::Init {
     Bool dedicatedAllocation;
 };
 SharedTextureMemoryOpaqueFDDescriptor::SharedTextureMemoryOpaqueFDDescriptor(SharedTextureMemoryOpaqueFDDescriptor::Init&& init)
-  : ChainedStruct { init.nextInChain, SType::SharedTextureMemoryOpaqueFDDescriptor },
-    vkImageCreateInfo(std::move(init.vkImageCreateInfo)),
-    memoryFD(std::move(init.memoryFD)),
-    memoryTypeIndex(std::move(init.memoryTypeIndex)),
-    allocationSize(std::move(init.allocationSize)),
+  : ChainedStruct { init.nextInChain, SType::SharedTextureMemoryOpaqueFDDescriptor }, 
+    vkImageCreateInfo(std::move(init.vkImageCreateInfo)), 
+    memoryFD(std::move(init.memoryFD)), 
+    memoryTypeIndex(std::move(init.memoryTypeIndex)), 
+    allocationSize(std::move(init.allocationSize)), 
     dedicatedAllocation(std::move(init.dedicatedAllocation)){}
 
 SharedTextureMemoryOpaqueFDDescriptor::operator const WGPUSharedTextureMemoryOpaqueFDDescriptor&() const noexcept {
@@ -6129,15 +6265,15 @@ SharedTextureMemoryOpaqueFDDescriptor::operator const WGPUSharedTextureMemoryOpa
 // static_assert(sizeof(SharedTextureMemoryOpaqueFDDescriptor) == sizeof(WGPUSharedTextureMemoryOpaqueFDDescriptor), "sizeof mismatch for SharedTextureMemoryOpaqueFDDescriptor");
 // static_assert(alignof(SharedTextureMemoryOpaqueFDDescriptor) == alignof(WGPUSharedTextureMemoryOpaqueFDDescriptor), "alignof mismatch for SharedTextureMemoryOpaqueFDDescriptor");
 // static_assert(offsetof(SharedTextureMemoryOpaqueFDDescriptor, vkImageCreateInfo) == offsetof(WGPUSharedTextureMemoryOpaqueFDDescriptor, vkImageCreateInfo),
-        // "offsetof mismatch for SharedTextureMemoryOpaqueFDDescriptor::vkImageCreateInfo");
+//         "offsetof mismatch for SharedTextureMemoryOpaqueFDDescriptor::vkImageCreateInfo");
 // static_assert(offsetof(SharedTextureMemoryOpaqueFDDescriptor, memoryFD) == offsetof(WGPUSharedTextureMemoryOpaqueFDDescriptor, memoryFD),
-        // "offsetof mismatch for SharedTextureMemoryOpaqueFDDescriptor::memoryFD");
+//         "offsetof mismatch for SharedTextureMemoryOpaqueFDDescriptor::memoryFD");
 // static_assert(offsetof(SharedTextureMemoryOpaqueFDDescriptor, memoryTypeIndex) == offsetof(WGPUSharedTextureMemoryOpaqueFDDescriptor, memoryTypeIndex),
-        // "offsetof mismatch for SharedTextureMemoryOpaqueFDDescriptor::memoryTypeIndex");
+//         "offsetof mismatch for SharedTextureMemoryOpaqueFDDescriptor::memoryTypeIndex");
 // static_assert(offsetof(SharedTextureMemoryOpaqueFDDescriptor, allocationSize) == offsetof(WGPUSharedTextureMemoryOpaqueFDDescriptor, allocationSize),
-        // "offsetof mismatch for SharedTextureMemoryOpaqueFDDescriptor::allocationSize");
+//         "offsetof mismatch for SharedTextureMemoryOpaqueFDDescriptor::allocationSize");
 // static_assert(offsetof(SharedTextureMemoryOpaqueFDDescriptor, dedicatedAllocation) == offsetof(WGPUSharedTextureMemoryOpaqueFDDescriptor, dedicatedAllocation),
-        // "offsetof mismatch for SharedTextureMemoryOpaqueFDDescriptor::dedicatedAllocation");
+//         "offsetof mismatch for SharedTextureMemoryOpaqueFDDescriptor::dedicatedAllocation");
 
 // SharedTextureMemoryVkDedicatedAllocationDescriptor implementation
 SharedTextureMemoryVkDedicatedAllocationDescriptor::SharedTextureMemoryVkDedicatedAllocationDescriptor()
@@ -6147,7 +6283,7 @@ struct SharedTextureMemoryVkDedicatedAllocationDescriptor::Init {
     Bool dedicatedAllocation;
 };
 SharedTextureMemoryVkDedicatedAllocationDescriptor::SharedTextureMemoryVkDedicatedAllocationDescriptor(SharedTextureMemoryVkDedicatedAllocationDescriptor::Init&& init)
-  : ChainedStruct { init.nextInChain, SType::SharedTextureMemoryVkDedicatedAllocationDescriptor },
+  : ChainedStruct { init.nextInChain, SType::SharedTextureMemoryVkDedicatedAllocationDescriptor }, 
     dedicatedAllocation(std::move(init.dedicatedAllocation)){}
 
 SharedTextureMemoryVkDedicatedAllocationDescriptor::operator const WGPUSharedTextureMemoryVkDedicatedAllocationDescriptor&() const noexcept {
@@ -6157,7 +6293,7 @@ SharedTextureMemoryVkDedicatedAllocationDescriptor::operator const WGPUSharedTex
 // static_assert(sizeof(SharedTextureMemoryVkDedicatedAllocationDescriptor) == sizeof(WGPUSharedTextureMemoryVkDedicatedAllocationDescriptor), "sizeof mismatch for SharedTextureMemoryVkDedicatedAllocationDescriptor");
 // static_assert(alignof(SharedTextureMemoryVkDedicatedAllocationDescriptor) == alignof(WGPUSharedTextureMemoryVkDedicatedAllocationDescriptor), "alignof mismatch for SharedTextureMemoryVkDedicatedAllocationDescriptor");
 // static_assert(offsetof(SharedTextureMemoryVkDedicatedAllocationDescriptor, dedicatedAllocation) == offsetof(WGPUSharedTextureMemoryVkDedicatedAllocationDescriptor, dedicatedAllocation),
-        // "offsetof mismatch for SharedTextureMemoryVkDedicatedAllocationDescriptor::dedicatedAllocation");
+//         "offsetof mismatch for SharedTextureMemoryVkDedicatedAllocationDescriptor::dedicatedAllocation");
 
 // SharedTextureMemoryVkImageLayoutBeginState implementation
 SharedTextureMemoryVkImageLayoutBeginState::SharedTextureMemoryVkImageLayoutBeginState()
@@ -6168,8 +6304,8 @@ struct SharedTextureMemoryVkImageLayoutBeginState::Init {
     int32_t newLayout;
 };
 SharedTextureMemoryVkImageLayoutBeginState::SharedTextureMemoryVkImageLayoutBeginState(SharedTextureMemoryVkImageLayoutBeginState::Init&& init)
-  : ChainedStruct { init.nextInChain, SType::SharedTextureMemoryVkImageLayoutBeginState },
-    oldLayout(std::move(init.oldLayout)),
+  : ChainedStruct { init.nextInChain, SType::SharedTextureMemoryVkImageLayoutBeginState }, 
+    oldLayout(std::move(init.oldLayout)), 
     newLayout(std::move(init.newLayout)){}
 
 SharedTextureMemoryVkImageLayoutBeginState::operator const WGPUSharedTextureMemoryVkImageLayoutBeginState&() const noexcept {
@@ -6179,9 +6315,9 @@ SharedTextureMemoryVkImageLayoutBeginState::operator const WGPUSharedTextureMemo
 // static_assert(sizeof(SharedTextureMemoryVkImageLayoutBeginState) == sizeof(WGPUSharedTextureMemoryVkImageLayoutBeginState), "sizeof mismatch for SharedTextureMemoryVkImageLayoutBeginState");
 // static_assert(alignof(SharedTextureMemoryVkImageLayoutBeginState) == alignof(WGPUSharedTextureMemoryVkImageLayoutBeginState), "alignof mismatch for SharedTextureMemoryVkImageLayoutBeginState");
 // static_assert(offsetof(SharedTextureMemoryVkImageLayoutBeginState, oldLayout) == offsetof(WGPUSharedTextureMemoryVkImageLayoutBeginState, oldLayout),
-        // "offsetof mismatch for SharedTextureMemoryVkImageLayoutBeginState::oldLayout");
+//         "offsetof mismatch for SharedTextureMemoryVkImageLayoutBeginState::oldLayout");
 // static_assert(offsetof(SharedTextureMemoryVkImageLayoutBeginState, newLayout) == offsetof(WGPUSharedTextureMemoryVkImageLayoutBeginState, newLayout),
-        // "offsetof mismatch for SharedTextureMemoryVkImageLayoutBeginState::newLayout");
+//         "offsetof mismatch for SharedTextureMemoryVkImageLayoutBeginState::newLayout");
 
 // SharedTextureMemoryVkImageLayoutEndState implementation
 SharedTextureMemoryVkImageLayoutEndState::SharedTextureMemoryVkImageLayoutEndState()
@@ -6192,8 +6328,8 @@ struct SharedTextureMemoryVkImageLayoutEndState::Init {
     int32_t newLayout;
 };
 SharedTextureMemoryVkImageLayoutEndState::SharedTextureMemoryVkImageLayoutEndState(SharedTextureMemoryVkImageLayoutEndState::Init&& init)
-  : ChainedStructOut { init.nextInChain, SType::SharedTextureMemoryVkImageLayoutEndState },
-    oldLayout(std::move(init.oldLayout)),
+  : ChainedStructOut { init.nextInChain, SType::SharedTextureMemoryVkImageLayoutEndState }, 
+    oldLayout(std::move(init.oldLayout)), 
     newLayout(std::move(init.newLayout)){}
 
 SharedTextureMemoryVkImageLayoutEndState::operator const WGPUSharedTextureMemoryVkImageLayoutEndState&() const noexcept {
@@ -6203,9 +6339,9 @@ SharedTextureMemoryVkImageLayoutEndState::operator const WGPUSharedTextureMemory
 // static_assert(sizeof(SharedTextureMemoryVkImageLayoutEndState) == sizeof(WGPUSharedTextureMemoryVkImageLayoutEndState), "sizeof mismatch for SharedTextureMemoryVkImageLayoutEndState");
 // static_assert(alignof(SharedTextureMemoryVkImageLayoutEndState) == alignof(WGPUSharedTextureMemoryVkImageLayoutEndState), "alignof mismatch for SharedTextureMemoryVkImageLayoutEndState");
 // static_assert(offsetof(SharedTextureMemoryVkImageLayoutEndState, oldLayout) == offsetof(WGPUSharedTextureMemoryVkImageLayoutEndState, oldLayout),
-        // "offsetof mismatch for SharedTextureMemoryVkImageLayoutEndState::oldLayout");
+//         "offsetof mismatch for SharedTextureMemoryVkImageLayoutEndState::oldLayout");
 // static_assert(offsetof(SharedTextureMemoryVkImageLayoutEndState, newLayout) == offsetof(WGPUSharedTextureMemoryVkImageLayoutEndState, newLayout),
-        // "offsetof mismatch for SharedTextureMemoryVkImageLayoutEndState::newLayout");
+//         "offsetof mismatch for SharedTextureMemoryVkImageLayoutEndState::newLayout");
 
 // SharedTextureMemoryZirconHandleDescriptor implementation
 SharedTextureMemoryZirconHandleDescriptor::SharedTextureMemoryZirconHandleDescriptor()
@@ -6216,8 +6352,8 @@ struct SharedTextureMemoryZirconHandleDescriptor::Init {
     uint64_t allocationSize;
 };
 SharedTextureMemoryZirconHandleDescriptor::SharedTextureMemoryZirconHandleDescriptor(SharedTextureMemoryZirconHandleDescriptor::Init&& init)
-  : ChainedStruct { init.nextInChain, SType::SharedTextureMemoryZirconHandleDescriptor },
-    memoryFD(std::move(init.memoryFD)),
+  : ChainedStruct { init.nextInChain, SType::SharedTextureMemoryZirconHandleDescriptor }, 
+    memoryFD(std::move(init.memoryFD)), 
     allocationSize(std::move(init.allocationSize)){}
 
 SharedTextureMemoryZirconHandleDescriptor::operator const WGPUSharedTextureMemoryZirconHandleDescriptor&() const noexcept {
@@ -6227,9 +6363,9 @@ SharedTextureMemoryZirconHandleDescriptor::operator const WGPUSharedTextureMemor
 // static_assert(sizeof(SharedTextureMemoryZirconHandleDescriptor) == sizeof(WGPUSharedTextureMemoryZirconHandleDescriptor), "sizeof mismatch for SharedTextureMemoryZirconHandleDescriptor");
 // static_assert(alignof(SharedTextureMemoryZirconHandleDescriptor) == alignof(WGPUSharedTextureMemoryZirconHandleDescriptor), "alignof mismatch for SharedTextureMemoryZirconHandleDescriptor");
 // static_assert(offsetof(SharedTextureMemoryZirconHandleDescriptor, memoryFD) == offsetof(WGPUSharedTextureMemoryZirconHandleDescriptor, memoryFD),
-        // "offsetof mismatch for SharedTextureMemoryZirconHandleDescriptor::memoryFD");
+//         "offsetof mismatch for SharedTextureMemoryZirconHandleDescriptor::memoryFD");
 // static_assert(offsetof(SharedTextureMemoryZirconHandleDescriptor, allocationSize) == offsetof(WGPUSharedTextureMemoryZirconHandleDescriptor, allocationSize),
-        // "offsetof mismatch for SharedTextureMemoryZirconHandleDescriptor::allocationSize");
+//         "offsetof mismatch for SharedTextureMemoryZirconHandleDescriptor::allocationSize");
 
 // StaticSamplerBindingLayout implementation
 StaticSamplerBindingLayout::StaticSamplerBindingLayout()
@@ -6240,8 +6376,8 @@ struct StaticSamplerBindingLayout::Init {
     uint32_t sampledTextureBinding = kLimitU32Undefined;
 };
 StaticSamplerBindingLayout::StaticSamplerBindingLayout(StaticSamplerBindingLayout::Init&& init)
-  : ChainedStruct { init.nextInChain, SType::StaticSamplerBindingLayout },
-    sampler(std::move(init.sampler)),
+  : ChainedStruct { init.nextInChain, SType::StaticSamplerBindingLayout }, 
+    sampler(std::move(init.sampler)), 
     sampledTextureBinding(std::move(init.sampledTextureBinding)){}
 
 StaticSamplerBindingLayout::operator const WGPUStaticSamplerBindingLayout&() const noexcept {
@@ -6251,9 +6387,9 @@ StaticSamplerBindingLayout::operator const WGPUStaticSamplerBindingLayout&() con
 // static_assert(sizeof(StaticSamplerBindingLayout) == sizeof(WGPUStaticSamplerBindingLayout), "sizeof mismatch for StaticSamplerBindingLayout");
 // static_assert(alignof(StaticSamplerBindingLayout) == alignof(WGPUStaticSamplerBindingLayout), "alignof mismatch for StaticSamplerBindingLayout");
 // static_assert(offsetof(StaticSamplerBindingLayout, sampler) == offsetof(WGPUStaticSamplerBindingLayout, sampler),
-        // "offsetof mismatch for StaticSamplerBindingLayout::sampler");
+//         "offsetof mismatch for StaticSamplerBindingLayout::sampler");
 // static_assert(offsetof(StaticSamplerBindingLayout, sampledTextureBinding) == offsetof(WGPUStaticSamplerBindingLayout, sampledTextureBinding),
-        // "offsetof mismatch for StaticSamplerBindingLayout::sampledTextureBinding");
+//         "offsetof mismatch for StaticSamplerBindingLayout::sampledTextureBinding");
 
 // StencilFaceState implementation
 
@@ -6298,15 +6434,15 @@ SubgroupMatrixConfig::operator const WGPUSubgroupMatrixConfig&() const noexcept 
 // static_assert(sizeof(SubgroupMatrixConfig) == sizeof(WGPUSubgroupMatrixConfig), "sizeof mismatch for SubgroupMatrixConfig");
 // static_assert(alignof(SubgroupMatrixConfig) == alignof(WGPUSubgroupMatrixConfig), "alignof mismatch for SubgroupMatrixConfig");
 // static_assert(offsetof(SubgroupMatrixConfig, componentType) == offsetof(WGPUSubgroupMatrixConfig, componentType),
-        // "offsetof mismatch for SubgroupMatrixConfig::componentType");
+//         "offsetof mismatch for SubgroupMatrixConfig::componentType");
 // static_assert(offsetof(SubgroupMatrixConfig, resultComponentType) == offsetof(WGPUSubgroupMatrixConfig, resultComponentType),
-        // "offsetof mismatch for SubgroupMatrixConfig::resultComponentType");
+//         "offsetof mismatch for SubgroupMatrixConfig::resultComponentType");
 // static_assert(offsetof(SubgroupMatrixConfig, M) == offsetof(WGPUSubgroupMatrixConfig, M),
-        // "offsetof mismatch for SubgroupMatrixConfig::M");
+//         "offsetof mismatch for SubgroupMatrixConfig::M");
 // static_assert(offsetof(SubgroupMatrixConfig, N) == offsetof(WGPUSubgroupMatrixConfig, N),
-        // "offsetof mismatch for SubgroupMatrixConfig::N");
+//         "offsetof mismatch for SubgroupMatrixConfig::N");
 // static_assert(offsetof(SubgroupMatrixConfig, K) == offsetof(WGPUSubgroupMatrixConfig, K),
-        // "offsetof mismatch for SubgroupMatrixConfig::K");
+//         "offsetof mismatch for SubgroupMatrixConfig::K");
 
 // SupportedFeatures implementation
 SupportedFeatures::SupportedFeatures() = default;
@@ -6380,10 +6516,10 @@ SupportedInstanceFeatures& SupportedInstanceFeatures::operator=(SupportedInstanc
 }
 
 void SupportedInstanceFeatures::FreeMembers() {
-    // bool needsFreeing = false;    if (this->features != nullptr) { needsFreeing = true; }if (needsFreeing) {
-    //     wgpuSupportedInstanceFeaturesFreeMembers(
-    //         *reinterpret_cast<WGPUSupportedInstanceFeatures*>(this));
-    // }
+    bool needsFreeing = false;    if (this->features != nullptr) { needsFreeing = true; }if (needsFreeing) {
+        wgpuSupportedInstanceFeaturesFreeMembers(
+            *reinterpret_cast<WGPUSupportedInstanceFeatures*>(this));
+    }
 }
 
 // static
@@ -6400,9 +6536,9 @@ SupportedInstanceFeatures::operator const WGPUSupportedInstanceFeatures&() const
 // static_assert(sizeof(SupportedInstanceFeatures) == sizeof(WGPUSupportedInstanceFeatures), "sizeof mismatch for SupportedInstanceFeatures");
 // static_assert(alignof(SupportedInstanceFeatures) == alignof(WGPUSupportedInstanceFeatures), "alignof mismatch for SupportedInstanceFeatures");
 // static_assert(offsetof(SupportedInstanceFeatures, featureCount) == offsetof(WGPUSupportedInstanceFeatures, featureCount),
-        // "offsetof mismatch for SupportedInstanceFeatures::featureCount");
+//         "offsetof mismatch for SupportedInstanceFeatures::featureCount");
 // static_assert(offsetof(SupportedInstanceFeatures, features) == offsetof(WGPUSupportedInstanceFeatures, features),
-        // "offsetof mismatch for SupportedInstanceFeatures::features");
+//         "offsetof mismatch for SupportedInstanceFeatures::features");
 
 // SupportedWGSLLanguageFeatures implementation
 SupportedWGSLLanguageFeatures::SupportedWGSLLanguageFeatures() = default;
@@ -6536,8 +6672,8 @@ struct SurfaceColorManagement::Init {
     ToneMappingMode toneMappingMode = {};
 };
 SurfaceColorManagement::SurfaceColorManagement(SurfaceColorManagement::Init&& init)
-  : ChainedStruct { init.nextInChain, SType::SurfaceColorManagement },
-    colorSpace(std::move(init.colorSpace)),
+  : ChainedStruct { init.nextInChain, SType::SurfaceColorManagement }, 
+    colorSpace(std::move(init.colorSpace)), 
     toneMappingMode(std::move(init.toneMappingMode)){}
 
 SurfaceColorManagement::operator const WGPUSurfaceColorManagement&() const noexcept {
@@ -6588,7 +6724,7 @@ struct SurfaceDescriptorFromWindowsCoreWindow::Init {
     void * coreWindow = nullptr;
 };
 SurfaceDescriptorFromWindowsCoreWindow::SurfaceDescriptorFromWindowsCoreWindow(SurfaceDescriptorFromWindowsCoreWindow::Init&& init)
-  : ChainedStruct { init.nextInChain, SType::SurfaceDescriptorFromWindowsCoreWindow },
+  : ChainedStruct { init.nextInChain, SType::SurfaceDescriptorFromWindowsCoreWindow }, 
     coreWindow(std::move(init.coreWindow)){}
 
 SurfaceDescriptorFromWindowsCoreWindow::operator const WGPUSurfaceDescriptorFromWindowsCoreWindow&() const noexcept {
@@ -6598,7 +6734,7 @@ SurfaceDescriptorFromWindowsCoreWindow::operator const WGPUSurfaceDescriptorFrom
 // static_assert(sizeof(SurfaceDescriptorFromWindowsCoreWindow) == sizeof(WGPUSurfaceDescriptorFromWindowsCoreWindow), "sizeof mismatch for SurfaceDescriptorFromWindowsCoreWindow");
 // static_assert(alignof(SurfaceDescriptorFromWindowsCoreWindow) == alignof(WGPUSurfaceDescriptorFromWindowsCoreWindow), "alignof mismatch for SurfaceDescriptorFromWindowsCoreWindow");
 // static_assert(offsetof(SurfaceDescriptorFromWindowsCoreWindow, coreWindow) == offsetof(WGPUSurfaceDescriptorFromWindowsCoreWindow, coreWindow),
-        // "offsetof mismatch for SurfaceDescriptorFromWindowsCoreWindow::coreWindow");
+//         "offsetof mismatch for SurfaceDescriptorFromWindowsCoreWindow::coreWindow");
 
 // SurfaceDescriptorFromWindowsUWPSwapChainPanel implementation
 SurfaceDescriptorFromWindowsUWPSwapChainPanel::SurfaceDescriptorFromWindowsUWPSwapChainPanel()
@@ -6608,7 +6744,7 @@ struct SurfaceDescriptorFromWindowsUWPSwapChainPanel::Init {
     void * swapChainPanel = nullptr;
 };
 SurfaceDescriptorFromWindowsUWPSwapChainPanel::SurfaceDescriptorFromWindowsUWPSwapChainPanel(SurfaceDescriptorFromWindowsUWPSwapChainPanel::Init&& init)
-  : ChainedStruct { init.nextInChain, SType::SurfaceDescriptorFromWindowsUWPSwapChainPanel },
+  : ChainedStruct { init.nextInChain, SType::SurfaceDescriptorFromWindowsUWPSwapChainPanel }, 
     swapChainPanel(std::move(init.swapChainPanel)){}
 
 SurfaceDescriptorFromWindowsUWPSwapChainPanel::operator const WGPUSurfaceDescriptorFromWindowsUWPSwapChainPanel&() const noexcept {
@@ -6618,7 +6754,7 @@ SurfaceDescriptorFromWindowsUWPSwapChainPanel::operator const WGPUSurfaceDescrip
 // static_assert(sizeof(SurfaceDescriptorFromWindowsUWPSwapChainPanel) == sizeof(WGPUSurfaceDescriptorFromWindowsUWPSwapChainPanel), "sizeof mismatch for SurfaceDescriptorFromWindowsUWPSwapChainPanel");
 // static_assert(alignof(SurfaceDescriptorFromWindowsUWPSwapChainPanel) == alignof(WGPUSurfaceDescriptorFromWindowsUWPSwapChainPanel), "alignof mismatch for SurfaceDescriptorFromWindowsUWPSwapChainPanel");
 // static_assert(offsetof(SurfaceDescriptorFromWindowsUWPSwapChainPanel, swapChainPanel) == offsetof(WGPUSurfaceDescriptorFromWindowsUWPSwapChainPanel, swapChainPanel),
-        // "offsetof mismatch for SurfaceDescriptorFromWindowsUWPSwapChainPanel::swapChainPanel");
+//         "offsetof mismatch for SurfaceDescriptorFromWindowsUWPSwapChainPanel::swapChainPanel");
 
 // SurfaceDescriptorFromWindowsWinUISwapChainPanel implementation
 SurfaceDescriptorFromWindowsWinUISwapChainPanel::SurfaceDescriptorFromWindowsWinUISwapChainPanel()
@@ -6628,7 +6764,7 @@ struct SurfaceDescriptorFromWindowsWinUISwapChainPanel::Init {
     void * swapChainPanel = nullptr;
 };
 SurfaceDescriptorFromWindowsWinUISwapChainPanel::SurfaceDescriptorFromWindowsWinUISwapChainPanel(SurfaceDescriptorFromWindowsWinUISwapChainPanel::Init&& init)
-  : ChainedStruct { init.nextInChain, SType::SurfaceDescriptorFromWindowsWinUISwapChainPanel },
+  : ChainedStruct { init.nextInChain, SType::SurfaceDescriptorFromWindowsWinUISwapChainPanel }, 
     swapChainPanel(std::move(init.swapChainPanel)){}
 
 SurfaceDescriptorFromWindowsWinUISwapChainPanel::operator const WGPUSurfaceDescriptorFromWindowsWinUISwapChainPanel&() const noexcept {
@@ -6638,7 +6774,7 @@ SurfaceDescriptorFromWindowsWinUISwapChainPanel::operator const WGPUSurfaceDescr
 // static_assert(sizeof(SurfaceDescriptorFromWindowsWinUISwapChainPanel) == sizeof(WGPUSurfaceDescriptorFromWindowsWinUISwapChainPanel), "sizeof mismatch for SurfaceDescriptorFromWindowsWinUISwapChainPanel");
 // static_assert(alignof(SurfaceDescriptorFromWindowsWinUISwapChainPanel) == alignof(WGPUSurfaceDescriptorFromWindowsWinUISwapChainPanel), "alignof mismatch for SurfaceDescriptorFromWindowsWinUISwapChainPanel");
 // static_assert(offsetof(SurfaceDescriptorFromWindowsWinUISwapChainPanel, swapChainPanel) == offsetof(WGPUSurfaceDescriptorFromWindowsWinUISwapChainPanel, swapChainPanel),
-        // "offsetof mismatch for SurfaceDescriptorFromWindowsWinUISwapChainPanel::swapChainPanel");
+//         "offsetof mismatch for SurfaceDescriptorFromWindowsWinUISwapChainPanel::swapChainPanel");
 
 // SurfaceSourceAndroidNativeWindow implementation
 SurfaceSourceAndroidNativeWindow::SurfaceSourceAndroidNativeWindow()
@@ -6648,7 +6784,7 @@ struct SurfaceSourceAndroidNativeWindow::Init {
     void * window;
 };
 SurfaceSourceAndroidNativeWindow::SurfaceSourceAndroidNativeWindow(SurfaceSourceAndroidNativeWindow::Init&& init)
-  : ChainedStruct { init.nextInChain, SType::SurfaceSourceAndroidNativeWindow },
+  : ChainedStruct { init.nextInChain, SType::SurfaceSourceAndroidNativeWindow }, 
     window(std::move(init.window)){}
 
 SurfaceSourceAndroidNativeWindow::operator const WGPUSurfaceSourceAndroidNativeWindow&() const noexcept {
@@ -6668,7 +6804,7 @@ struct SurfaceSourceMetalLayer::Init {
     void * layer = nullptr;
 };
 SurfaceSourceMetalLayer::SurfaceSourceMetalLayer(SurfaceSourceMetalLayer::Init&& init)
-  : ChainedStruct { init.nextInChain, SType::SurfaceSourceMetalLayer },
+  : ChainedStruct { init.nextInChain, SType::SurfaceSourceMetalLayer }, 
     layer(std::move(init.layer)){}
 
 SurfaceSourceMetalLayer::operator const WGPUSurfaceSourceMetalLayer&() const noexcept {
@@ -6689,8 +6825,8 @@ struct SurfaceSourceWaylandSurface::Init {
     void * surface = nullptr;
 };
 SurfaceSourceWaylandSurface::SurfaceSourceWaylandSurface(SurfaceSourceWaylandSurface::Init&& init)
-  : ChainedStruct { init.nextInChain, SType::SurfaceSourceWaylandSurface },
-    display(std::move(init.display)),
+  : ChainedStruct { init.nextInChain, SType::SurfaceSourceWaylandSurface }, 
+    display(std::move(init.display)), 
     surface(std::move(init.surface)){}
 
 SurfaceSourceWaylandSurface::operator const WGPUSurfaceSourceWaylandSurface&() const noexcept {
@@ -6713,8 +6849,8 @@ struct SurfaceSourceWindowsHWND::Init {
     void * hwnd = nullptr;
 };
 SurfaceSourceWindowsHWND::SurfaceSourceWindowsHWND(SurfaceSourceWindowsHWND::Init&& init)
-  : ChainedStruct { init.nextInChain, SType::SurfaceSourceWindowsHWND },
-    hinstance(std::move(init.hinstance)),
+  : ChainedStruct { init.nextInChain, SType::SurfaceSourceWindowsHWND }, 
+    hinstance(std::move(init.hinstance)), 
     hwnd(std::move(init.hwnd)){}
 
 SurfaceSourceWindowsHWND::operator const WGPUSurfaceSourceWindowsHWND&() const noexcept {
@@ -6737,8 +6873,8 @@ struct SurfaceSourceXCBWindow::Init {
     uint32_t window;
 };
 SurfaceSourceXCBWindow::SurfaceSourceXCBWindow(SurfaceSourceXCBWindow::Init&& init)
-  : ChainedStruct { init.nextInChain, SType::SurfaceSourceXCBWindow },
-    connection(std::move(init.connection)),
+  : ChainedStruct { init.nextInChain, SType::SurfaceSourceXCBWindow }, 
+    connection(std::move(init.connection)), 
     window(std::move(init.window)){}
 
 SurfaceSourceXCBWindow::operator const WGPUSurfaceSourceXCBWindow&() const noexcept {
@@ -6761,8 +6897,8 @@ struct SurfaceSourceXlibWindow::Init {
     uint64_t window;
 };
 SurfaceSourceXlibWindow::SurfaceSourceXlibWindow(SurfaceSourceXlibWindow::Init&& init)
-  : ChainedStruct { init.nextInChain, SType::SurfaceSourceXlibWindow },
-    display(std::move(init.display)),
+  : ChainedStruct { init.nextInChain, SType::SurfaceSourceXlibWindow }, 
+    display(std::move(init.display)), 
     window(std::move(init.window)){}
 
 SurfaceSourceXlibWindow::operator const WGPUSurfaceSourceXlibWindow&() const noexcept {
@@ -6791,6 +6927,50 @@ static_assert(offsetof(SurfaceTexture, texture) == offsetof(WGPUSurfaceTexture, 
 static_assert(offsetof(SurfaceTexture, status) == offsetof(WGPUSurfaceTexture, status),
         "offsetof mismatch for SurfaceTexture::status");
 
+// TexelBufferBindingEntry implementation
+TexelBufferBindingEntry::TexelBufferBindingEntry()
+  : ChainedStruct { nullptr, SType::TexelBufferBindingEntry } {}
+struct TexelBufferBindingEntry::Init {
+    ChainedStruct * const nextInChain;
+    TexelBufferView texelBufferView = nullptr;
+};
+TexelBufferBindingEntry::TexelBufferBindingEntry(TexelBufferBindingEntry::Init&& init)
+  : ChainedStruct { init.nextInChain, SType::TexelBufferBindingEntry }, 
+    texelBufferView(std::move(init.texelBufferView)){}
+
+TexelBufferBindingEntry::operator const WGPUTexelBufferBindingEntry&() const noexcept {
+    return *reinterpret_cast<const WGPUTexelBufferBindingEntry*>(this);
+}
+
+// static_assert(sizeof(TexelBufferBindingEntry) == sizeof(WGPUTexelBufferBindingEntry), "sizeof mismatch for TexelBufferBindingEntry");
+// static_assert(alignof(TexelBufferBindingEntry) == alignof(WGPUTexelBufferBindingEntry), "alignof mismatch for TexelBufferBindingEntry");
+// static_assert(offsetof(TexelBufferBindingEntry, texelBufferView) == offsetof(WGPUTexelBufferBindingEntry, texelBufferView),
+//         "offsetof mismatch for TexelBufferBindingEntry::texelBufferView");
+
+// TexelBufferBindingLayout implementation
+TexelBufferBindingLayout::TexelBufferBindingLayout()
+  : ChainedStruct { nullptr, SType::TexelBufferBindingLayout } {}
+struct TexelBufferBindingLayout::Init {
+    ChainedStruct * const nextInChain;
+    TexelBufferAccess access = TexelBufferAccess::Undefined;
+    TextureFormat format = TextureFormat::Undefined;
+};
+TexelBufferBindingLayout::TexelBufferBindingLayout(TexelBufferBindingLayout::Init&& init)
+  : ChainedStruct { init.nextInChain, SType::TexelBufferBindingLayout }, 
+    access(std::move(init.access)), 
+    format(std::move(init.format)){}
+
+TexelBufferBindingLayout::operator const WGPUTexelBufferBindingLayout&() const noexcept {
+    return *reinterpret_cast<const WGPUTexelBufferBindingLayout*>(this);
+}
+
+// static_assert(sizeof(TexelBufferBindingLayout) == sizeof(WGPUTexelBufferBindingLayout), "sizeof mismatch for TexelBufferBindingLayout");
+// static_assert(alignof(TexelBufferBindingLayout) == alignof(WGPUTexelBufferBindingLayout), "alignof mismatch for TexelBufferBindingLayout");
+// static_assert(offsetof(TexelBufferBindingLayout, access) == offsetof(WGPUTexelBufferBindingLayout, access),
+//         "offsetof mismatch for TexelBufferBindingLayout::access");
+// static_assert(offsetof(TexelBufferBindingLayout, format) == offsetof(WGPUTexelBufferBindingLayout, format),
+//         "offsetof mismatch for TexelBufferBindingLayout::format");
+
 // TexelBufferViewDescriptor implementation
 
 TexelBufferViewDescriptor::operator const WGPUTexelBufferViewDescriptor&() const noexcept {
@@ -6800,15 +6980,15 @@ TexelBufferViewDescriptor::operator const WGPUTexelBufferViewDescriptor&() const
 // static_assert(sizeof(TexelBufferViewDescriptor) == sizeof(WGPUTexelBufferViewDescriptor), "sizeof mismatch for TexelBufferViewDescriptor");
 // static_assert(alignof(TexelBufferViewDescriptor) == alignof(WGPUTexelBufferViewDescriptor), "alignof mismatch for TexelBufferViewDescriptor");
 // static_assert(offsetof(TexelBufferViewDescriptor, nextInChain) == offsetof(WGPUTexelBufferViewDescriptor, nextInChain),
-        // "offsetof mismatch for TexelBufferViewDescriptor::nextInChain");
+//         "offsetof mismatch for TexelBufferViewDescriptor::nextInChain");
 // static_assert(offsetof(TexelBufferViewDescriptor, label) == offsetof(WGPUTexelBufferViewDescriptor, label),
-        // "offsetof mismatch for TexelBufferViewDescriptor::label");
+//         "offsetof mismatch for TexelBufferViewDescriptor::label");
 // static_assert(offsetof(TexelBufferViewDescriptor, format) == offsetof(WGPUTexelBufferViewDescriptor, format),
-        // "offsetof mismatch for TexelBufferViewDescriptor::format");
+//         "offsetof mismatch for TexelBufferViewDescriptor::format");
 // static_assert(offsetof(TexelBufferViewDescriptor, offset) == offsetof(WGPUTexelBufferViewDescriptor, offset),
-        // "offsetof mismatch for TexelBufferViewDescriptor::offset");
+//         "offsetof mismatch for TexelBufferViewDescriptor::offset");
 // static_assert(offsetof(TexelBufferViewDescriptor, size) == offsetof(WGPUTexelBufferViewDescriptor, size),
-        // "offsetof mismatch for TexelBufferViewDescriptor::size");
+//         "offsetof mismatch for TexelBufferViewDescriptor::size");
 
 // TexelCopyBufferLayout implementation
 
@@ -6842,25 +7022,25 @@ static_assert(offsetof(TextureBindingLayout, viewDimension) == offsetof(WGPUText
 static_assert(offsetof(TextureBindingLayout, multisampled) == offsetof(WGPUTextureBindingLayout, multisampled),
         "offsetof mismatch for TextureBindingLayout::multisampled");
 
-// TextureBindingViewDimensionDescriptor implementation
-TextureBindingViewDimensionDescriptor::TextureBindingViewDimensionDescriptor()
-  : ChainedStruct { nullptr, SType::TextureBindingViewDimensionDescriptor } {}
-struct TextureBindingViewDimensionDescriptor::Init {
+// TextureBindingViewDimension implementation
+TextureBindingViewDimension::TextureBindingViewDimension()
+  : ChainedStruct { nullptr, SType::TextureBindingViewDimension } {}
+struct TextureBindingViewDimension::Init {
     ChainedStruct * const nextInChain;
     TextureViewDimension textureBindingViewDimension = TextureViewDimension::Undefined;
 };
-TextureBindingViewDimensionDescriptor::TextureBindingViewDimensionDescriptor(TextureBindingViewDimensionDescriptor::Init&& init)
-  : ChainedStruct { init.nextInChain, SType::TextureBindingViewDimensionDescriptor },
+TextureBindingViewDimension::TextureBindingViewDimension(TextureBindingViewDimension::Init&& init)
+  : ChainedStruct { init.nextInChain, SType::TextureBindingViewDimension }, 
     textureBindingViewDimension(std::move(init.textureBindingViewDimension)){}
 
-TextureBindingViewDimensionDescriptor::operator const WGPUTextureBindingViewDimensionDescriptor&() const noexcept {
-    return *reinterpret_cast<const WGPUTextureBindingViewDimensionDescriptor*>(this);
+TextureBindingViewDimension::operator const WGPUTextureBindingViewDimension&() const noexcept {
+    return *reinterpret_cast<const WGPUTextureBindingViewDimension*>(this);
 }
 
-// static_assert(sizeof(TextureBindingViewDimensionDescriptor) == sizeof(WGPUTextureBindingViewDimensionDescriptor), "sizeof mismatch for TextureBindingViewDimensionDescriptor");
-// static_assert(alignof(TextureBindingViewDimensionDescriptor) == alignof(WGPUTextureBindingViewDimensionDescriptor), "alignof mismatch for TextureBindingViewDimensionDescriptor");
-// static_assert(offsetof(TextureBindingViewDimensionDescriptor, textureBindingViewDimension) == offsetof(WGPUTextureBindingViewDimensionDescriptor, textureBindingViewDimension),
-        // "offsetof mismatch for TextureBindingViewDimensionDescriptor::textureBindingViewDimension");
+static_assert(sizeof(TextureBindingViewDimension) == sizeof(WGPUTextureBindingViewDimension), "sizeof mismatch for TextureBindingViewDimension");
+static_assert(alignof(TextureBindingViewDimension) == alignof(WGPUTextureBindingViewDimension), "alignof mismatch for TextureBindingViewDimension");
+static_assert(offsetof(TextureBindingViewDimension, textureBindingViewDimension) == offsetof(WGPUTextureBindingViewDimension, textureBindingViewDimension),
+        "offsetof mismatch for TextureBindingViewDimension::textureBindingViewDimension");
 
 // TextureComponentSwizzle implementation
 
@@ -6868,16 +7048,16 @@ TextureComponentSwizzle::operator const WGPUTextureComponentSwizzle&() const noe
     return *reinterpret_cast<const WGPUTextureComponentSwizzle*>(this);
 }
 
-// static_assert(sizeof(TextureComponentSwizzle) == sizeof(WGPUTextureComponentSwizzle), "sizeof mismatch for TextureComponentSwizzle");
-// static_assert(alignof(TextureComponentSwizzle) == alignof(WGPUTextureComponentSwizzle), "alignof mismatch for TextureComponentSwizzle");
-// static_assert(offsetof(TextureComponentSwizzle, r) == offsetof(WGPUTextureComponentSwizzle, r),
-        // "offsetof mismatch for TextureComponentSwizzle::r");
-// static_assert(offsetof(TextureComponentSwizzle, g) == offsetof(WGPUTextureComponentSwizzle, g),
-        // "offsetof mismatch for TextureComponentSwizzle::g");
-// static_assert(offsetof(TextureComponentSwizzle, b) == offsetof(WGPUTextureComponentSwizzle, b),
-        // "offsetof mismatch for TextureComponentSwizzle::b");
-// static_assert(offsetof(TextureComponentSwizzle, a) == offsetof(WGPUTextureComponentSwizzle, a),
-        // "offsetof mismatch for TextureComponentSwizzle::a");
+static_assert(sizeof(TextureComponentSwizzle) == sizeof(WGPUTextureComponentSwizzle), "sizeof mismatch for TextureComponentSwizzle");
+static_assert(alignof(TextureComponentSwizzle) == alignof(WGPUTextureComponentSwizzle), "alignof mismatch for TextureComponentSwizzle");
+static_assert(offsetof(TextureComponentSwizzle, r) == offsetof(WGPUTextureComponentSwizzle, r),
+        "offsetof mismatch for TextureComponentSwizzle::r");
+static_assert(offsetof(TextureComponentSwizzle, g) == offsetof(WGPUTextureComponentSwizzle, g),
+        "offsetof mismatch for TextureComponentSwizzle::g");
+static_assert(offsetof(TextureComponentSwizzle, b) == offsetof(WGPUTextureComponentSwizzle, b),
+        "offsetof mismatch for TextureComponentSwizzle::b");
+static_assert(offsetof(TextureComponentSwizzle, a) == offsetof(WGPUTextureComponentSwizzle, a),
+        "offsetof mismatch for TextureComponentSwizzle::a");
 
 // VertexAttribute implementation
 
@@ -6915,18 +7095,18 @@ struct YCbCrVkDescriptor::Init {
     uint64_t externalFormat = 0;
 };
 YCbCrVkDescriptor::YCbCrVkDescriptor(YCbCrVkDescriptor::Init&& init)
-  : ChainedStruct { init.nextInChain, SType::YCbCrVkDescriptor },
-    vkFormat(std::move(init.vkFormat)),
-    vkYCbCrModel(std::move(init.vkYCbCrModel)),
-    vkYCbCrRange(std::move(init.vkYCbCrRange)),
-    vkComponentSwizzleRed(std::move(init.vkComponentSwizzleRed)),
-    vkComponentSwizzleGreen(std::move(init.vkComponentSwizzleGreen)),
-    vkComponentSwizzleBlue(std::move(init.vkComponentSwizzleBlue)),
-    vkComponentSwizzleAlpha(std::move(init.vkComponentSwizzleAlpha)),
-    vkXChromaOffset(std::move(init.vkXChromaOffset)),
-    vkYChromaOffset(std::move(init.vkYChromaOffset)),
-    vkChromaFilter(std::move(init.vkChromaFilter)),
-    forceExplicitReconstruction(std::move(init.forceExplicitReconstruction)),
+  : ChainedStruct { init.nextInChain, SType::YCbCrVkDescriptor }, 
+    vkFormat(std::move(init.vkFormat)), 
+    vkYCbCrModel(std::move(init.vkYCbCrModel)), 
+    vkYCbCrRange(std::move(init.vkYCbCrRange)), 
+    vkComponentSwizzleRed(std::move(init.vkComponentSwizzleRed)), 
+    vkComponentSwizzleGreen(std::move(init.vkComponentSwizzleGreen)), 
+    vkComponentSwizzleBlue(std::move(init.vkComponentSwizzleBlue)), 
+    vkComponentSwizzleAlpha(std::move(init.vkComponentSwizzleAlpha)), 
+    vkXChromaOffset(std::move(init.vkXChromaOffset)), 
+    vkYChromaOffset(std::move(init.vkYChromaOffset)), 
+    vkChromaFilter(std::move(init.vkChromaFilter)), 
+    forceExplicitReconstruction(std::move(init.forceExplicitReconstruction)), 
     externalFormat(std::move(init.externalFormat)){}
 
 YCbCrVkDescriptor::operator const WGPUYCbCrVkDescriptor&() const noexcept {
@@ -6936,29 +7116,29 @@ YCbCrVkDescriptor::operator const WGPUYCbCrVkDescriptor&() const noexcept {
 // static_assert(sizeof(YCbCrVkDescriptor) == sizeof(WGPUYCbCrVkDescriptor), "sizeof mismatch for YCbCrVkDescriptor");
 // static_assert(alignof(YCbCrVkDescriptor) == alignof(WGPUYCbCrVkDescriptor), "alignof mismatch for YCbCrVkDescriptor");
 // static_assert(offsetof(YCbCrVkDescriptor, vkFormat) == offsetof(WGPUYCbCrVkDescriptor, vkFormat),
-        // "offsetof mismatch for YCbCrVkDescriptor::vkFormat");
+//         "offsetof mismatch for YCbCrVkDescriptor::vkFormat");
 // static_assert(offsetof(YCbCrVkDescriptor, vkYCbCrModel) == offsetof(WGPUYCbCrVkDescriptor, vkYCbCrModel),
-        // "offsetof mismatch for YCbCrVkDescriptor::vkYCbCrModel");
+//         "offsetof mismatch for YCbCrVkDescriptor::vkYCbCrModel");
 // static_assert(offsetof(YCbCrVkDescriptor, vkYCbCrRange) == offsetof(WGPUYCbCrVkDescriptor, vkYCbCrRange),
-        // "offsetof mismatch for YCbCrVkDescriptor::vkYCbCrRange");
+//         "offsetof mismatch for YCbCrVkDescriptor::vkYCbCrRange");
 // static_assert(offsetof(YCbCrVkDescriptor, vkComponentSwizzleRed) == offsetof(WGPUYCbCrVkDescriptor, vkComponentSwizzleRed),
-        // "offsetof mismatch for YCbCrVkDescriptor::vkComponentSwizzleRed");
+//         "offsetof mismatch for YCbCrVkDescriptor::vkComponentSwizzleRed");
 // static_assert(offsetof(YCbCrVkDescriptor, vkComponentSwizzleGreen) == offsetof(WGPUYCbCrVkDescriptor, vkComponentSwizzleGreen),
-        // "offsetof mismatch for YCbCrVkDescriptor::vkComponentSwizzleGreen");
+//         "offsetof mismatch for YCbCrVkDescriptor::vkComponentSwizzleGreen");
 // static_assert(offsetof(YCbCrVkDescriptor, vkComponentSwizzleBlue) == offsetof(WGPUYCbCrVkDescriptor, vkComponentSwizzleBlue),
-        // "offsetof mismatch for YCbCrVkDescriptor::vkComponentSwizzleBlue");
+//         "offsetof mismatch for YCbCrVkDescriptor::vkComponentSwizzleBlue");
 // static_assert(offsetof(YCbCrVkDescriptor, vkComponentSwizzleAlpha) == offsetof(WGPUYCbCrVkDescriptor, vkComponentSwizzleAlpha),
-        // "offsetof mismatch for YCbCrVkDescriptor::vkComponentSwizzleAlpha");
+//         "offsetof mismatch for YCbCrVkDescriptor::vkComponentSwizzleAlpha");
 // static_assert(offsetof(YCbCrVkDescriptor, vkXChromaOffset) == offsetof(WGPUYCbCrVkDescriptor, vkXChromaOffset),
-        // "offsetof mismatch for YCbCrVkDescriptor::vkXChromaOffset");
+//         "offsetof mismatch for YCbCrVkDescriptor::vkXChromaOffset");
 // static_assert(offsetof(YCbCrVkDescriptor, vkYChromaOffset) == offsetof(WGPUYCbCrVkDescriptor, vkYChromaOffset),
-        // "offsetof mismatch for YCbCrVkDescriptor::vkYChromaOffset");
+//         "offsetof mismatch for YCbCrVkDescriptor::vkYChromaOffset");
 // static_assert(offsetof(YCbCrVkDescriptor, vkChromaFilter) == offsetof(WGPUYCbCrVkDescriptor, vkChromaFilter),
-        // "offsetof mismatch for YCbCrVkDescriptor::vkChromaFilter");
+//         "offsetof mismatch for YCbCrVkDescriptor::vkChromaFilter");
 // static_assert(offsetof(YCbCrVkDescriptor, forceExplicitReconstruction) == offsetof(WGPUYCbCrVkDescriptor, forceExplicitReconstruction),
-        // "offsetof mismatch for YCbCrVkDescriptor::forceExplicitReconstruction");
+//         "offsetof mismatch for YCbCrVkDescriptor::forceExplicitReconstruction");
 // static_assert(offsetof(YCbCrVkDescriptor, externalFormat) == offsetof(WGPUYCbCrVkDescriptor, externalFormat),
-        // "offsetof mismatch for YCbCrVkDescriptor::externalFormat");
+//         "offsetof mismatch for YCbCrVkDescriptor::externalFormat");
 
 // AdapterPropertiesMemoryHeaps implementation
 AdapterPropertiesMemoryHeaps::AdapterPropertiesMemoryHeaps()
@@ -6969,8 +7149,8 @@ struct AdapterPropertiesMemoryHeaps::Init {
     MemoryHeapInfo const * const heapInfo = nullptr;
 };
 AdapterPropertiesMemoryHeaps::AdapterPropertiesMemoryHeaps(AdapterPropertiesMemoryHeaps::Init&& init)
-  : ChainedStructOut { init.nextInChain, SType::AdapterPropertiesMemoryHeaps },
-    heapCount(std::move(init.heapCount)),
+  : ChainedStructOut { init.nextInChain, SType::AdapterPropertiesMemoryHeaps }, 
+    heapCount(std::move(init.heapCount)), 
     heapInfo(std::move(init.heapInfo)){}
 AdapterPropertiesMemoryHeaps::~AdapterPropertiesMemoryHeaps() {
     FreeMembers();
@@ -7014,9 +7194,9 @@ AdapterPropertiesMemoryHeaps::operator const WGPUAdapterPropertiesMemoryHeaps&()
 // static_assert(sizeof(AdapterPropertiesMemoryHeaps) == sizeof(WGPUAdapterPropertiesMemoryHeaps), "sizeof mismatch for AdapterPropertiesMemoryHeaps");
 // static_assert(alignof(AdapterPropertiesMemoryHeaps) == alignof(WGPUAdapterPropertiesMemoryHeaps), "alignof mismatch for AdapterPropertiesMemoryHeaps");
 // static_assert(offsetof(AdapterPropertiesMemoryHeaps, heapCount) == offsetof(WGPUAdapterPropertiesMemoryHeaps, heapCount),
-        // "offsetof mismatch for AdapterPropertiesMemoryHeaps::heapCount");
+//         "offsetof mismatch for AdapterPropertiesMemoryHeaps::heapCount");
 // static_assert(offsetof(AdapterPropertiesMemoryHeaps, heapInfo) == offsetof(WGPUAdapterPropertiesMemoryHeaps, heapInfo),
-        // "offsetof mismatch for AdapterPropertiesMemoryHeaps::heapInfo");
+//         "offsetof mismatch for AdapterPropertiesMemoryHeaps::heapInfo");
 
 // AdapterPropertiesSubgroupMatrixConfigs implementation
 AdapterPropertiesSubgroupMatrixConfigs::AdapterPropertiesSubgroupMatrixConfigs()
@@ -7027,8 +7207,8 @@ struct AdapterPropertiesSubgroupMatrixConfigs::Init {
     SubgroupMatrixConfig const * const configs = nullptr;
 };
 AdapterPropertiesSubgroupMatrixConfigs::AdapterPropertiesSubgroupMatrixConfigs(AdapterPropertiesSubgroupMatrixConfigs::Init&& init)
-  : ChainedStructOut { init.nextInChain, SType::AdapterPropertiesSubgroupMatrixConfigs },
-    configCount(std::move(init.configCount)),
+  : ChainedStructOut { init.nextInChain, SType::AdapterPropertiesSubgroupMatrixConfigs }, 
+    configCount(std::move(init.configCount)), 
     configs(std::move(init.configs)){}
 AdapterPropertiesSubgroupMatrixConfigs::~AdapterPropertiesSubgroupMatrixConfigs() {
     FreeMembers();
@@ -7072,9 +7252,9 @@ AdapterPropertiesSubgroupMatrixConfigs::operator const WGPUAdapterPropertiesSubg
 // static_assert(sizeof(AdapterPropertiesSubgroupMatrixConfigs) == sizeof(WGPUAdapterPropertiesSubgroupMatrixConfigs), "sizeof mismatch for AdapterPropertiesSubgroupMatrixConfigs");
 // static_assert(alignof(AdapterPropertiesSubgroupMatrixConfigs) == alignof(WGPUAdapterPropertiesSubgroupMatrixConfigs), "alignof mismatch for AdapterPropertiesSubgroupMatrixConfigs");
 // static_assert(offsetof(AdapterPropertiesSubgroupMatrixConfigs, configCount) == offsetof(WGPUAdapterPropertiesSubgroupMatrixConfigs, configCount),
-        // "offsetof mismatch for AdapterPropertiesSubgroupMatrixConfigs::configCount");
+//         "offsetof mismatch for AdapterPropertiesSubgroupMatrixConfigs::configCount");
 // static_assert(offsetof(AdapterPropertiesSubgroupMatrixConfigs, configs) == offsetof(WGPUAdapterPropertiesSubgroupMatrixConfigs, configs),
-        // "offsetof mismatch for AdapterPropertiesSubgroupMatrixConfigs::configs");
+//         "offsetof mismatch for AdapterPropertiesSubgroupMatrixConfigs::configs");
 
 // AHardwareBufferProperties implementation
 
@@ -7085,7 +7265,7 @@ AHardwareBufferProperties::operator const WGPUAHardwareBufferProperties&() const
 // static_assert(sizeof(AHardwareBufferProperties) == sizeof(WGPUAHardwareBufferProperties), "sizeof mismatch for AHardwareBufferProperties");
 // static_assert(alignof(AHardwareBufferProperties) == alignof(WGPUAHardwareBufferProperties), "alignof mismatch for AHardwareBufferProperties");
 // static_assert(offsetof(AHardwareBufferProperties, yCbCrInfo) == offsetof(WGPUAHardwareBufferProperties, yCbCrInfo),
-        // "offsetof mismatch for AHardwareBufferProperties::yCbCrInfo");
+//         "offsetof mismatch for AHardwareBufferProperties::yCbCrInfo");
 
 // BindGroupEntry implementation
 
@@ -7110,33 +7290,13 @@ static_assert(offsetof(BindGroupEntry, sampler) == offsetof(WGPUBindGroupEntry, 
 static_assert(offsetof(BindGroupEntry, textureView) == offsetof(WGPUBindGroupEntry, textureView),
         "offsetof mismatch for BindGroupEntry::textureView");
 
-// BindGroupLayoutDynamicBindingArray implementation
-BindGroupLayoutDynamicBindingArray::BindGroupLayoutDynamicBindingArray()
-  : ChainedStruct { nullptr, SType::BindGroupLayoutDynamicBindingArray } {}
-struct BindGroupLayoutDynamicBindingArray::Init {
-    ChainedStruct * const nextInChain;
-    DynamicBindingArrayLayout dynamicArray = {};
-};
-BindGroupLayoutDynamicBindingArray::BindGroupLayoutDynamicBindingArray(BindGroupLayoutDynamicBindingArray::Init&& init)
-  : ChainedStruct { init.nextInChain, SType::BindGroupLayoutDynamicBindingArray },
-    dynamicArray(std::move(init.dynamicArray)){}
-
-BindGroupLayoutDynamicBindingArray::operator const WGPUBindGroupLayoutDynamicBindingArray&() const noexcept {
-    return *reinterpret_cast<const WGPUBindGroupLayoutDynamicBindingArray*>(this);
-}
-
-// static_assert(sizeof(BindGroupLayoutDynamicBindingArray) == sizeof(WGPUBindGroupLayoutDynamicBindingArray), "sizeof mismatch for BindGroupLayoutDynamicBindingArray");
-// static_assert(alignof(BindGroupLayoutDynamicBindingArray) == alignof(WGPUBindGroupLayoutDynamicBindingArray), "alignof mismatch for BindGroupLayoutDynamicBindingArray");
-// static_assert(offsetof(BindGroupLayoutDynamicBindingArray, dynamicArray) == offsetof(WGPUBindGroupLayoutDynamicBindingArray, dynamicArray),
-        // "offsetof mismatch for BindGroupLayoutDynamicBindingArray::dynamicArray");
-
 // BindGroupLayoutEntry implementation
 
 BindGroupLayoutEntry::operator const WGPUBindGroupLayoutEntry&() const noexcept {
     return *reinterpret_cast<const WGPUBindGroupLayoutEntry*>(this);
 }
 
-// static_assert(sizeof(BindGroupLayoutEntry) == sizeof(WGPUBindGroupLayoutEntry), "sizeof mismatch for BindGroupLayoutEntry");
+static_assert(sizeof(BindGroupLayoutEntry) == sizeof(WGPUBindGroupLayoutEntry), "sizeof mismatch for BindGroupLayoutEntry");
 static_assert(alignof(BindGroupLayoutEntry) == alignof(WGPUBindGroupLayoutEntry), "alignof mismatch for BindGroupLayoutEntry");
 static_assert(offsetof(BindGroupLayoutEntry, nextInChain) == offsetof(WGPUBindGroupLayoutEntry, nextInChain),
         "offsetof mismatch for BindGroupLayoutEntry::nextInChain");
@@ -7144,16 +7304,16 @@ static_assert(offsetof(BindGroupLayoutEntry, binding) == offsetof(WGPUBindGroupL
         "offsetof mismatch for BindGroupLayoutEntry::binding");
 static_assert(offsetof(BindGroupLayoutEntry, visibility) == offsetof(WGPUBindGroupLayoutEntry, visibility),
         "offsetof mismatch for BindGroupLayoutEntry::visibility");
-// static_assert(offsetof(BindGroupLayoutEntry, bindingArraySize) == offsetof(WGPUBindGroupLayoutEntry, bindingArraySize),
-        // "offsetof mismatch for BindGroupLayoutEntry::bindingArraySize");
-// static_assert(offsetof(BindGroupLayoutEntry, buffer) == offsetof(WGPUBindGroupLayoutEntry, buffer),
-        // "offsetof mismatch for BindGroupLayoutEntry::buffer");
-// static_assert(offsetof(BindGroupLayoutEntry, sampler) == offsetof(WGPUBindGroupLayoutEntry, sampler),
-        // "offsetof mismatch for BindGroupLayoutEntry::sampler");
-// static_assert(offsetof(BindGroupLayoutEntry, texture) == offsetof(WGPUBindGroupLayoutEntry, texture),
-        // "offsetof mismatch for BindGroupLayoutEntry::texture");
-// static_assert(offsetof(BindGroupLayoutEntry, storageTexture) == offsetof(WGPUBindGroupLayoutEntry, storageTexture),
-        // "offsetof mismatch for BindGroupLayoutEntry::storageTexture");
+static_assert(offsetof(BindGroupLayoutEntry, bindingArraySize) == offsetof(WGPUBindGroupLayoutEntry, bindingArraySize),
+        "offsetof mismatch for BindGroupLayoutEntry::bindingArraySize");
+static_assert(offsetof(BindGroupLayoutEntry, buffer) == offsetof(WGPUBindGroupLayoutEntry, buffer),
+        "offsetof mismatch for BindGroupLayoutEntry::buffer");
+static_assert(offsetof(BindGroupLayoutEntry, sampler) == offsetof(WGPUBindGroupLayoutEntry, sampler),
+        "offsetof mismatch for BindGroupLayoutEntry::sampler");
+static_assert(offsetof(BindGroupLayoutEntry, texture) == offsetof(WGPUBindGroupLayoutEntry, texture),
+        "offsetof mismatch for BindGroupLayoutEntry::texture");
+static_assert(offsetof(BindGroupLayoutEntry, storageTexture) == offsetof(WGPUBindGroupLayoutEntry, storageTexture),
+        "offsetof mismatch for BindGroupLayoutEntry::storageTexture");
 
 // BlendState implementation
 
@@ -7266,8 +7426,8 @@ struct DawnDrmFormatCapabilities::Init {
     DawnDrmFormatProperties const * const properties = nullptr;
 };
 DawnDrmFormatCapabilities::DawnDrmFormatCapabilities(DawnDrmFormatCapabilities::Init&& init)
-  : ChainedStructOut { init.nextInChain, SType::DawnDrmFormatCapabilities },
-    propertiesCount(std::move(init.propertiesCount)),
+  : ChainedStructOut { init.nextInChain, SType::DawnDrmFormatCapabilities }, 
+    propertiesCount(std::move(init.propertiesCount)), 
     properties(std::move(init.properties)){}
 DawnDrmFormatCapabilities::~DawnDrmFormatCapabilities() {
     FreeMembers();
@@ -7311,9 +7471,9 @@ DawnDrmFormatCapabilities::operator const WGPUDawnDrmFormatCapabilities&() const
 // static_assert(sizeof(DawnDrmFormatCapabilities) == sizeof(WGPUDawnDrmFormatCapabilities), "sizeof mismatch for DawnDrmFormatCapabilities");
 // static_assert(alignof(DawnDrmFormatCapabilities) == alignof(WGPUDawnDrmFormatCapabilities), "alignof mismatch for DawnDrmFormatCapabilities");
 // static_assert(offsetof(DawnDrmFormatCapabilities, propertiesCount) == offsetof(WGPUDawnDrmFormatCapabilities, propertiesCount),
-        // "offsetof mismatch for DawnDrmFormatCapabilities::propertiesCount");
+//         "offsetof mismatch for DawnDrmFormatCapabilities::propertiesCount");
 // static_assert(offsetof(DawnDrmFormatCapabilities, properties) == offsetof(WGPUDawnDrmFormatCapabilities, properties),
-        // "offsetof mismatch for DawnDrmFormatCapabilities::properties");
+//         "offsetof mismatch for DawnDrmFormatCapabilities::properties");
 
 // DepthStencilState implementation
 
@@ -7321,30 +7481,30 @@ DepthStencilState::operator const WGPUDepthStencilState&() const noexcept {
     return *reinterpret_cast<const WGPUDepthStencilState*>(this);
 }
 
-// static_assert(sizeof(DepthStencilState) == sizeof(WGPUDepthStencilState), "sizeof mismatch for DepthStencilState");
-// static_assert(alignof(DepthStencilState) == alignof(WGPUDepthStencilState), "alignof mismatch for DepthStencilState");
+static_assert(sizeof(DepthStencilState) == sizeof(WGPUDepthStencilState), "sizeof mismatch for DepthStencilState");
+static_assert(alignof(DepthStencilState) == alignof(WGPUDepthStencilState), "alignof mismatch for DepthStencilState");
 static_assert(offsetof(DepthStencilState, nextInChain) == offsetof(WGPUDepthStencilState, nextInChain),
         "offsetof mismatch for DepthStencilState::nextInChain");
 static_assert(offsetof(DepthStencilState, format) == offsetof(WGPUDepthStencilState, format),
         "offsetof mismatch for DepthStencilState::format");
 static_assert(offsetof(DepthStencilState, depthWriteEnabled) == offsetof(WGPUDepthStencilState, depthWriteEnabled),
         "offsetof mismatch for DepthStencilState::depthWriteEnabled");
-// static_assert(offsetof(DepthStencilState, depthCompare) == offsetof(WGPUDepthStencilState, depthCompare),
-        // "offsetof mismatch for DepthStencilState::depthCompare");
-// static_assert(offsetof(DepthStencilState, stencilFront) == offsetof(WGPUDepthStencilState, stencilFront),
-        // "offsetof mismatch for DepthStencilState::stencilFront");
-// static_assert(offsetof(DepthStencilState, stencilBack) == offsetof(WGPUDepthStencilState, stencilBack),
-        // "offsetof mismatch for DepthStencilState::stencilBack");
-// static_assert(offsetof(DepthStencilState, stencilReadMask) == offsetof(WGPUDepthStencilState, stencilReadMask),
-        // "offsetof mismatch for DepthStencilState::stencilReadMask");
-// static_assert(offsetof(DepthStencilState, stencilWriteMask) == offsetof(WGPUDepthStencilState, stencilWriteMask),
-        // "offsetof mismatch for DepthStencilState::stencilWriteMask");
-// static_assert(offsetof(DepthStencilState, depthBias) == offsetof(WGPUDepthStencilState, depthBias),
-        // "offsetof mismatch for DepthStencilState::depthBias");
-// static_assert(offsetof(DepthStencilState, depthBiasSlopeScale) == offsetof(WGPUDepthStencilState, depthBiasSlopeScale),
-        // "offsetof mismatch for DepthStencilState::depthBiasSlopeScale");
-// static_assert(offsetof(DepthStencilState, depthBiasClamp) == offsetof(WGPUDepthStencilState, depthBiasClamp),
-        // "offsetof mismatch for DepthStencilState::depthBiasClamp");
+static_assert(offsetof(DepthStencilState, depthCompare) == offsetof(WGPUDepthStencilState, depthCompare),
+        "offsetof mismatch for DepthStencilState::depthCompare");
+static_assert(offsetof(DepthStencilState, stencilFront) == offsetof(WGPUDepthStencilState, stencilFront),
+        "offsetof mismatch for DepthStencilState::stencilFront");
+static_assert(offsetof(DepthStencilState, stencilBack) == offsetof(WGPUDepthStencilState, stencilBack),
+        "offsetof mismatch for DepthStencilState::stencilBack");
+static_assert(offsetof(DepthStencilState, stencilReadMask) == offsetof(WGPUDepthStencilState, stencilReadMask),
+        "offsetof mismatch for DepthStencilState::stencilReadMask");
+static_assert(offsetof(DepthStencilState, stencilWriteMask) == offsetof(WGPUDepthStencilState, stencilWriteMask),
+        "offsetof mismatch for DepthStencilState::stencilWriteMask");
+static_assert(offsetof(DepthStencilState, depthBias) == offsetof(WGPUDepthStencilState, depthBias),
+        "offsetof mismatch for DepthStencilState::depthBias");
+static_assert(offsetof(DepthStencilState, depthBiasSlopeScale) == offsetof(WGPUDepthStencilState, depthBiasSlopeScale),
+        "offsetof mismatch for DepthStencilState::depthBiasSlopeScale");
+static_assert(offsetof(DepthStencilState, depthBiasClamp) == offsetof(WGPUDepthStencilState, depthBiasClamp),
+        "offsetof mismatch for DepthStencilState::depthBiasClamp");
 
 // ExternalTextureDescriptor implementation
 
@@ -7355,33 +7515,33 @@ ExternalTextureDescriptor::operator const WGPUExternalTextureDescriptor&() const
 // static_assert(sizeof(ExternalTextureDescriptor) == sizeof(WGPUExternalTextureDescriptor), "sizeof mismatch for ExternalTextureDescriptor");
 // static_assert(alignof(ExternalTextureDescriptor) == alignof(WGPUExternalTextureDescriptor), "alignof mismatch for ExternalTextureDescriptor");
 // static_assert(offsetof(ExternalTextureDescriptor, nextInChain) == offsetof(WGPUExternalTextureDescriptor, nextInChain),
-        // "offsetof mismatch for ExternalTextureDescriptor::nextInChain");
+//         "offsetof mismatch for ExternalTextureDescriptor::nextInChain");
 // static_assert(offsetof(ExternalTextureDescriptor, label) == offsetof(WGPUExternalTextureDescriptor, label),
-        // "offsetof mismatch for ExternalTextureDescriptor::label");
+//         "offsetof mismatch for ExternalTextureDescriptor::label");
 // static_assert(offsetof(ExternalTextureDescriptor, plane0) == offsetof(WGPUExternalTextureDescriptor, plane0),
-        // "offsetof mismatch for ExternalTextureDescriptor::plane0");
+//         "offsetof mismatch for ExternalTextureDescriptor::plane0");
 // static_assert(offsetof(ExternalTextureDescriptor, plane1) == offsetof(WGPUExternalTextureDescriptor, plane1),
-        // "offsetof mismatch for ExternalTextureDescriptor::plane1");
+//         "offsetof mismatch for ExternalTextureDescriptor::plane1");
 // static_assert(offsetof(ExternalTextureDescriptor, cropOrigin) == offsetof(WGPUExternalTextureDescriptor, cropOrigin),
-        // "offsetof mismatch for ExternalTextureDescriptor::cropOrigin");
+//         "offsetof mismatch for ExternalTextureDescriptor::cropOrigin");
 // static_assert(offsetof(ExternalTextureDescriptor, cropSize) == offsetof(WGPUExternalTextureDescriptor, cropSize),
-        // "offsetof mismatch for ExternalTextureDescriptor::cropSize");
+//         "offsetof mismatch for ExternalTextureDescriptor::cropSize");
 // static_assert(offsetof(ExternalTextureDescriptor, apparentSize) == offsetof(WGPUExternalTextureDescriptor, apparentSize),
-        // "offsetof mismatch for ExternalTextureDescriptor::apparentSize");
+//         "offsetof mismatch for ExternalTextureDescriptor::apparentSize");
 // static_assert(offsetof(ExternalTextureDescriptor, doYuvToRgbConversionOnly) == offsetof(WGPUExternalTextureDescriptor, doYuvToRgbConversionOnly),
-        // "offsetof mismatch for ExternalTextureDescriptor::doYuvToRgbConversionOnly");
+//         "offsetof mismatch for ExternalTextureDescriptor::doYuvToRgbConversionOnly");
 // static_assert(offsetof(ExternalTextureDescriptor, yuvToRgbConversionMatrix) == offsetof(WGPUExternalTextureDescriptor, yuvToRgbConversionMatrix),
-        // "offsetof mismatch for ExternalTextureDescriptor::yuvToRgbConversionMatrix");
+//         "offsetof mismatch for ExternalTextureDescriptor::yuvToRgbConversionMatrix");
 // static_assert(offsetof(ExternalTextureDescriptor, srcTransferFunctionParameters) == offsetof(WGPUExternalTextureDescriptor, srcTransferFunctionParameters),
-        // "offsetof mismatch for ExternalTextureDescriptor::srcTransferFunctionParameters");
+//         "offsetof mismatch for ExternalTextureDescriptor::srcTransferFunctionParameters");
 // static_assert(offsetof(ExternalTextureDescriptor, dstTransferFunctionParameters) == offsetof(WGPUExternalTextureDescriptor, dstTransferFunctionParameters),
-        // "offsetof mismatch for ExternalTextureDescriptor::dstTransferFunctionParameters");
+//         "offsetof mismatch for ExternalTextureDescriptor::dstTransferFunctionParameters");
 // static_assert(offsetof(ExternalTextureDescriptor, gamutConversionMatrix) == offsetof(WGPUExternalTextureDescriptor, gamutConversionMatrix),
-        // "offsetof mismatch for ExternalTextureDescriptor::gamutConversionMatrix");
+//         "offsetof mismatch for ExternalTextureDescriptor::gamutConversionMatrix");
 // static_assert(offsetof(ExternalTextureDescriptor, mirrored) == offsetof(WGPUExternalTextureDescriptor, mirrored),
-        // "offsetof mismatch for ExternalTextureDescriptor::mirrored");
+//         "offsetof mismatch for ExternalTextureDescriptor::mirrored");
 // static_assert(offsetof(ExternalTextureDescriptor, rotation) == offsetof(WGPUExternalTextureDescriptor, rotation),
-        // "offsetof mismatch for ExternalTextureDescriptor::rotation");
+//         "offsetof mismatch for ExternalTextureDescriptor::rotation");
 
 // FutureWaitInfo implementation
 
@@ -7405,13 +7565,13 @@ ImageCopyExternalTexture::operator const WGPUImageCopyExternalTexture&() const n
 // static_assert(sizeof(ImageCopyExternalTexture) == sizeof(WGPUImageCopyExternalTexture), "sizeof mismatch for ImageCopyExternalTexture");
 // static_assert(alignof(ImageCopyExternalTexture) == alignof(WGPUImageCopyExternalTexture), "alignof mismatch for ImageCopyExternalTexture");
 // static_assert(offsetof(ImageCopyExternalTexture, nextInChain) == offsetof(WGPUImageCopyExternalTexture, nextInChain),
-        // "offsetof mismatch for ImageCopyExternalTexture::nextInChain");
+//         "offsetof mismatch for ImageCopyExternalTexture::nextInChain");
 // static_assert(offsetof(ImageCopyExternalTexture, externalTexture) == offsetof(WGPUImageCopyExternalTexture, externalTexture),
-        // "offsetof mismatch for ImageCopyExternalTexture::externalTexture");
+//         "offsetof mismatch for ImageCopyExternalTexture::externalTexture");
 // static_assert(offsetof(ImageCopyExternalTexture, origin) == offsetof(WGPUImageCopyExternalTexture, origin),
-        // "offsetof mismatch for ImageCopyExternalTexture::origin");
+//         "offsetof mismatch for ImageCopyExternalTexture::origin");
 // static_assert(offsetof(ImageCopyExternalTexture, naturalSize) == offsetof(WGPUImageCopyExternalTexture, naturalSize),
-        // "offsetof mismatch for ImageCopyExternalTexture::naturalSize");
+//         "offsetof mismatch for ImageCopyExternalTexture::naturalSize");
 
 // InstanceDescriptor implementation
 
@@ -7423,12 +7583,12 @@ static_assert(sizeof(InstanceDescriptor) == sizeof(WGPUInstanceDescriptor), "siz
 static_assert(alignof(InstanceDescriptor) == alignof(WGPUInstanceDescriptor), "alignof mismatch for InstanceDescriptor");
 static_assert(offsetof(InstanceDescriptor, nextInChain) == offsetof(WGPUInstanceDescriptor, nextInChain),
         "offsetof mismatch for InstanceDescriptor::nextInChain");
-// static_assert(offsetof(InstanceDescriptor, requiredFeatureCount) == offsetof(WGPUInstanceDescriptor, requiredFeatureCount),
-        // "offsetof mismatch for InstanceDescriptor::requiredFeatureCount");
-// static_assert(offsetof(InstanceDescriptor, requiredFeatures) == offsetof(WGPUInstanceDescriptor, requiredFeatures),
-        // "offsetof mismatch for InstanceDescriptor::requiredFeatures");
-// static_assert(offsetof(InstanceDescriptor, requiredLimits) == offsetof(WGPUInstanceDescriptor, requiredLimits),
-        // "offsetof mismatch for InstanceDescriptor::requiredLimits");
+static_assert(offsetof(InstanceDescriptor, requiredFeatureCount) == offsetof(WGPUInstanceDescriptor, requiredFeatureCount),
+        "offsetof mismatch for InstanceDescriptor::requiredFeatureCount");
+static_assert(offsetof(InstanceDescriptor, requiredFeatures) == offsetof(WGPUInstanceDescriptor, requiredFeatures),
+        "offsetof mismatch for InstanceDescriptor::requiredFeatures");
+static_assert(offsetof(InstanceDescriptor, requiredLimits) == offsetof(WGPUInstanceDescriptor, requiredLimits),
+        "offsetof mismatch for InstanceDescriptor::requiredLimits");
 
 // Limits implementation
 
@@ -7502,8 +7662,8 @@ static_assert(offsetof(Limits, maxComputeWorkgroupSizeZ) == offsetof(WGPULimits,
         "offsetof mismatch for Limits::maxComputeWorkgroupSizeZ");
 static_assert(offsetof(Limits, maxComputeWorkgroupsPerDimension) == offsetof(WGPULimits, maxComputeWorkgroupsPerDimension),
         "offsetof mismatch for Limits::maxComputeWorkgroupsPerDimension");
-// static_assert(offsetof(Limits, maxImmediateSize) == offsetof(WGPULimits, maxImmediateSize),
-        // "offsetof mismatch for Limits::maxImmediateSize");
+static_assert(offsetof(Limits, maxImmediateSize) == offsetof(WGPULimits, maxImmediateSize),
+        "offsetof mismatch for Limits::maxImmediateSize");
 
 // PipelineLayoutPixelLocalStorage implementation
 PipelineLayoutPixelLocalStorage::PipelineLayoutPixelLocalStorage()
@@ -7515,9 +7675,9 @@ struct PipelineLayoutPixelLocalStorage::Init {
     PipelineLayoutStorageAttachment const * storageAttachments = nullptr;
 };
 PipelineLayoutPixelLocalStorage::PipelineLayoutPixelLocalStorage(PipelineLayoutPixelLocalStorage::Init&& init)
-  : ChainedStruct { init.nextInChain, SType::PipelineLayoutPixelLocalStorage },
-    totalPixelLocalStorageSize(std::move(init.totalPixelLocalStorageSize)),
-    storageAttachmentCount(std::move(init.storageAttachmentCount)),
+  : ChainedStruct { init.nextInChain, SType::PipelineLayoutPixelLocalStorage }, 
+    totalPixelLocalStorageSize(std::move(init.totalPixelLocalStorageSize)), 
+    storageAttachmentCount(std::move(init.storageAttachmentCount)), 
     storageAttachments(std::move(init.storageAttachments)){}
 
 PipelineLayoutPixelLocalStorage::operator const WGPUPipelineLayoutPixelLocalStorage&() const noexcept {
@@ -7527,11 +7687,11 @@ PipelineLayoutPixelLocalStorage::operator const WGPUPipelineLayoutPixelLocalStor
 // static_assert(sizeof(PipelineLayoutPixelLocalStorage) == sizeof(WGPUPipelineLayoutPixelLocalStorage), "sizeof mismatch for PipelineLayoutPixelLocalStorage");
 // static_assert(alignof(PipelineLayoutPixelLocalStorage) == alignof(WGPUPipelineLayoutPixelLocalStorage), "alignof mismatch for PipelineLayoutPixelLocalStorage");
 // static_assert(offsetof(PipelineLayoutPixelLocalStorage, totalPixelLocalStorageSize) == offsetof(WGPUPipelineLayoutPixelLocalStorage, totalPixelLocalStorageSize),
-        // "offsetof mismatch for PipelineLayoutPixelLocalStorage::totalPixelLocalStorageSize");
+//         "offsetof mismatch for PipelineLayoutPixelLocalStorage::totalPixelLocalStorageSize");
 // static_assert(offsetof(PipelineLayoutPixelLocalStorage, storageAttachmentCount) == offsetof(WGPUPipelineLayoutPixelLocalStorage, storageAttachmentCount),
-        // "offsetof mismatch for PipelineLayoutPixelLocalStorage::storageAttachmentCount");
+//         "offsetof mismatch for PipelineLayoutPixelLocalStorage::storageAttachmentCount");
 // static_assert(offsetof(PipelineLayoutPixelLocalStorage, storageAttachments) == offsetof(WGPUPipelineLayoutPixelLocalStorage, storageAttachments),
-        // "offsetof mismatch for PipelineLayoutPixelLocalStorage::storageAttachments");
+//         "offsetof mismatch for PipelineLayoutPixelLocalStorage::storageAttachments");
 
 // RenderPassColorAttachment implementation
 
@@ -7556,6 +7716,30 @@ static_assert(offsetof(RenderPassColorAttachment, storeOp) == offsetof(WGPURende
 static_assert(offsetof(RenderPassColorAttachment, clearValue) == offsetof(WGPURenderPassColorAttachment, clearValue),
         "offsetof mismatch for RenderPassColorAttachment::clearValue");
 
+// RenderPassRenderAreaRect implementation
+RenderPassRenderAreaRect::RenderPassRenderAreaRect()
+  : ChainedStruct { nullptr, SType::RenderPassRenderAreaRect } {}
+struct RenderPassRenderAreaRect::Init {
+    ChainedStruct * const nextInChain;
+    Origin2D origin = {};
+    Extent2D size = {};
+};
+RenderPassRenderAreaRect::RenderPassRenderAreaRect(RenderPassRenderAreaRect::Init&& init)
+  : ChainedStruct { init.nextInChain, SType::RenderPassRenderAreaRect }, 
+    origin(std::move(init.origin)), 
+    size(std::move(init.size)){}
+
+RenderPassRenderAreaRect::operator const WGPURenderPassRenderAreaRect&() const noexcept {
+    return *reinterpret_cast<const WGPURenderPassRenderAreaRect*>(this);
+}
+
+// static_assert(sizeof(RenderPassRenderAreaRect) == sizeof(WGPURenderPassRenderAreaRect), "sizeof mismatch for RenderPassRenderAreaRect");
+// static_assert(alignof(RenderPassRenderAreaRect) == alignof(WGPURenderPassRenderAreaRect), "alignof mismatch for RenderPassRenderAreaRect");
+// static_assert(offsetof(RenderPassRenderAreaRect, origin) == offsetof(WGPURenderPassRenderAreaRect, origin),
+//         "offsetof mismatch for RenderPassRenderAreaRect::origin");
+// static_assert(offsetof(RenderPassRenderAreaRect, size) == offsetof(WGPURenderPassRenderAreaRect, size),
+//         "offsetof mismatch for RenderPassRenderAreaRect::size");
+
 // RenderPassStorageAttachment implementation
 
 RenderPassStorageAttachment::operator const WGPURenderPassStorageAttachment&() const noexcept {
@@ -7565,17 +7749,17 @@ RenderPassStorageAttachment::operator const WGPURenderPassStorageAttachment&() c
 // static_assert(sizeof(RenderPassStorageAttachment) == sizeof(WGPURenderPassStorageAttachment), "sizeof mismatch for RenderPassStorageAttachment");
 // static_assert(alignof(RenderPassStorageAttachment) == alignof(WGPURenderPassStorageAttachment), "alignof mismatch for RenderPassStorageAttachment");
 // static_assert(offsetof(RenderPassStorageAttachment, nextInChain) == offsetof(WGPURenderPassStorageAttachment, nextInChain),
-        // "offsetof mismatch for RenderPassStorageAttachment::nextInChain");
+//         "offsetof mismatch for RenderPassStorageAttachment::nextInChain");
 // static_assert(offsetof(RenderPassStorageAttachment, offset) == offsetof(WGPURenderPassStorageAttachment, offset),
-        // "offsetof mismatch for RenderPassStorageAttachment::offset");
+//         "offsetof mismatch for RenderPassStorageAttachment::offset");
 // static_assert(offsetof(RenderPassStorageAttachment, storage) == offsetof(WGPURenderPassStorageAttachment, storage),
-        // "offsetof mismatch for RenderPassStorageAttachment::storage");
+//         "offsetof mismatch for RenderPassStorageAttachment::storage");
 // static_assert(offsetof(RenderPassStorageAttachment, loadOp) == offsetof(WGPURenderPassStorageAttachment, loadOp),
-        // "offsetof mismatch for RenderPassStorageAttachment::loadOp");
+//         "offsetof mismatch for RenderPassStorageAttachment::loadOp");
 // static_assert(offsetof(RenderPassStorageAttachment, storeOp) == offsetof(WGPURenderPassStorageAttachment, storeOp),
-        // "offsetof mismatch for RenderPassStorageAttachment::storeOp");
+//         "offsetof mismatch for RenderPassStorageAttachment::storeOp");
 // static_assert(offsetof(RenderPassStorageAttachment, clearValue) == offsetof(WGPURenderPassStorageAttachment, clearValue),
-        // "offsetof mismatch for RenderPassStorageAttachment::clearValue");
+//         "offsetof mismatch for RenderPassStorageAttachment::clearValue");
 
 // RequestAdapterOptions implementation
 
@@ -7644,6 +7828,19 @@ static_assert(offsetof(ShaderModuleDescriptor, nextInChain) == offsetof(WGPUShad
 static_assert(offsetof(ShaderModuleDescriptor, label) == offsetof(WGPUShaderModuleDescriptor, label),
         "offsetof mismatch for ShaderModuleDescriptor::label");
 
+// SharedBufferMemoryDescriptor implementation
+
+SharedBufferMemoryDescriptor::operator const WGPUSharedBufferMemoryDescriptor&() const noexcept {
+    return *reinterpret_cast<const WGPUSharedBufferMemoryDescriptor*>(this);
+}
+
+// static_assert(sizeof(SharedBufferMemoryDescriptor) == sizeof(WGPUSharedBufferMemoryDescriptor), "sizeof mismatch for SharedBufferMemoryDescriptor");
+// static_assert(alignof(SharedBufferMemoryDescriptor) == alignof(WGPUSharedBufferMemoryDescriptor), "alignof mismatch for SharedBufferMemoryDescriptor");
+// static_assert(offsetof(SharedBufferMemoryDescriptor, nextInChain) == offsetof(WGPUSharedBufferMemoryDescriptor, nextInChain),
+//         "offsetof mismatch for SharedBufferMemoryDescriptor::nextInChain");
+// static_assert(offsetof(SharedBufferMemoryDescriptor, label) == offsetof(WGPUSharedBufferMemoryDescriptor, label),
+//         "offsetof mismatch for SharedBufferMemoryDescriptor::label");
+
 // SharedFenceDescriptor implementation
 
 SharedFenceDescriptor::operator const WGPUSharedFenceDescriptor&() const noexcept {
@@ -7653,9 +7850,9 @@ SharedFenceDescriptor::operator const WGPUSharedFenceDescriptor&() const noexcep
 // static_assert(sizeof(SharedFenceDescriptor) == sizeof(WGPUSharedFenceDescriptor), "sizeof mismatch for SharedFenceDescriptor");
 // static_assert(alignof(SharedFenceDescriptor) == alignof(WGPUSharedFenceDescriptor), "alignof mismatch for SharedFenceDescriptor");
 // static_assert(offsetof(SharedFenceDescriptor, nextInChain) == offsetof(WGPUSharedFenceDescriptor, nextInChain),
-        // "offsetof mismatch for SharedFenceDescriptor::nextInChain");
+//         "offsetof mismatch for SharedFenceDescriptor::nextInChain");
 // static_assert(offsetof(SharedFenceDescriptor, label) == offsetof(WGPUSharedFenceDescriptor, label),
-        // "offsetof mismatch for SharedFenceDescriptor::label");
+//         "offsetof mismatch for SharedFenceDescriptor::label");
 
 // SharedFenceExportInfo implementation
 
@@ -7666,9 +7863,9 @@ SharedFenceExportInfo::operator const WGPUSharedFenceExportInfo&() const noexcep
 // static_assert(sizeof(SharedFenceExportInfo) == sizeof(WGPUSharedFenceExportInfo), "sizeof mismatch for SharedFenceExportInfo");
 // static_assert(alignof(SharedFenceExportInfo) == alignof(WGPUSharedFenceExportInfo), "alignof mismatch for SharedFenceExportInfo");
 // static_assert(offsetof(SharedFenceExportInfo, nextInChain) == offsetof(WGPUSharedFenceExportInfo, nextInChain),
-        // "offsetof mismatch for SharedFenceExportInfo::nextInChain");
+//         "offsetof mismatch for SharedFenceExportInfo::nextInChain");
 // static_assert(offsetof(SharedFenceExportInfo, type) == offsetof(WGPUSharedFenceExportInfo, type),
-        // "offsetof mismatch for SharedFenceExportInfo::type");
+//         "offsetof mismatch for SharedFenceExportInfo::type");
 
 // SharedTextureMemoryAHardwareBufferProperties implementation
 SharedTextureMemoryAHardwareBufferProperties::SharedTextureMemoryAHardwareBufferProperties()
@@ -7678,7 +7875,7 @@ struct SharedTextureMemoryAHardwareBufferProperties::Init {
     YCbCrVkDescriptor yCbCrInfo = {};
 };
 SharedTextureMemoryAHardwareBufferProperties::SharedTextureMemoryAHardwareBufferProperties(SharedTextureMemoryAHardwareBufferProperties::Init&& init)
-  : ChainedStructOut { init.nextInChain, SType::SharedTextureMemoryAHardwareBufferProperties },
+  : ChainedStructOut { init.nextInChain, SType::SharedTextureMemoryAHardwareBufferProperties }, 
     yCbCrInfo(std::move(init.yCbCrInfo)){}
 
 SharedTextureMemoryAHardwareBufferProperties::operator const WGPUSharedTextureMemoryAHardwareBufferProperties&() const noexcept {
@@ -7688,7 +7885,7 @@ SharedTextureMemoryAHardwareBufferProperties::operator const WGPUSharedTextureMe
 // static_assert(sizeof(SharedTextureMemoryAHardwareBufferProperties) == sizeof(WGPUSharedTextureMemoryAHardwareBufferProperties), "sizeof mismatch for SharedTextureMemoryAHardwareBufferProperties");
 // static_assert(alignof(SharedTextureMemoryAHardwareBufferProperties) == alignof(WGPUSharedTextureMemoryAHardwareBufferProperties), "alignof mismatch for SharedTextureMemoryAHardwareBufferProperties");
 // static_assert(offsetof(SharedTextureMemoryAHardwareBufferProperties, yCbCrInfo) == offsetof(WGPUSharedTextureMemoryAHardwareBufferProperties, yCbCrInfo),
-        // "offsetof mismatch for SharedTextureMemoryAHardwareBufferProperties::yCbCrInfo");
+//         "offsetof mismatch for SharedTextureMemoryAHardwareBufferProperties::yCbCrInfo");
 
 // SharedTextureMemoryBeginAccessDescriptor implementation
 
@@ -7699,17 +7896,17 @@ SharedTextureMemoryBeginAccessDescriptor::operator const WGPUSharedTextureMemory
 // static_assert(sizeof(SharedTextureMemoryBeginAccessDescriptor) == sizeof(WGPUSharedTextureMemoryBeginAccessDescriptor), "sizeof mismatch for SharedTextureMemoryBeginAccessDescriptor");
 // static_assert(alignof(SharedTextureMemoryBeginAccessDescriptor) == alignof(WGPUSharedTextureMemoryBeginAccessDescriptor), "alignof mismatch for SharedTextureMemoryBeginAccessDescriptor");
 // static_assert(offsetof(SharedTextureMemoryBeginAccessDescriptor, nextInChain) == offsetof(WGPUSharedTextureMemoryBeginAccessDescriptor, nextInChain),
-        // "offsetof mismatch for SharedTextureMemoryBeginAccessDescriptor::nextInChain");
+//         "offsetof mismatch for SharedTextureMemoryBeginAccessDescriptor::nextInChain");
 // static_assert(offsetof(SharedTextureMemoryBeginAccessDescriptor, concurrentRead) == offsetof(WGPUSharedTextureMemoryBeginAccessDescriptor, concurrentRead),
-        // "offsetof mismatch for SharedTextureMemoryBeginAccessDescriptor::concurrentRead");
+//         "offsetof mismatch for SharedTextureMemoryBeginAccessDescriptor::concurrentRead");
 // static_assert(offsetof(SharedTextureMemoryBeginAccessDescriptor, initialized) == offsetof(WGPUSharedTextureMemoryBeginAccessDescriptor, initialized),
-        // "offsetof mismatch for SharedTextureMemoryBeginAccessDescriptor::initialized");
+//         "offsetof mismatch for SharedTextureMemoryBeginAccessDescriptor::initialized");
 // static_assert(offsetof(SharedTextureMemoryBeginAccessDescriptor, fenceCount) == offsetof(WGPUSharedTextureMemoryBeginAccessDescriptor, fenceCount),
-        // "offsetof mismatch for SharedTextureMemoryBeginAccessDescriptor::fenceCount");
+//         "offsetof mismatch for SharedTextureMemoryBeginAccessDescriptor::fenceCount");
 // static_assert(offsetof(SharedTextureMemoryBeginAccessDescriptor, fences) == offsetof(WGPUSharedTextureMemoryBeginAccessDescriptor, fences),
-        // "offsetof mismatch for SharedTextureMemoryBeginAccessDescriptor::fences");
+//         "offsetof mismatch for SharedTextureMemoryBeginAccessDescriptor::fences");
 // static_assert(offsetof(SharedTextureMemoryBeginAccessDescriptor, signaledValues) == offsetof(WGPUSharedTextureMemoryBeginAccessDescriptor, signaledValues),
-        // "offsetof mismatch for SharedTextureMemoryBeginAccessDescriptor::signaledValues");
+//         "offsetof mismatch for SharedTextureMemoryBeginAccessDescriptor::signaledValues");
 
 // SharedTextureMemoryDmaBufDescriptor implementation
 SharedTextureMemoryDmaBufDescriptor::SharedTextureMemoryDmaBufDescriptor()
@@ -7723,11 +7920,11 @@ struct SharedTextureMemoryDmaBufDescriptor::Init {
     SharedTextureMemoryDmaBufPlane const * planes = nullptr;
 };
 SharedTextureMemoryDmaBufDescriptor::SharedTextureMemoryDmaBufDescriptor(SharedTextureMemoryDmaBufDescriptor::Init&& init)
-  : ChainedStruct { init.nextInChain, SType::SharedTextureMemoryDmaBufDescriptor },
-    size(std::move(init.size)),
-    drmFormat(std::move(init.drmFormat)),
-    drmModifier(std::move(init.drmModifier)),
-    planeCount(std::move(init.planeCount)),
+  : ChainedStruct { init.nextInChain, SType::SharedTextureMemoryDmaBufDescriptor }, 
+    size(std::move(init.size)), 
+    drmFormat(std::move(init.drmFormat)), 
+    drmModifier(std::move(init.drmModifier)), 
+    planeCount(std::move(init.planeCount)), 
     planes(std::move(init.planes)){}
 
 SharedTextureMemoryDmaBufDescriptor::operator const WGPUSharedTextureMemoryDmaBufDescriptor&() const noexcept {
@@ -7737,75 +7934,35 @@ SharedTextureMemoryDmaBufDescriptor::operator const WGPUSharedTextureMemoryDmaBu
 // static_assert(sizeof(SharedTextureMemoryDmaBufDescriptor) == sizeof(WGPUSharedTextureMemoryDmaBufDescriptor), "sizeof mismatch for SharedTextureMemoryDmaBufDescriptor");
 // static_assert(alignof(SharedTextureMemoryDmaBufDescriptor) == alignof(WGPUSharedTextureMemoryDmaBufDescriptor), "alignof mismatch for SharedTextureMemoryDmaBufDescriptor");
 // static_assert(offsetof(SharedTextureMemoryDmaBufDescriptor, size) == offsetof(WGPUSharedTextureMemoryDmaBufDescriptor, size),
-        // "offsetof mismatch for SharedTextureMemoryDmaBufDescriptor::size");
+//         "offsetof mismatch for SharedTextureMemoryDmaBufDescriptor::size");
 // static_assert(offsetof(SharedTextureMemoryDmaBufDescriptor, drmFormat) == offsetof(WGPUSharedTextureMemoryDmaBufDescriptor, drmFormat),
-        // "offsetof mismatch for SharedTextureMemoryDmaBufDescriptor::drmFormat");
+//         "offsetof mismatch for SharedTextureMemoryDmaBufDescriptor::drmFormat");
 // static_assert(offsetof(SharedTextureMemoryDmaBufDescriptor, drmModifier) == offsetof(WGPUSharedTextureMemoryDmaBufDescriptor, drmModifier),
-        // "offsetof mismatch for SharedTextureMemoryDmaBufDescriptor::drmModifier");
+//         "offsetof mismatch for SharedTextureMemoryDmaBufDescriptor::drmModifier");
 // static_assert(offsetof(SharedTextureMemoryDmaBufDescriptor, planeCount) == offsetof(WGPUSharedTextureMemoryDmaBufDescriptor, planeCount),
-        // "offsetof mismatch for SharedTextureMemoryDmaBufDescriptor::planeCount");
+//         "offsetof mismatch for SharedTextureMemoryDmaBufDescriptor::planeCount");
 // static_assert(offsetof(SharedTextureMemoryDmaBufDescriptor, planes) == offsetof(WGPUSharedTextureMemoryDmaBufDescriptor, planes),
-        // "offsetof mismatch for SharedTextureMemoryDmaBufDescriptor::planes");
+//         "offsetof mismatch for SharedTextureMemoryDmaBufDescriptor::planes");
 
-// SharedTextureMemoryEndAccessState implementation
-SharedTextureMemoryEndAccessState::SharedTextureMemoryEndAccessState() = default;
-SharedTextureMemoryEndAccessState::~SharedTextureMemoryEndAccessState() {
-    FreeMembers();
+// SharedTextureMemoryMetalEndAccessState implementation
+SharedTextureMemoryMetalEndAccessState::SharedTextureMemoryMetalEndAccessState()
+  : ChainedStructOut { nullptr, SType::SharedTextureMemoryMetalEndAccessState } {}
+struct SharedTextureMemoryMetalEndAccessState::Init {
+    ChainedStructOut *  nextInChain;
+    Future commandsScheduledFuture = {};
+};
+SharedTextureMemoryMetalEndAccessState::SharedTextureMemoryMetalEndAccessState(SharedTextureMemoryMetalEndAccessState::Init&& init)
+  : ChainedStructOut { init.nextInChain, SType::SharedTextureMemoryMetalEndAccessState }, 
+    commandsScheduledFuture(std::move(init.commandsScheduledFuture)){}
+
+SharedTextureMemoryMetalEndAccessState::operator const WGPUSharedTextureMemoryMetalEndAccessState&() const noexcept {
+    return *reinterpret_cast<const WGPUSharedTextureMemoryMetalEndAccessState*>(this);
 }
 
-SharedTextureMemoryEndAccessState::SharedTextureMemoryEndAccessState(SharedTextureMemoryEndAccessState&& rhs)
-    : initialized(rhs.initialized),
-            fenceCount(rhs.fenceCount),
-            fences(rhs.fences),
-            signaledValues(rhs.signaledValues){
-    Reset(rhs);
-}
-
-SharedTextureMemoryEndAccessState& SharedTextureMemoryEndAccessState::operator=(SharedTextureMemoryEndAccessState&& rhs) {
-    if (&rhs == this) {
-        return *this;
-    }
-    FreeMembers();
-    detail::AsNonConstReference(this->initialized) = std::move(rhs.initialized);
-    detail::AsNonConstReference(this->fenceCount) = std::move(rhs.fenceCount);
-    detail::AsNonConstReference(this->fences) = std::move(rhs.fences);
-    detail::AsNonConstReference(this->signaledValues) = std::move(rhs.signaledValues);
-    Reset(rhs);
-    return *this;
-}
-
-void SharedTextureMemoryEndAccessState::FreeMembers() {
-    // bool needsFreeing = false;    if (this->fences != nullptr) { needsFreeing = true; }    if (this->signaledValues != nullptr) { needsFreeing = true; }if (needsFreeing) {
-    //     wgpuSharedTextureMemoryEndAccessStateFreeMembers(
-    //         *reinterpret_cast<WGPUSharedTextureMemoryEndAccessState*>(this));
-    // }
-}
-
-// static
-void SharedTextureMemoryEndAccessState::Reset(SharedTextureMemoryEndAccessState& value) {
-    SharedTextureMemoryEndAccessState defaultValue{};
-    detail::AsNonConstReference(value.initialized) = defaultValue.initialized;
-    detail::AsNonConstReference(value.fenceCount) = defaultValue.fenceCount;
-    detail::AsNonConstReference(value.fences) = defaultValue.fences;
-    detail::AsNonConstReference(value.signaledValues) = defaultValue.signaledValues;
-}
-
-SharedTextureMemoryEndAccessState::operator const WGPUSharedTextureMemoryEndAccessState&() const noexcept {
-    return *reinterpret_cast<const WGPUSharedTextureMemoryEndAccessState*>(this);
-}
-
-// static_assert(sizeof(SharedTextureMemoryEndAccessState) == sizeof(WGPUSharedTextureMemoryEndAccessState), "sizeof mismatch for SharedTextureMemoryEndAccessState");
-// static_assert(alignof(SharedTextureMemoryEndAccessState) == alignof(WGPUSharedTextureMemoryEndAccessState), "alignof mismatch for SharedTextureMemoryEndAccessState");
-// static_assert(offsetof(SharedTextureMemoryEndAccessState, nextInChain) == offsetof(WGPUSharedTextureMemoryEndAccessState, nextInChain),
-        // "offsetof mismatch for SharedTextureMemoryEndAccessState::nextInChain");
-// static_assert(offsetof(SharedTextureMemoryEndAccessState, initialized) == offsetof(WGPUSharedTextureMemoryEndAccessState, initialized),
-        // "offsetof mismatch for SharedTextureMemoryEndAccessState::initialized");
-// static_assert(offsetof(SharedTextureMemoryEndAccessState, fenceCount) == offsetof(WGPUSharedTextureMemoryEndAccessState, fenceCount),
-        // "offsetof mismatch for SharedTextureMemoryEndAccessState::fenceCount");
-// static_assert(offsetof(SharedTextureMemoryEndAccessState, fences) == offsetof(WGPUSharedTextureMemoryEndAccessState, fences),
-        // "offsetof mismatch for SharedTextureMemoryEndAccessState::fences");
-// static_assert(offsetof(SharedTextureMemoryEndAccessState, signaledValues) == offsetof(WGPUSharedTextureMemoryEndAccessState, signaledValues),
-        // "offsetof mismatch for SharedTextureMemoryEndAccessState::signaledValues");
+// static_assert(sizeof(SharedTextureMemoryMetalEndAccessState) == sizeof(WGPUSharedTextureMemoryMetalEndAccessState), "sizeof mismatch for SharedTextureMemoryMetalEndAccessState");
+// static_assert(alignof(SharedTextureMemoryMetalEndAccessState) == alignof(WGPUSharedTextureMemoryMetalEndAccessState), "alignof mismatch for SharedTextureMemoryMetalEndAccessState");
+// static_assert(offsetof(SharedTextureMemoryMetalEndAccessState, commandsScheduledFuture) == offsetof(WGPUSharedTextureMemoryMetalEndAccessState, commandsScheduledFuture),
+//         "offsetof mismatch for SharedTextureMemoryMetalEndAccessState::commandsScheduledFuture");
 
 // SurfaceDescriptor implementation
 
@@ -7858,17 +8015,17 @@ struct TextureComponentSwizzleDescriptor::Init {
     TextureComponentSwizzle swizzle = {};
 };
 TextureComponentSwizzleDescriptor::TextureComponentSwizzleDescriptor(TextureComponentSwizzleDescriptor::Init&& init)
-  : ChainedStruct { init.nextInChain, SType::TextureComponentSwizzleDescriptor },
+  : ChainedStruct { init.nextInChain, SType::TextureComponentSwizzleDescriptor }, 
     swizzle(std::move(init.swizzle)){}
 
 TextureComponentSwizzleDescriptor::operator const WGPUTextureComponentSwizzleDescriptor&() const noexcept {
     return *reinterpret_cast<const WGPUTextureComponentSwizzleDescriptor*>(this);
 }
 
-// static_assert(sizeof(TextureComponentSwizzleDescriptor) == sizeof(WGPUTextureComponentSwizzleDescriptor), "sizeof mismatch for TextureComponentSwizzleDescriptor");
-// static_assert(alignof(TextureComponentSwizzleDescriptor) == alignof(WGPUTextureComponentSwizzleDescriptor), "alignof mismatch for TextureComponentSwizzleDescriptor");
-// static_assert(offsetof(TextureComponentSwizzleDescriptor, swizzle) == offsetof(WGPUTextureComponentSwizzleDescriptor, swizzle),
-        // "offsetof mismatch for TextureComponentSwizzleDescriptor::swizzle");
+static_assert(sizeof(TextureComponentSwizzleDescriptor) == sizeof(WGPUTextureComponentSwizzleDescriptor), "sizeof mismatch for TextureComponentSwizzleDescriptor");
+static_assert(alignof(TextureComponentSwizzleDescriptor) == alignof(WGPUTextureComponentSwizzleDescriptor), "alignof mismatch for TextureComponentSwizzleDescriptor");
+static_assert(offsetof(TextureComponentSwizzleDescriptor, swizzle) == offsetof(WGPUTextureComponentSwizzleDescriptor, swizzle),
+        "offsetof mismatch for TextureComponentSwizzleDescriptor::swizzle");
 
 // TextureDescriptor implementation
 
@@ -8102,7 +8259,7 @@ DawnFormatCapabilities::operator const WGPUDawnFormatCapabilities&() const noexc
 // static_assert(sizeof(DawnFormatCapabilities) == sizeof(WGPUDawnFormatCapabilities), "sizeof mismatch for DawnFormatCapabilities");
 // static_assert(alignof(DawnFormatCapabilities) == alignof(WGPUDawnFormatCapabilities), "alignof mismatch for DawnFormatCapabilities");
 // static_assert(offsetof(DawnFormatCapabilities, nextInChain) == offsetof(WGPUDawnFormatCapabilities, nextInChain),
-        // "offsetof mismatch for DawnFormatCapabilities::nextInChain");
+//         "offsetof mismatch for DawnFormatCapabilities::nextInChain");
 
 // PipelineLayoutDescriptor implementation
 
@@ -8110,7 +8267,7 @@ PipelineLayoutDescriptor::operator const WGPUPipelineLayoutDescriptor&() const n
     return *reinterpret_cast<const WGPUPipelineLayoutDescriptor*>(this);
 }
 
-// static_assert(sizeof(PipelineLayoutDescriptor) == sizeof(WGPUPipelineLayoutDescriptor), "sizeof mismatch for PipelineLayoutDescriptor");
+static_assert(sizeof(PipelineLayoutDescriptor) == sizeof(WGPUPipelineLayoutDescriptor), "sizeof mismatch for PipelineLayoutDescriptor");
 static_assert(alignof(PipelineLayoutDescriptor) == alignof(WGPUPipelineLayoutDescriptor), "alignof mismatch for PipelineLayoutDescriptor");
 static_assert(offsetof(PipelineLayoutDescriptor, nextInChain) == offsetof(WGPUPipelineLayoutDescriptor, nextInChain),
         "offsetof mismatch for PipelineLayoutDescriptor::nextInChain");
@@ -8120,8 +8277,8 @@ static_assert(offsetof(PipelineLayoutDescriptor, bindGroupLayoutCount) == offset
         "offsetof mismatch for PipelineLayoutDescriptor::bindGroupLayoutCount");
 static_assert(offsetof(PipelineLayoutDescriptor, bindGroupLayouts) == offsetof(WGPUPipelineLayoutDescriptor, bindGroupLayouts),
         "offsetof mismatch for PipelineLayoutDescriptor::bindGroupLayouts");
-// static_assert(offsetof(PipelineLayoutDescriptor, immediateSize) == offsetof(WGPUPipelineLayoutDescriptor, immediateSize),
-        // "offsetof mismatch for PipelineLayoutDescriptor::immediateSize");
+static_assert(offsetof(PipelineLayoutDescriptor, immediateSize) == offsetof(WGPUPipelineLayoutDescriptor, immediateSize),
+        "offsetof mismatch for PipelineLayoutDescriptor::immediateSize");
 
 // RenderPassPixelLocalStorage implementation
 RenderPassPixelLocalStorage::RenderPassPixelLocalStorage()
@@ -8133,9 +8290,9 @@ struct RenderPassPixelLocalStorage::Init {
     RenderPassStorageAttachment const * storageAttachments = nullptr;
 };
 RenderPassPixelLocalStorage::RenderPassPixelLocalStorage(RenderPassPixelLocalStorage::Init&& init)
-  : ChainedStruct { init.nextInChain, SType::RenderPassPixelLocalStorage },
-    totalPixelLocalStorageSize(std::move(init.totalPixelLocalStorageSize)),
-    storageAttachmentCount(std::move(init.storageAttachmentCount)),
+  : ChainedStruct { init.nextInChain, SType::RenderPassPixelLocalStorage }, 
+    totalPixelLocalStorageSize(std::move(init.totalPixelLocalStorageSize)), 
+    storageAttachmentCount(std::move(init.storageAttachmentCount)), 
     storageAttachments(std::move(init.storageAttachments)){}
 
 RenderPassPixelLocalStorage::operator const WGPURenderPassPixelLocalStorage&() const noexcept {
@@ -8145,11 +8302,11 @@ RenderPassPixelLocalStorage::operator const WGPURenderPassPixelLocalStorage&() c
 // static_assert(sizeof(RenderPassPixelLocalStorage) == sizeof(WGPURenderPassPixelLocalStorage), "sizeof mismatch for RenderPassPixelLocalStorage");
 // static_assert(alignof(RenderPassPixelLocalStorage) == alignof(WGPURenderPassPixelLocalStorage), "alignof mismatch for RenderPassPixelLocalStorage");
 // static_assert(offsetof(RenderPassPixelLocalStorage, totalPixelLocalStorageSize) == offsetof(WGPURenderPassPixelLocalStorage, totalPixelLocalStorageSize),
-        // "offsetof mismatch for RenderPassPixelLocalStorage::totalPixelLocalStorageSize");
+//         "offsetof mismatch for RenderPassPixelLocalStorage::totalPixelLocalStorageSize");
 // static_assert(offsetof(RenderPassPixelLocalStorage, storageAttachmentCount) == offsetof(WGPURenderPassPixelLocalStorage, storageAttachmentCount),
-        // "offsetof mismatch for RenderPassPixelLocalStorage::storageAttachmentCount");
+//         "offsetof mismatch for RenderPassPixelLocalStorage::storageAttachmentCount");
 // static_assert(offsetof(RenderPassPixelLocalStorage, storageAttachments) == offsetof(WGPURenderPassPixelLocalStorage, storageAttachments),
-        // "offsetof mismatch for RenderPassPixelLocalStorage::storageAttachments");
+//         "offsetof mismatch for RenderPassPixelLocalStorage::storageAttachments");
 
 // SharedTextureMemoryDescriptor implementation
 
@@ -8160,9 +8317,69 @@ SharedTextureMemoryDescriptor::operator const WGPUSharedTextureMemoryDescriptor&
 // static_assert(sizeof(SharedTextureMemoryDescriptor) == sizeof(WGPUSharedTextureMemoryDescriptor), "sizeof mismatch for SharedTextureMemoryDescriptor");
 // static_assert(alignof(SharedTextureMemoryDescriptor) == alignof(WGPUSharedTextureMemoryDescriptor), "alignof mismatch for SharedTextureMemoryDescriptor");
 // static_assert(offsetof(SharedTextureMemoryDescriptor, nextInChain) == offsetof(WGPUSharedTextureMemoryDescriptor, nextInChain),
-        // "offsetof mismatch for SharedTextureMemoryDescriptor::nextInChain");
+//         "offsetof mismatch for SharedTextureMemoryDescriptor::nextInChain");
 // static_assert(offsetof(SharedTextureMemoryDescriptor, label) == offsetof(WGPUSharedTextureMemoryDescriptor, label),
-        // "offsetof mismatch for SharedTextureMemoryDescriptor::label");
+//         "offsetof mismatch for SharedTextureMemoryDescriptor::label");
+
+// SharedTextureMemoryEndAccessState implementation
+SharedTextureMemoryEndAccessState::SharedTextureMemoryEndAccessState() = default;
+SharedTextureMemoryEndAccessState::~SharedTextureMemoryEndAccessState() {
+    FreeMembers();
+}
+
+SharedTextureMemoryEndAccessState::SharedTextureMemoryEndAccessState(SharedTextureMemoryEndAccessState&& rhs)
+    : initialized(rhs.initialized),
+            fenceCount(rhs.fenceCount),
+            fences(rhs.fences),
+            signaledValues(rhs.signaledValues){
+    Reset(rhs);
+}
+
+SharedTextureMemoryEndAccessState& SharedTextureMemoryEndAccessState::operator=(SharedTextureMemoryEndAccessState&& rhs) {
+    if (&rhs == this) {
+        return *this;
+    }
+    FreeMembers();
+    detail::AsNonConstReference(this->initialized) = std::move(rhs.initialized);
+    detail::AsNonConstReference(this->fenceCount) = std::move(rhs.fenceCount);
+    detail::AsNonConstReference(this->fences) = std::move(rhs.fences);
+    detail::AsNonConstReference(this->signaledValues) = std::move(rhs.signaledValues);
+    Reset(rhs);
+    return *this;
+}
+
+void SharedTextureMemoryEndAccessState::FreeMembers() {
+    // bool needsFreeing = false;    if (this->fences != nullptr) { needsFreeing = true; }    if (this->signaledValues != nullptr) { needsFreeing = true; }if (needsFreeing) {
+    //     wgpuSharedTextureMemoryEndAccessStateFreeMembers(
+    //         *reinterpret_cast<WGPUSharedTextureMemoryEndAccessState*>(this));
+    // }
+}
+
+// static
+void SharedTextureMemoryEndAccessState::Reset(SharedTextureMemoryEndAccessState& value) {
+    SharedTextureMemoryEndAccessState defaultValue{};
+    detail::AsNonConstReference(value.initialized) = defaultValue.initialized;
+    detail::AsNonConstReference(value.fenceCount) = defaultValue.fenceCount;
+    detail::AsNonConstReference(value.fences) = defaultValue.fences;
+    detail::AsNonConstReference(value.signaledValues) = defaultValue.signaledValues;
+}
+
+SharedTextureMemoryEndAccessState::operator const WGPUSharedTextureMemoryEndAccessState&() const noexcept {
+    return *reinterpret_cast<const WGPUSharedTextureMemoryEndAccessState*>(this);
+}
+
+// static_assert(sizeof(SharedTextureMemoryEndAccessState) == sizeof(WGPUSharedTextureMemoryEndAccessState), "sizeof mismatch for SharedTextureMemoryEndAccessState");
+// static_assert(alignof(SharedTextureMemoryEndAccessState) == alignof(WGPUSharedTextureMemoryEndAccessState), "alignof mismatch for SharedTextureMemoryEndAccessState");
+// static_assert(offsetof(SharedTextureMemoryEndAccessState, nextInChain) == offsetof(WGPUSharedTextureMemoryEndAccessState, nextInChain),
+//         "offsetof mismatch for SharedTextureMemoryEndAccessState::nextInChain");
+// static_assert(offsetof(SharedTextureMemoryEndAccessState, initialized) == offsetof(WGPUSharedTextureMemoryEndAccessState, initialized),
+//         "offsetof mismatch for SharedTextureMemoryEndAccessState::initialized");
+// static_assert(offsetof(SharedTextureMemoryEndAccessState, fenceCount) == offsetof(WGPUSharedTextureMemoryEndAccessState, fenceCount),
+//         "offsetof mismatch for SharedTextureMemoryEndAccessState::fenceCount");
+// static_assert(offsetof(SharedTextureMemoryEndAccessState, fences) == offsetof(WGPUSharedTextureMemoryEndAccessState, fences),
+//         "offsetof mismatch for SharedTextureMemoryEndAccessState::fences");
+// static_assert(offsetof(SharedTextureMemoryEndAccessState, signaledValues) == offsetof(WGPUSharedTextureMemoryEndAccessState, signaledValues),
+//         "offsetof mismatch for SharedTextureMemoryEndAccessState::signaledValues");
 
 // SharedTextureMemoryProperties implementation
 
@@ -8173,13 +8390,13 @@ SharedTextureMemoryProperties::operator const WGPUSharedTextureMemoryProperties&
 // static_assert(sizeof(SharedTextureMemoryProperties) == sizeof(WGPUSharedTextureMemoryProperties), "sizeof mismatch for SharedTextureMemoryProperties");
 // static_assert(alignof(SharedTextureMemoryProperties) == alignof(WGPUSharedTextureMemoryProperties), "alignof mismatch for SharedTextureMemoryProperties");
 // static_assert(offsetof(SharedTextureMemoryProperties, nextInChain) == offsetof(WGPUSharedTextureMemoryProperties, nextInChain),
-        // "offsetof mismatch for SharedTextureMemoryProperties::nextInChain");
+//         "offsetof mismatch for SharedTextureMemoryProperties::nextInChain");
 // static_assert(offsetof(SharedTextureMemoryProperties, usage) == offsetof(WGPUSharedTextureMemoryProperties, usage),
-        // "offsetof mismatch for SharedTextureMemoryProperties::usage");
+//         "offsetof mismatch for SharedTextureMemoryProperties::usage");
 // static_assert(offsetof(SharedTextureMemoryProperties, size) == offsetof(WGPUSharedTextureMemoryProperties, size),
-        // "offsetof mismatch for SharedTextureMemoryProperties::size");
+//         "offsetof mismatch for SharedTextureMemoryProperties::size");
 // static_assert(offsetof(SharedTextureMemoryProperties, format) == offsetof(WGPUSharedTextureMemoryProperties, format),
-        // "offsetof mismatch for SharedTextureMemoryProperties::format");
+//         "offsetof mismatch for SharedTextureMemoryProperties::format");
 
 // TextureViewDescriptor implementation
 
@@ -8339,11 +8556,11 @@ struct DeviceDescriptor::Init {
 };
 
 DeviceDescriptor::DeviceDescriptor(DeviceDescriptor::Init&& init) : detail::DeviceDescriptor {
-    init.nextInChain,
-    std::move(init.label),
-    std::move(init.requiredFeatureCount),
-    std::move(init.requiredFeatures),
-    std::move(init.requiredLimits),
+    init.nextInChain, 
+    std::move(init.label), 
+    std::move(init.requiredFeatureCount), 
+    std::move(init.requiredFeatures), 
+    std::move(init.requiredLimits), 
     std::move(init.defaultQueue)} {}
 
 static_assert(sizeof(DeviceDescriptor) == sizeof(WGPUDeviceDescriptor), "sizeof mismatch for DeviceDescriptor");
@@ -8414,7 +8631,7 @@ template <typename L, typename Cb, typename>
 void DeviceDescriptor::SetUncapturedErrorCallback(L callback) {
     assert(uncapturedErrorCallbackInfo.callback == nullptr);
     using F = UncapturedErrorCallback<void>;
-    // static_assert(std::is_convertible_v<L, F*>, "Uncaptured error callback cannot be a binding lambda");
+    static_assert(std::is_convertible_v<L, F*>, "Uncaptured error callback cannot be a binding lambda");
 
     uncapturedErrorCallbackInfo.callback = [](WGPUDevice const * device, WGPUErrorType type, WGPUStringView message, void* callback_param, void*) {
         auto cb = reinterpret_cast<F*>(callback_param);
@@ -8543,9 +8760,6 @@ static_assert(alignof(Adapter) == alignof(WGPUAdapter), "alignof mismatch for Ad
 
 // BindGroup implementation
 
-void BindGroup::Destroy() const {
-    // wgpuBindGroupDestroy(Get());
-}
 void BindGroup::SetLabel(StringView label) const {
     wgpuBindGroupSetLabel(Get(), *reinterpret_cast<WGPUStringView const*>(&label));
 }
@@ -8586,6 +8800,11 @@ static_assert(alignof(BindGroupLayout) == alignof(WGPUBindGroupLayout), "alignof
 
 // Buffer implementation
 
+TexelBufferView Buffer::CreateTexelView(TexelBufferViewDescriptor const * descriptor) const {
+    // auto result = wgpuBufferCreateTexelView(Get(), reinterpret_cast<WGPUTexelBufferViewDescriptor const *>(descriptor));
+    // return TexelBufferView::Acquire(result);
+    abort();
+}
 void Buffer::Destroy() const {
     wgpuBufferDestroy(Get());
 }
@@ -8594,8 +8813,6 @@ void const * Buffer::GetConstMappedRange(size_t offset, size_t size) const {
     return result;
 }
 void * Buffer::GetMappedRange(size_t offset, size_t size) const {
-    // TODO upstream Dawn seems to return null if the buffer is not mapped instead of throwing
-    // https://github.com/google/dawn/blob/3346a9fb73ec04be57d45f514e0614d3f0b5914e/src/dawn/native/Buffer.cpp#L725-L726
     auto result = wgpuBufferGetMappedRange(Get(), offset, size);
     return result;
 }
@@ -8698,8 +8915,8 @@ void Buffer::WGPURelease(WGPUBuffer handle) {
         wgpuBufferRelease(handle);
     }
 }
-// static_assert(sizeof(Buffer) == sizeof(WGPUBuffer), "sizeof mismatch for Buffer");
-// static_assert(alignof(Buffer) == alignof(WGPUBuffer), "alignof mismatch for Buffer");
+static_assert(sizeof(Buffer) == sizeof(WGPUBuffer), "sizeof mismatch for Buffer");
+static_assert(alignof(Buffer) == alignof(WGPUBuffer), "alignof mismatch for Buffer");
 
 // CommandBuffer implementation
 
@@ -8771,6 +8988,7 @@ void CommandEncoder::SetLabel(StringView label) const {
 }
 void CommandEncoder::WriteBuffer(Buffer const& buffer, uint64_t bufferOffset, uint8_t const * data, uint64_t size) const {
     // wgpuCommandEncoderWriteBuffer(Get(), buffer.Get(), bufferOffset, reinterpret_cast<uint8_t const *>(data), size);
+    abort();
 }
 void CommandEncoder::WriteTimestamp(QuerySet const& querySet, uint32_t queryIndex) const {
     wgpuCommandEncoderWriteTimestamp(Get(), querySet.Get(), queryIndex);
@@ -8789,56 +9007,6 @@ void CommandEncoder::WGPURelease(WGPUCommandEncoder handle) {
 }
 static_assert(sizeof(CommandEncoder) == sizeof(WGPUCommandEncoder), "sizeof mismatch for CommandEncoder");
 static_assert(alignof(CommandEncoder) == alignof(WGPUCommandEncoder), "alignof mismatch for CommandEncoder");
-
-// ComputePassEncoder implementation
-
-void ComputePassEncoder::DispatchWorkgroups(uint32_t workgroupCountX, uint32_t workgroupCountY, uint32_t workgroupCountZ) const {
-    wgpuComputePassEncoderDispatchWorkgroups(Get(), workgroupCountX, workgroupCountY, workgroupCountZ);
-}
-void ComputePassEncoder::DispatchWorkgroupsIndirect(Buffer const& indirectBuffer, uint64_t indirectOffset) const {
-    wgpuComputePassEncoderDispatchWorkgroupsIndirect(Get(), indirectBuffer.Get(), indirectOffset);
-}
-void ComputePassEncoder::End() const {
-    wgpuComputePassEncoderEnd(Get());
-}
-void ComputePassEncoder::InsertDebugMarker(StringView markerLabel) const {
-    wgpuComputePassEncoderInsertDebugMarker(Get(), *reinterpret_cast<WGPUStringView const*>(&markerLabel));
-}
-void ComputePassEncoder::PopDebugGroup() const {
-    wgpuComputePassEncoderPopDebugGroup(Get());
-}
-void ComputePassEncoder::PushDebugGroup(StringView groupLabel) const {
-    wgpuComputePassEncoderPushDebugGroup(Get(), *reinterpret_cast<WGPUStringView const*>(&groupLabel));
-}
-void ComputePassEncoder::SetBindGroup(uint32_t groupIndex, BindGroup const& group, size_t dynamicOffsetCount, uint32_t const * dynamicOffsets) const {
-    wgpuComputePassEncoderSetBindGroup(Get(), groupIndex, group.Get(), dynamicOffsetCount, reinterpret_cast<uint32_t const *>(dynamicOffsets));
-}
-void ComputePassEncoder::SetImmediateData(uint32_t offset, void const * data, size_t size) const {
-    // wgpuComputePassEncoderSetImmediateData(Get(), offset, reinterpret_cast<void const *>(data), size);
-}
-void ComputePassEncoder::SetLabel(StringView label) const {
-    wgpuComputePassEncoderSetLabel(Get(), *reinterpret_cast<WGPUStringView const*>(&label));
-}
-void ComputePassEncoder::SetPipeline(ComputePipeline const& pipeline) const {
-    wgpuComputePassEncoderSetPipeline(Get(), pipeline.Get());
-}
-void ComputePassEncoder::WriteTimestamp(QuerySet const& querySet, uint32_t queryIndex) const {
-    // wgpuComputePassEncoderWriteTimestamp(Get(), querySet.Get(), queryIndex);
-}
-
-
-void ComputePassEncoder::WGPUAddRef(WGPUComputePassEncoder handle) {
-    if (handle != nullptr) {
-        wgpuComputePassEncoderAddRef(handle);
-    }
-}
-void ComputePassEncoder::WGPURelease(WGPUComputePassEncoder handle) {
-    if (handle != nullptr) {
-        wgpuComputePassEncoderRelease(handle);
-    }
-}
-static_assert(sizeof(ComputePassEncoder) == sizeof(WGPUComputePassEncoder), "sizeof mismatch for ComputePassEncoder");
-static_assert(alignof(ComputePassEncoder) == alignof(WGPUComputePassEncoder), "alignof mismatch for ComputePassEncoder");
 
 // ComputePipeline implementation
 
@@ -9049,6 +9217,11 @@ Future Device::CreateRenderPipelineAsync(RenderPipelineDescriptor const * descri
             result.id
         };
 }
+ResourceTable Device::CreateResourceTable(ResourceTableDescriptor const * descriptor) const {
+    // auto result = wgpuDeviceCreateResourceTable(Get(), reinterpret_cast<WGPUResourceTableDescriptor const *>(descriptor));
+    // return ResourceTable::Acquire(result);
+    abort();
+}
 Sampler Device::CreateSampler(SamplerDescriptor const * descriptor) const {
     auto result = wgpuDeviceCreateSampler(Get(), reinterpret_cast<WGPUSamplerDescriptor const *>(descriptor));
     return Sampler::Acquire(result);
@@ -9248,9 +9421,11 @@ void Device::SetLoggingCallback(L callback) const {
 }
 void Device::Tick() const {
     // wgpuDeviceTick(Get());
+    abort();
 }
 void Device::ValidateTextureDescriptor(TextureDescriptor const * descriptor) const {
     // wgpuDeviceValidateTextureDescriptor(Get(), reinterpret_cast<WGPUTextureDescriptor const *>(descriptor));
+    abort();
 }
 
 
@@ -9458,9 +9633,11 @@ static_assert(alignof(QuerySet) == alignof(WGPUQuerySet), "alignof mismatch for 
 
 void Queue::CopyExternalTextureForBrowser(ImageCopyExternalTexture const * source, TexelCopyTextureInfo const * destination, Extent3D const * copySize, CopyTextureForBrowserOptions const * options) const {
     // wgpuQueueCopyExternalTextureForBrowser(Get(), reinterpret_cast<WGPUImageCopyExternalTexture const *>(source), reinterpret_cast<WGPUTexelCopyTextureInfo const *>(destination), reinterpret_cast<WGPUExtent3D const *>(copySize), reinterpret_cast<WGPUCopyTextureForBrowserOptions const *>(options));
+    abort();
 }
 void Queue::CopyTextureForBrowser(TexelCopyTextureInfo const * source, TexelCopyTextureInfo const * destination, Extent3D const * copySize, CopyTextureForBrowserOptions const * options) const {
     // wgpuQueueCopyTextureForBrowser(Get(), reinterpret_cast<WGPUTexelCopyTextureInfo const *>(source), reinterpret_cast<WGPUTexelCopyTextureInfo const *>(destination), reinterpret_cast<WGPUExtent3D const *>(copySize), reinterpret_cast<WGPUCopyTextureForBrowserOptions const *>(options));
+    abort();
 }
 template <typename F, typename T,
           typename Cb,
@@ -9570,164 +9747,6 @@ void RenderBundle::WGPURelease(WGPURenderBundle handle) {
 static_assert(sizeof(RenderBundle) == sizeof(WGPURenderBundle), "sizeof mismatch for RenderBundle");
 static_assert(alignof(RenderBundle) == alignof(WGPURenderBundle), "alignof mismatch for RenderBundle");
 
-// RenderBundleEncoder implementation
-
-void RenderBundleEncoder::Draw(uint32_t vertexCount, uint32_t instanceCount, uint32_t firstVertex, uint32_t firstInstance) const {
-    wgpuRenderBundleEncoderDraw(Get(), vertexCount, instanceCount, firstVertex, firstInstance);
-}
-void RenderBundleEncoder::DrawIndexed(uint32_t indexCount, uint32_t instanceCount, uint32_t firstIndex, int32_t baseVertex, uint32_t firstInstance) const {
-    wgpuRenderBundleEncoderDrawIndexed(Get(), indexCount, instanceCount, firstIndex, baseVertex, firstInstance);
-}
-void RenderBundleEncoder::DrawIndexedIndirect(Buffer const& indirectBuffer, uint64_t indirectOffset) const {
-    wgpuRenderBundleEncoderDrawIndexedIndirect(Get(), indirectBuffer.Get(), indirectOffset);
-}
-void RenderBundleEncoder::DrawIndirect(Buffer const& indirectBuffer, uint64_t indirectOffset) const {
-    wgpuRenderBundleEncoderDrawIndirect(Get(), indirectBuffer.Get(), indirectOffset);
-}
-RenderBundle RenderBundleEncoder::Finish(RenderBundleDescriptor const * descriptor) const {
-    auto result = wgpuRenderBundleEncoderFinish(Get(), reinterpret_cast<WGPURenderBundleDescriptor const *>(descriptor));
-    return RenderBundle::Acquire(result);
-}
-void RenderBundleEncoder::InsertDebugMarker(StringView markerLabel) const {
-    wgpuRenderBundleEncoderInsertDebugMarker(Get(), *reinterpret_cast<WGPUStringView const*>(&markerLabel));
-}
-void RenderBundleEncoder::PopDebugGroup() const {
-    wgpuRenderBundleEncoderPopDebugGroup(Get());
-}
-void RenderBundleEncoder::PushDebugGroup(StringView groupLabel) const {
-    wgpuRenderBundleEncoderPushDebugGroup(Get(), *reinterpret_cast<WGPUStringView const*>(&groupLabel));
-}
-void RenderBundleEncoder::SetBindGroup(uint32_t groupIndex, BindGroup const& group, size_t dynamicOffsetCount, uint32_t const * dynamicOffsets) const {
-    wgpuRenderBundleEncoderSetBindGroup(Get(), groupIndex, group.Get(), dynamicOffsetCount, reinterpret_cast<uint32_t const *>(dynamicOffsets));
-}
-void RenderBundleEncoder::SetImmediateData(uint32_t offset, void const * data, size_t size) const {
-    // wgpuRenderBundleEncoderSetImmediateData(Get(), offset, reinterpret_cast<void const *>(data), size);
-    abort();
-}
-void RenderBundleEncoder::SetIndexBuffer(Buffer const& buffer, IndexFormat format, uint64_t offset, uint64_t size) const {
-    wgpuRenderBundleEncoderSetIndexBuffer(Get(), buffer.Get(), static_cast<WGPUIndexFormat>(format), offset, size);
-}
-void RenderBundleEncoder::SetLabel(StringView label) const {
-    wgpuRenderBundleEncoderSetLabel(Get(), *reinterpret_cast<WGPUStringView const*>(&label));
-}
-void RenderBundleEncoder::SetPipeline(RenderPipeline const& pipeline) const {
-    wgpuRenderBundleEncoderSetPipeline(Get(), pipeline.Get());
-}
-void RenderBundleEncoder::SetVertexBuffer(uint32_t slot, Buffer const& buffer, uint64_t offset, uint64_t size) const {
-    wgpuRenderBundleEncoderSetVertexBuffer(Get(), slot, buffer.Get(), offset, size);
-}
-
-
-void RenderBundleEncoder::WGPUAddRef(WGPURenderBundleEncoder handle) {
-    if (handle != nullptr) {
-        wgpuRenderBundleEncoderAddRef(handle);
-    }
-}
-void RenderBundleEncoder::WGPURelease(WGPURenderBundleEncoder handle) {
-    if (handle != nullptr) {
-        wgpuRenderBundleEncoderRelease(handle);
-    }
-}
-static_assert(sizeof(RenderBundleEncoder) == sizeof(WGPURenderBundleEncoder), "sizeof mismatch for RenderBundleEncoder");
-static_assert(alignof(RenderBundleEncoder) == alignof(WGPURenderBundleEncoder), "alignof mismatch for RenderBundleEncoder");
-
-// RenderPassEncoder implementation
-
-void RenderPassEncoder::BeginOcclusionQuery(uint32_t queryIndex) const {
-    wgpuRenderPassEncoderBeginOcclusionQuery(Get(), queryIndex);
-}
-void RenderPassEncoder::Draw(uint32_t vertexCount, uint32_t instanceCount, uint32_t firstVertex, uint32_t firstInstance) const {
-    wgpuRenderPassEncoderDraw(Get(), vertexCount, instanceCount, firstVertex, firstInstance);
-}
-void RenderPassEncoder::DrawIndexed(uint32_t indexCount, uint32_t instanceCount, uint32_t firstIndex, int32_t baseVertex, uint32_t firstInstance) const {
-    wgpuRenderPassEncoderDrawIndexed(Get(), indexCount, instanceCount, firstIndex, baseVertex, firstInstance);
-}
-void RenderPassEncoder::DrawIndexedIndirect(Buffer const& indirectBuffer, uint64_t indirectOffset) const {
-    wgpuRenderPassEncoderDrawIndexedIndirect(Get(), indirectBuffer.Get(), indirectOffset);
-}
-void RenderPassEncoder::DrawIndirect(Buffer const& indirectBuffer, uint64_t indirectOffset) const {
-    wgpuRenderPassEncoderDrawIndirect(Get(), indirectBuffer.Get(), indirectOffset);
-}
-void RenderPassEncoder::End() const {
-    wgpuRenderPassEncoderEnd(Get());
-}
-void RenderPassEncoder::EndOcclusionQuery() const {
-    wgpuRenderPassEncoderEndOcclusionQuery(Get());
-}
-void RenderPassEncoder::ExecuteBundles(size_t bundleCount, RenderBundle const * bundles) const {
-    wgpuRenderPassEncoderExecuteBundles(Get(), bundleCount, reinterpret_cast<WGPURenderBundle const *>(bundles));
-}
-void RenderPassEncoder::InsertDebugMarker(StringView markerLabel) const {
-    wgpuRenderPassEncoderInsertDebugMarker(Get(), *reinterpret_cast<WGPUStringView const*>(&markerLabel));
-}
-void RenderPassEncoder::MultiDrawIndexedIndirect(Buffer const& indirectBuffer, uint64_t indirectOffset, uint32_t maxDrawCount, Buffer const& drawCountBuffer, uint64_t drawCountBufferOffset) const {
-    // wgpuRenderPassEncoderMultiDrawIndexedIndirect(Get(), indirectBuffer.Get(), indirectOffset, maxDrawCount, drawCountBuffer.Get(), drawCountBufferOffset);
-    abort();
-}
-void RenderPassEncoder::MultiDrawIndirect(Buffer const& indirectBuffer, uint64_t indirectOffset, uint32_t maxDrawCount, Buffer const& drawCountBuffer, uint64_t drawCountBufferOffset) const {
-    // wgpuRenderPassEncoderMultiDrawIndirect(Get(), indirectBuffer.Get(), indirectOffset, maxDrawCount, drawCountBuffer.Get(), drawCountBufferOffset);
-    abort();
-}
-void RenderPassEncoder::PixelLocalStorageBarrier() const {
-    // wgpuRenderPassEncoderPixelLocalStorageBarrier(Get());
-    abort();
-}
-void RenderPassEncoder::PopDebugGroup() const {
-    wgpuRenderPassEncoderPopDebugGroup(Get());
-}
-void RenderPassEncoder::PushDebugGroup(StringView groupLabel) const {
-    wgpuRenderPassEncoderPushDebugGroup(Get(), *reinterpret_cast<WGPUStringView const*>(&groupLabel));
-}
-void RenderPassEncoder::SetBindGroup(uint32_t groupIndex, BindGroup const& group, size_t dynamicOffsetCount, uint32_t const * dynamicOffsets) const {
-    wgpuRenderPassEncoderSetBindGroup(Get(), groupIndex, group.Get(), dynamicOffsetCount, reinterpret_cast<uint32_t const *>(dynamicOffsets));
-}
-void RenderPassEncoder::SetBlendConstant(Color const * color) const {
-    wgpuRenderPassEncoderSetBlendConstant(Get(), reinterpret_cast<WGPUColor const *>(color));
-}
-void RenderPassEncoder::SetImmediateData(uint32_t offset, void const * data, size_t size) const {
-    // wgpuRenderPassEncoderSetImmediateData(Get(), offset, reinterpret_cast<void const *>(data), size);
-    abort();
-}
-void RenderPassEncoder::SetIndexBuffer(Buffer const& buffer, IndexFormat format, uint64_t offset, uint64_t size) const {
-    wgpuRenderPassEncoderSetIndexBuffer(Get(), buffer.Get(), static_cast<WGPUIndexFormat>(format), offset, size);
-}
-void RenderPassEncoder::SetLabel(StringView label) const {
-    wgpuRenderPassEncoderSetLabel(Get(), *reinterpret_cast<WGPUStringView const*>(&label));
-}
-void RenderPassEncoder::SetPipeline(RenderPipeline const& pipeline) const {
-    wgpuRenderPassEncoderSetPipeline(Get(), pipeline.Get());
-}
-void RenderPassEncoder::SetScissorRect(uint32_t x, uint32_t y, uint32_t width, uint32_t height) const {
-    wgpuRenderPassEncoderSetScissorRect(Get(), x, y, width, height);
-}
-void RenderPassEncoder::SetStencilReference(uint32_t reference) const {
-    wgpuRenderPassEncoderSetStencilReference(Get(), reference);
-}
-void RenderPassEncoder::SetVertexBuffer(uint32_t slot, Buffer const& buffer, uint64_t offset, uint64_t size) const {
-    wgpuRenderPassEncoderSetVertexBuffer(Get(), slot, buffer.Get(), offset, size);
-}
-void RenderPassEncoder::SetViewport(float x, float y, float width, float height, float minDepth, float maxDepth) const {
-    wgpuRenderPassEncoderSetViewport(Get(), x, y, width, height, minDepth, maxDepth);
-}
-void RenderPassEncoder::WriteTimestamp(QuerySet const& querySet, uint32_t queryIndex) const {
-    // wgpuRenderPassEncoderWriteTimestamp(Get(), querySet.Get(), queryIndex);
-    abort();
-}
-
-
-void RenderPassEncoder::WGPUAddRef(WGPURenderPassEncoder handle) {
-    if (handle != nullptr) {
-        wgpuRenderPassEncoderAddRef(handle);
-    }
-}
-void RenderPassEncoder::WGPURelease(WGPURenderPassEncoder handle) {
-    if (handle != nullptr) {
-        wgpuRenderPassEncoderRelease(handle);
-    }
-}
-static_assert(sizeof(RenderPassEncoder) == sizeof(WGPURenderPassEncoder), "sizeof mismatch for RenderPassEncoder");
-static_assert(alignof(RenderPassEncoder) == alignof(WGPURenderPassEncoder), "alignof mismatch for RenderPassEncoder");
-
 // RenderPipeline implementation
 
 BindGroupLayout RenderPipeline::GetBindGroupLayout(uint32_t groupIndex) const {
@@ -9751,6 +9770,49 @@ void RenderPipeline::WGPURelease(WGPURenderPipeline handle) {
 }
 static_assert(sizeof(RenderPipeline) == sizeof(WGPURenderPipeline), "sizeof mismatch for RenderPipeline");
 static_assert(alignof(RenderPipeline) == alignof(WGPURenderPipeline), "alignof mismatch for RenderPipeline");
+
+// ResourceTable implementation
+
+void ResourceTable::Destroy() const {
+    // wgpuResourceTableDestroy(Get());
+    abort();
+}
+uint32_t ResourceTable::GetSize() const {
+    // auto result = wgpuResourceTableGetSize(Get());
+    // return result;
+    abort();
+}
+uint32_t ResourceTable::InsertBinding(BindingResource const * resource) const {
+    // auto result = wgpuResourceTableInsertBinding(Get(), reinterpret_cast<WGPUBindingResource const *>(resource));
+    // return result;
+    abort();
+}
+ConvertibleStatus ResourceTable::RemoveBinding(uint32_t slot) const {
+    // auto result = wgpuResourceTableRemoveBinding(Get(), slot);
+    // return static_cast<Status>(result);
+    abort();
+}
+ConvertibleStatus ResourceTable::Update(uint32_t slot, BindingResource const * resource) const {
+    // auto result = wgpuResourceTableUpdate(Get(), slot, reinterpret_cast<WGPUBindingResource const *>(resource));
+    // return static_cast<Status>(result);
+    abort();
+}
+
+
+void ResourceTable::WGPUAddRef(WGPUResourceTable handle) {
+    // if (handle != nullptr) {
+    //     wgpuResourceTableAddRef(handle);
+    // }
+    abort();
+}
+void ResourceTable::WGPURelease(WGPUResourceTable handle) {
+    // if (handle != nullptr) {
+    //     wgpuResourceTableRelease(handle);
+    // }
+    abort();
+}
+static_assert(sizeof(ResourceTable) == sizeof(WGPUResourceTable), "sizeof mismatch for ResourceTable");
+static_assert(alignof(ResourceTable) == alignof(WGPUResourceTable), "alignof mismatch for ResourceTable");
 
 // Sampler implementation
 
@@ -9851,7 +9913,8 @@ static_assert(alignof(ShaderModule) == alignof(WGPUShaderModule), "alignof misma
 
 ConvertibleStatus SharedBufferMemory::BeginAccess(Buffer const& buffer, SharedBufferMemoryBeginAccessDescriptor const * descriptor) const {
     // auto result = wgpuSharedBufferMemoryBeginAccess(Get(), buffer.Get(), reinterpret_cast<WGPUSharedBufferMemoryBeginAccessDescriptor const *>(descriptor));
-    // return static_cast<Status>(result);
+    // return static_
+    // cast<Status>(result);
     abort();
 }
 Buffer SharedBufferMemory::CreateBuffer(BufferDescriptor const * descriptor) const {
@@ -9860,7 +9923,7 @@ Buffer SharedBufferMemory::CreateBuffer(BufferDescriptor const * descriptor) con
     abort();
 }
 ConvertibleStatus SharedBufferMemory::EndAccess(Buffer const& buffer, SharedBufferMemoryEndAccessState * descriptor) const {
-    // *descriptor = SharedBufferMemoryEndAccessState();
+    *descriptor = SharedBufferMemoryEndAccessState();
     // auto result = wgpuSharedBufferMemoryEndAccess(Get(), buffer.Get(), reinterpret_cast<WGPUSharedBufferMemoryEndAccessState *>(descriptor));
     // return static_cast<Status>(result);
     abort();
@@ -9923,7 +9986,8 @@ static_assert(alignof(SharedFence) == alignof(WGPUSharedFence), "alignof mismatc
 
 ConvertibleStatus SharedTextureMemory::BeginAccess(Texture const& texture, SharedTextureMemoryBeginAccessDescriptor const * descriptor) const {
     // auto result = wgpuSharedTextureMemoryBeginAccess(Get(), texture.Get(), reinterpret_cast<WGPUSharedTextureMemoryBeginAccessDescriptor const *>(descriptor));
-    // return static_cast<Status>(result);
+    // return static_
+    // cast<Status>(result);
     abort();
 }
 Texture SharedTextureMemory::CreateTexture(TextureDescriptor const * descriptor) const {
@@ -10067,6 +10131,10 @@ uint32_t Texture::GetSampleCount() const {
     auto result = wgpuTextureGetSampleCount(Get());
     return result;
 }
+TextureViewDimension Texture::GetTextureBindingViewDimension() const {
+    auto result = wgpuTextureGetTextureBindingViewDimension(Get());
+    return static_cast<TextureViewDimension>(result);
+}
 TextureUsage Texture::GetUsage() const {
     auto result = wgpuTextureGetUsage(Get());
     return static_cast<TextureUsage>(result);
@@ -10077,12 +10145,18 @@ uint32_t Texture::GetWidth() const {
 }
 void Texture::Pin(TextureUsage usage) const {
     // wgpuTexturePin(Get(), static_cast<WGPUTextureUsage>(usage));
+    abort();
 }
 void Texture::SetLabel(StringView label) const {
     wgpuTextureSetLabel(Get(), *reinterpret_cast<WGPUStringView const*>(&label));
 }
+void Texture::SetOwnershipForMemoryDump(uint64_t ownerGuid) const {
+    // wgpuTextureSetOwnershipForMemoryDump(Get(), ownerGuid);
+    abort();
+}
 void Texture::Unpin() const {
     // wgpuTextureUnpin(Get());
+    abort();
 }
 
 
@@ -10119,35 +10193,227 @@ void TextureView::WGPURelease(WGPUTextureView handle) {
 static_assert(sizeof(TextureView) == sizeof(WGPUTextureView), "sizeof mismatch for TextureView");
 static_assert(alignof(TextureView) == alignof(WGPUTextureView), "alignof mismatch for TextureView");
 
+// ComputePassEncoder implementation
+
+void ComputePassEncoder::DispatchWorkgroups(uint32_t workgroupCountX, uint32_t workgroupCountY, uint32_t workgroupCountZ) const {
+    wgpuComputePassEncoderDispatchWorkgroups(Get(), workgroupCountX, workgroupCountY, workgroupCountZ);
+}
+void ComputePassEncoder::DispatchWorkgroupsIndirect(Buffer const& indirectBuffer, uint64_t indirectOffset) const {
+    wgpuComputePassEncoderDispatchWorkgroupsIndirect(Get(), indirectBuffer.Get(), indirectOffset);
+}
+void ComputePassEncoder::End() const {
+    wgpuComputePassEncoderEnd(Get());
+}
+void ComputePassEncoder::InsertDebugMarker(StringView markerLabel) const {
+    wgpuComputePassEncoderInsertDebugMarker(Get(), *reinterpret_cast<WGPUStringView const*>(&markerLabel));
+}
+void ComputePassEncoder::PopDebugGroup() const {
+    wgpuComputePassEncoderPopDebugGroup(Get());
+}
+void ComputePassEncoder::PushDebugGroup(StringView groupLabel) const {
+    wgpuComputePassEncoderPushDebugGroup(Get(), *reinterpret_cast<WGPUStringView const*>(&groupLabel));
+}
+void ComputePassEncoder::SetBindGroup(uint32_t groupIndex, BindGroup const& group, size_t dynamicOffsetCount, uint32_t const * dynamicOffsets) const {
+    wgpuComputePassEncoderSetBindGroup(Get(), groupIndex, group.Get(), dynamicOffsetCount, reinterpret_cast<uint32_t const *>(dynamicOffsets));
+}
+void ComputePassEncoder::SetImmediates(uint32_t offset, void const * data, size_t size) const {
+    wgpuComputePassEncoderSetImmediates(Get(), offset, reinterpret_cast<void const *>(data), size);
+}
+void ComputePassEncoder::SetLabel(StringView label) const {
+    wgpuComputePassEncoderSetLabel(Get(), *reinterpret_cast<WGPUStringView const*>(&label));
+}
+void ComputePassEncoder::SetPipeline(ComputePipeline const& pipeline) const {
+    wgpuComputePassEncoderSetPipeline(Get(), pipeline.Get());
+}
+void ComputePassEncoder::SetResourceTable(ResourceTable const& table) const {
+    // wgpuComputePassEncoderSetResourceTable(Get(), table.Get());
+    abort();
+}
+void ComputePassEncoder::WriteTimestamp(QuerySet const& querySet, uint32_t queryIndex) const {
+    // wgpuComputePassEncoderWriteTimestamp(Get(), querySet.Get(), queryIndex);
+    abort();
+}
 
 
-// RenderPassDescriptorMaxDrawCount is deprecated.
-// Use RenderPassMaxDrawCount instead.
-using RenderPassDescriptorMaxDrawCount = RenderPassMaxDrawCount;
-// ShaderModuleSPIRVDescriptor is deprecated.
-// Use ShaderSourceSPIRV instead.
-using ShaderModuleSPIRVDescriptor = ShaderSourceSPIRV;
-// ShaderModuleWGSLDescriptor is deprecated.
-// Use ShaderSourceWGSL instead.
-using ShaderModuleWGSLDescriptor = ShaderSourceWGSL;
-// SurfaceDescriptorFromAndroidNativeWindow is deprecated.
-// Use SurfaceSourceAndroidNativeWindow instead.
-using SurfaceDescriptorFromAndroidNativeWindow = SurfaceSourceAndroidNativeWindow;
-// SurfaceDescriptorFromMetalLayer is deprecated.
-// Use SurfaceSourceMetalLayer instead.
-using SurfaceDescriptorFromMetalLayer = SurfaceSourceMetalLayer;
-// SurfaceDescriptorFromWaylandSurface is deprecated.
-// Use SurfaceSourceWaylandSurface instead.
-using SurfaceDescriptorFromWaylandSurface = SurfaceSourceWaylandSurface;
-// SurfaceDescriptorFromWindowsHWND is deprecated.
-// Use SurfaceSourceWindowsHWND instead.
-using SurfaceDescriptorFromWindowsHWND = SurfaceSourceWindowsHWND;
-// SurfaceDescriptorFromXcbWindow is deprecated.
-// Use SurfaceSourceXCBWindow instead.
-using SurfaceDescriptorFromXcbWindow = SurfaceSourceXCBWindow;
-// SurfaceDescriptorFromXlibWindow is deprecated.
-// Use SurfaceSourceXlibWindow instead.
-using SurfaceDescriptorFromXlibWindow = SurfaceSourceXlibWindow;
+void ComputePassEncoder::WGPUAddRef(WGPUComputePassEncoder handle) {
+    if (handle != nullptr) {
+        wgpuComputePassEncoderAddRef(handle);
+    }
+}
+void ComputePassEncoder::WGPURelease(WGPUComputePassEncoder handle) {
+    if (handle != nullptr) {
+        wgpuComputePassEncoderRelease(handle);
+    }
+}
+static_assert(sizeof(ComputePassEncoder) == sizeof(WGPUComputePassEncoder), "sizeof mismatch for ComputePassEncoder");
+static_assert(alignof(ComputePassEncoder) == alignof(WGPUComputePassEncoder), "alignof mismatch for ComputePassEncoder");
+
+// RenderBundleEncoder implementation
+
+void RenderBundleEncoder::Draw(uint32_t vertexCount, uint32_t instanceCount, uint32_t firstVertex, uint32_t firstInstance) const {
+    wgpuRenderBundleEncoderDraw(Get(), vertexCount, instanceCount, firstVertex, firstInstance);
+}
+void RenderBundleEncoder::DrawIndexed(uint32_t indexCount, uint32_t instanceCount, uint32_t firstIndex, int32_t baseVertex, uint32_t firstInstance) const {
+    wgpuRenderBundleEncoderDrawIndexed(Get(), indexCount, instanceCount, firstIndex, baseVertex, firstInstance);
+}
+void RenderBundleEncoder::DrawIndexedIndirect(Buffer const& indirectBuffer, uint64_t indirectOffset) const {
+    wgpuRenderBundleEncoderDrawIndexedIndirect(Get(), indirectBuffer.Get(), indirectOffset);
+}
+void RenderBundleEncoder::DrawIndirect(Buffer const& indirectBuffer, uint64_t indirectOffset) const {
+    wgpuRenderBundleEncoderDrawIndirect(Get(), indirectBuffer.Get(), indirectOffset);
+}
+RenderBundle RenderBundleEncoder::Finish(RenderBundleDescriptor const * descriptor) const {
+    auto result = wgpuRenderBundleEncoderFinish(Get(), reinterpret_cast<WGPURenderBundleDescriptor const *>(descriptor));
+    return RenderBundle::Acquire(result);
+}
+void RenderBundleEncoder::InsertDebugMarker(StringView markerLabel) const {
+    wgpuRenderBundleEncoderInsertDebugMarker(Get(), *reinterpret_cast<WGPUStringView const*>(&markerLabel));
+}
+void RenderBundleEncoder::PopDebugGroup() const {
+    wgpuRenderBundleEncoderPopDebugGroup(Get());
+}
+void RenderBundleEncoder::PushDebugGroup(StringView groupLabel) const {
+    wgpuRenderBundleEncoderPushDebugGroup(Get(), *reinterpret_cast<WGPUStringView const*>(&groupLabel));
+}
+void RenderBundleEncoder::SetBindGroup(uint32_t groupIndex, BindGroup const& group, size_t dynamicOffsetCount, uint32_t const * dynamicOffsets) const {
+    wgpuRenderBundleEncoderSetBindGroup(Get(), groupIndex, group.Get(), dynamicOffsetCount, reinterpret_cast<uint32_t const *>(dynamicOffsets));
+}
+void RenderBundleEncoder::SetImmediates(uint32_t offset, void const * data, size_t size) const {
+    wgpuRenderBundleEncoderSetImmediates(Get(), offset, reinterpret_cast<void const *>(data), size);
+}
+void RenderBundleEncoder::SetIndexBuffer(Buffer const& buffer, IndexFormat format, uint64_t offset, uint64_t size) const {
+    wgpuRenderBundleEncoderSetIndexBuffer(Get(), buffer.Get(), static_cast<WGPUIndexFormat>(format), offset, size);
+}
+void RenderBundleEncoder::SetLabel(StringView label) const {
+    wgpuRenderBundleEncoderSetLabel(Get(), *reinterpret_cast<WGPUStringView const*>(&label));
+}
+void RenderBundleEncoder::SetPipeline(RenderPipeline const& pipeline) const {
+    wgpuRenderBundleEncoderSetPipeline(Get(), pipeline.Get());
+}
+void RenderBundleEncoder::SetResourceTable(ResourceTable const& table) const {
+    // wgpuRenderBundleEncoderSetResourceTable(Get(), table.Get());
+    abort();
+}
+void RenderBundleEncoder::SetVertexBuffer(uint32_t slot, Buffer const& buffer, uint64_t offset, uint64_t size) const {
+    wgpuRenderBundleEncoderSetVertexBuffer(Get(), slot, buffer.Get(), offset, size);
+}
+
+
+void RenderBundleEncoder::WGPUAddRef(WGPURenderBundleEncoder handle) {
+    if (handle != nullptr) {
+        wgpuRenderBundleEncoderAddRef(handle);
+    }
+}
+void RenderBundleEncoder::WGPURelease(WGPURenderBundleEncoder handle) {
+    if (handle != nullptr) {
+        wgpuRenderBundleEncoderRelease(handle);
+    }
+}
+static_assert(sizeof(RenderBundleEncoder) == sizeof(WGPURenderBundleEncoder), "sizeof mismatch for RenderBundleEncoder");
+static_assert(alignof(RenderBundleEncoder) == alignof(WGPURenderBundleEncoder), "alignof mismatch for RenderBundleEncoder");
+
+// RenderPassEncoder implementation
+
+void RenderPassEncoder::BeginOcclusionQuery(uint32_t queryIndex) const {
+    wgpuRenderPassEncoderBeginOcclusionQuery(Get(), queryIndex);
+}
+void RenderPassEncoder::Draw(uint32_t vertexCount, uint32_t instanceCount, uint32_t firstVertex, uint32_t firstInstance) const {
+    wgpuRenderPassEncoderDraw(Get(), vertexCount, instanceCount, firstVertex, firstInstance);
+}
+void RenderPassEncoder::DrawIndexed(uint32_t indexCount, uint32_t instanceCount, uint32_t firstIndex, int32_t baseVertex, uint32_t firstInstance) const {
+    wgpuRenderPassEncoderDrawIndexed(Get(), indexCount, instanceCount, firstIndex, baseVertex, firstInstance);
+}
+void RenderPassEncoder::DrawIndexedIndirect(Buffer const& indirectBuffer, uint64_t indirectOffset) const {
+    wgpuRenderPassEncoderDrawIndexedIndirect(Get(), indirectBuffer.Get(), indirectOffset);
+}
+void RenderPassEncoder::DrawIndirect(Buffer const& indirectBuffer, uint64_t indirectOffset) const {
+    wgpuRenderPassEncoderDrawIndirect(Get(), indirectBuffer.Get(), indirectOffset);
+}
+void RenderPassEncoder::End() const {
+    wgpuRenderPassEncoderEnd(Get());
+}
+void RenderPassEncoder::EndOcclusionQuery() const {
+    wgpuRenderPassEncoderEndOcclusionQuery(Get());
+}
+void RenderPassEncoder::ExecuteBundles(size_t bundleCount, RenderBundle const * bundles) const {
+    wgpuRenderPassEncoderExecuteBundles(Get(), bundleCount, reinterpret_cast<WGPURenderBundle const *>(bundles));
+}
+void RenderPassEncoder::InsertDebugMarker(StringView markerLabel) const {
+    wgpuRenderPassEncoderInsertDebugMarker(Get(), *reinterpret_cast<WGPUStringView const*>(&markerLabel));
+}
+void RenderPassEncoder::MultiDrawIndexedIndirect(Buffer const& indirectBuffer, uint64_t indirectOffset, uint32_t maxDrawCount, Buffer const& drawCountBuffer, uint64_t drawCountBufferOffset) const {
+    // wgpuRenderPassEncoderMultiDrawIndexedIndirect(Get(), indirectBuffer.Get(), indirectOffset, maxDrawCount, drawCountBuffer.Get(), drawCountBufferOffset);
+    abort();
+}
+void RenderPassEncoder::MultiDrawIndirect(Buffer const& indirectBuffer, uint64_t indirectOffset, uint32_t maxDrawCount, Buffer const& drawCountBuffer, uint64_t drawCountBufferOffset) const {
+    // wgpuRenderPassEncoderMultiDrawIndirect(Get(), indirectBuffer.Get(), indirectOffset, maxDrawCount, drawCountBuffer.Get(), drawCountBufferOffset);
+    abort();
+}
+void RenderPassEncoder::PixelLocalStorageBarrier() const {
+    // wgpuRenderPassEncoderPixelLocalStorageBarrier(Get());
+    abort();
+}
+void RenderPassEncoder::PopDebugGroup() const {
+    wgpuRenderPassEncoderPopDebugGroup(Get());
+}
+void RenderPassEncoder::PushDebugGroup(StringView groupLabel) const {
+    wgpuRenderPassEncoderPushDebugGroup(Get(), *reinterpret_cast<WGPUStringView const*>(&groupLabel));
+}
+void RenderPassEncoder::SetBindGroup(uint32_t groupIndex, BindGroup const& group, size_t dynamicOffsetCount, uint32_t const * dynamicOffsets) const {
+    wgpuRenderPassEncoderSetBindGroup(Get(), groupIndex, group.Get(), dynamicOffsetCount, reinterpret_cast<uint32_t const *>(dynamicOffsets));
+}
+void RenderPassEncoder::SetBlendConstant(Color const * color) const {
+    wgpuRenderPassEncoderSetBlendConstant(Get(), reinterpret_cast<WGPUColor const *>(color));
+}
+void RenderPassEncoder::SetImmediates(uint32_t offset, void const * data, size_t size) const {
+    wgpuRenderPassEncoderSetImmediates(Get(), offset, reinterpret_cast<void const *>(data), size);
+}
+void RenderPassEncoder::SetIndexBuffer(Buffer const& buffer, IndexFormat format, uint64_t offset, uint64_t size) const {
+    wgpuRenderPassEncoderSetIndexBuffer(Get(), buffer.Get(), static_cast<WGPUIndexFormat>(format), offset, size);
+}
+void RenderPassEncoder::SetLabel(StringView label) const {
+    wgpuRenderPassEncoderSetLabel(Get(), *reinterpret_cast<WGPUStringView const*>(&label));
+}
+void RenderPassEncoder::SetPipeline(RenderPipeline const& pipeline) const {
+    wgpuRenderPassEncoderSetPipeline(Get(), pipeline.Get());
+}
+void RenderPassEncoder::SetResourceTable(ResourceTable const& table) const {
+    // wgpuRenderPassEncoderSetResourceTable(Get(), table.Get());
+    abort();
+}
+void RenderPassEncoder::SetScissorRect(uint32_t x, uint32_t y, uint32_t width, uint32_t height) const {
+    wgpuRenderPassEncoderSetScissorRect(Get(), x, y, width, height);
+}
+void RenderPassEncoder::SetStencilReference(uint32_t reference) const {
+    wgpuRenderPassEncoderSetStencilReference(Get(), reference);
+}
+void RenderPassEncoder::SetVertexBuffer(uint32_t slot, Buffer const& buffer, uint64_t offset, uint64_t size) const {
+    wgpuRenderPassEncoderSetVertexBuffer(Get(), slot, buffer.Get(), offset, size);
+}
+void RenderPassEncoder::SetViewport(float x, float y, float width, float height, float minDepth, float maxDepth) const {
+    wgpuRenderPassEncoderSetViewport(Get(), x, y, width, height, minDepth, maxDepth);
+}
+void RenderPassEncoder::WriteTimestamp(QuerySet const& querySet, uint32_t queryIndex) const {
+    // wgpuRenderPassEncoderWriteTimestamp(Get(), querySet.Get(), queryIndex);
+    abort();
+}
+
+
+void RenderPassEncoder::WGPUAddRef(WGPURenderPassEncoder handle) {
+    if (handle != nullptr) {
+        wgpuRenderPassEncoderAddRef(handle);
+    }
+}
+void RenderPassEncoder::WGPURelease(WGPURenderPassEncoder handle) {
+    if (handle != nullptr) {
+        wgpuRenderPassEncoderRelease(handle);
+    }
+}
+static_assert(sizeof(RenderPassEncoder) == sizeof(WGPURenderPassEncoder), "sizeof mismatch for RenderPassEncoder");
+static_assert(alignof(RenderPassEncoder) == alignof(WGPURenderPassEncoder), "alignof mismatch for RenderPassEncoder");
+
+
+
 
 // Free Functions
 static inline Instance CreateInstance(InstanceDescriptor const * descriptor = nullptr) {
@@ -10155,28 +10421,25 @@ static inline Instance CreateInstance(InstanceDescriptor const * descriptor = nu
     return Instance::Acquire(result);
 }
 static inline void GetInstanceFeatures(SupportedInstanceFeatures * features) {
-    // wgpuGetInstanceFeatures(reinterpret_cast<WGPUSupportedInstanceFeatures *>(features));
-    abort();
+    wgpuGetInstanceFeatures(reinterpret_cast<WGPUSupportedInstanceFeatures *>(features));
 }
 static inline Status GetInstanceLimits(InstanceLimits * limits) {
-    // auto result = wgpuGetInstanceLimits(reinterpret_cast<WGPUInstanceLimits *>(limits));
-    // return static_cast<Status>(result);
-    abort();
+    auto result = wgpuGetInstanceLimits(reinterpret_cast<WGPUInstanceLimits *>(limits));
+    return static_cast<Status>(result);
 }
 static inline Bool HasInstanceFeature(InstanceFeatureName feature) {
-    // auto result = wgpuHasInstanceFeature(static_cast<WGPUInstanceFeatureName>(feature));
-    // return result;
-    abort();
+    auto result = wgpuHasInstanceFeature(static_cast<WGPUInstanceFeatureName>(feature));
+    return result;
 }
 static inline Proc GetProcAddress(StringView procName) {
-    // auto result = wgpuGetProcAddress(*reinterpret_cast<WGPUStringView const*>(&procName));
-    // return reinterpret_cast<Proc>(result);
-    abort();
+    auto result = wgpuGetProcAddress(*reinterpret_cast<WGPUStringView const*>(&procName));
+    return reinterpret_cast<Proc>(result);
 }
 
 }  // namespace wgpu
 
 namespace wgpu {
+
 template<>
 struct IsWGPUBitmask<wgpu::BufferUsage> {
     static constexpr bool enable = true;
@@ -10206,6 +10469,14 @@ template<>
 struct IsWGPUBitmask<wgpu::TextureUsage> {
     static constexpr bool enable = true;
 };
+
+
+inline bool operator==(const TextureComponentSwizzle& s1, const TextureComponentSwizzle& s2) {
+    return s1.r == s2.r && s1.g == s2.g && s1.b == s2.b && s1.a == s2.a;
+}
+inline bool operator!=(const TextureComponentSwizzle& s1, const TextureComponentSwizzle& s2) {
+    return !(s1 == s2);
+}
 
 } // namespace wgpu
 
