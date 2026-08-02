@@ -1649,7 +1649,14 @@ struct StringViewAdapter {
     operator ::WGPUStringView() { return sv; }
     operator StringView() { return {sv.data, sv.length}; }
     operator const char*() {
-        assert(sv.length != WGPU_STRLEN);
+        // webgpu.h string semantics: data == NULL means the nil string, and
+        // length == WGPU_STRLEN means data is already null-terminated.
+        if (sv.data == nullptr) {
+            return "";
+        }
+        if (sv.length == WGPU_STRLEN) {
+            return sv.data;
+        }
         assert(nullTerminated == nullptr);
         nullTerminated = new char[sv.length + 1];
         for (size_t i = 0; i < sv.length; i++) {
